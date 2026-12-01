@@ -39,7 +39,7 @@ The current imported export contains **116 SVGs**, including 31 additional asset
 
 - `check.svg` is the revised standalone angular check; `check-circle.svg` has a green circular ground and opaque white check. `x-octagon.svg` and both information variants also retain semantic-colored grounds and opaque white inner glyphs; `exclamation-triangle.svg` keeps its Hard Hat ground with an opaque Iron glyph, since white fails contrast on yellow, not transparent cutouts. Render these as full images or inline components; a combined alpha mask erases their glyph contrast. Only the standalone glyph is suitable for checkbox/chip inner masks.
 - `play.svg` is a standalone filled triangle, not a circular knockout; `pause.svg` is a standalone pause glyph. `play-circle.svg` and `pause-circle.svg` retain opaque dark circles and white inner glyphs. White areas are painted layers, not transparent knockouts.
-- `switch-on.svg` has an opaque Plaster pill and Bottle Glass green circular thumb on the right; `switch-off.svg` has an opaque Plaster pill and dark thumb on the left. Neither uses a translucent track. This immediate-setting switch treatment is separate from Orange checkbox/radio/chip selection; do not recolor its enabled thumb Orange merely because it is interactive.
+- `switch-on.svg` has an opaque Plaster pill and Bottle Glass green circular thumb on the right; `switch-off.svg` has an opaque Plaster pill and dark thumb on the left. Both are 24 × 14, not square: the track is the shape, so the viewBox is cropped to it. Neither uses a translucent track. In product UI, use the `switch` component (52 × 32 track, Material 3 proportions); these icons are for static artwork. This immediate-setting switch treatment is separate from Orange checkbox/radio/chip selection; do not recolor its enabled thumb Orange merely because it is interactive.
 - `radio-checked.svg` retains an opaque Orange disc and Iron center, matching the Iron check in `checkbox-checked.svg`. `radio-unchecked.svg` is a solid disc, not an outline ring. Preserve supplied state geometry; its filename does not authorize inventing an unselected outline or translucent ground.
 - `checkbox-checked.svg` retains an Orange box and contrasting dark check; `checkbox-bar.svg` (partly selected) retains an Orange box and dark bar. See the approved [checkbox rendering contract](./checkboxes.md); a combined mask cannot preserve both colors.
 
@@ -149,11 +149,33 @@ All 116 filenames below are delivered assets, not planned metaphors. Resolver ID
 - `x-octagon.svg`, `x.svg`, `youtube.svg`
 - `archive-box.svg`, `chat-bubble-left.svg`, `circle.svg`, `circle-empty.svg`, `circle-quarter.svg`
 - `circle-half.svg`, `circle-three-quarter.svg`, `ellipsis-horizontal.svg`, `hard-hat.svg`, `minus.svg`
-- `no-symbol.svg`, `slash-circle.svg`
+- `no-symbol.svg`, `slash-circle.svg`, `circle-dashed.svg`, `arrow-uturn-left-circle.svg`, `question-mark.svg`
 
 ### Skillit Hire additions
 
 Twelve tintable (`currentColor`) icons added for Skillit Hire. `circle` is a solid disc; `circle-empty`, `circle-quarter`, `circle-half` and `circle-three-quarter` are the candidate-status progress family, named by how full the circle is. `no-symbol` (outlined circle with a slash, Heroicons name) marks closed statuses; `slash-circle` is a separate solid disc with a cut-out slash. `hard-hat` marks trade (replacing `wrench` in Hire filters); `user-hat` remains the worker icon. `chat-bubble-left` is Reach out, `ellipsis-horizontal` opens row and card menus, `archive-box` is archive, and `minus` pairs with `plus`.
+
+### Candidate status icons
+
+Each of the 11 Skillit Hire candidate statuses has exactly one icon, and these icons are not used for other meanings in Hire (progress steps, checklists, and "not confirmed" reasons need their own glyphs).
+
+| Status | Icon |
+|---|---|
+| Not reached out yet | `circle-empty` |
+| Reached out | `circle-quarter` |
+| Not responsive | `circle-dashed` |
+| Responded | `circle-half` |
+| Interested | `circle-three-quarter` |
+| Not interested | `no-symbol` |
+| Screened | `circle` |
+| Advancing | `arrow-right-circle` |
+| Hired | `check-circle` |
+| Withdrew | `arrow-uturn-left-circle` |
+| Not selected | `x-circle` |
+
+`circle-dashed` is `circle-empty` broken into dashes (stalled after outreach). `arrow-uturn-left-circle` is a solid disc with a cut-out U-turn arrow, matching `arrow-right-circle`. `clock` and `arrow-uturn-left` stay utility icons.
+
+Outside statuses, Hire uses the non-circle versions: `check` for a confirmed reason, `question-mark` for a not-confirmed reason, `arrow-path` for the step in progress, `minus` for an upcoming step, and `plus` for added. `question-mark-circle` stays the help icon.
 
 ### Additional exports beyond the earlier comparison
 
