@@ -8,7 +8,7 @@ Message threads between a recruiter and a worker, and conversations with Skillit
 - The thread sits on Canvas; the input follows the chat input in `components/forms.md`.
 
 ## Message bubbles
-- **Bubble:** Plaster, 16px corners, 12px padding on all sides, Text-1x Iron.
+- **Bubble:** Plaster, 16px corners, 16px (1em) padding on all sides, one line or many, Text-1x Iron.
 - **Sides:** the person using the app on the right; the other person on the left. Side, not color, says who sent it, so both sides are Plaster.
 - **Width:** at most about 70% of the thread, so even a long message sits clearly to one side.
 - **Spacing:** 4px between messages from the same sender, 16px when the sender changes.
