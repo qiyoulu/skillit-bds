@@ -62,6 +62,12 @@ The [deprecated archive](../assets/icons/legacy/README.md) contains **75 frozen 
 
 Consumers must explicitly select `assets/icons/legacy/` or their copied legacy resolver directory. Old root paths are not automatically restored, and matching Heroicons IDs does not reroute a helper. This is a staged-migration source, not a claim of unchanged-path SemVer compatibility. Keep legacy mobile `phone` and round-cropped `user-circle` separate from the current handset and enclosed-circle assets. See the archive README for migration steps.
 
+## Arrows and chevrons
+
+Arrows mean going somewhere. Use `arrow-left` and `arrow-right` to go back, to step to the previous or next item, to page through results, and to open another page from a list row or link.
+
+Chevrons mean showing, hiding, or resizing something on the current page. Use `chevron-down` and `chevron-up` for dropdowns, accordions, and details. Use `chevron-left` and `chevron-right` to hide or show the sidebar and to expand or collapse a side panel.
+
 ## Naming and migration
 
 Name glyphs by their visible form, using Heroicons vocabulary where the appearance corresponds. Keep Skillit artwork; matching a Heroicons name does not authorize replacing the SVG with Heroicons artwork or make the Rails `heroicon` helper resolve to BDS assets. Keep semantic props (`success`, `error`, `warning`, `info`) independent of asset IDs. Control-state names such as `checkbox-checked`, `radio-unchecked`, and `switch-on` remain appropriate.

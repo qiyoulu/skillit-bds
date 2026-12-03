@@ -428,7 +428,7 @@ A **widow** is a single word left dangling on its own line at the end of a parag
 
 The interface relies on stark, physical separation rather than artificial lighting effects.
 
-- **No layout lines or drop shadows.** Applies to slides, documents, and UI layouts: no divider rules, underlines added beneath headings, table gridlines, or separator strokes between content blocks. Separate content through whitespace, alignment, typography, and Canvas/Plaster surface contrast. Do not inherit borders or shadow effects from presentation themes. Functional chart lines, chart leader lines, control boundaries, link underlines, and keyboard-focus rings follow their existing component/data rules; they are not layout separators.
+- **No layout lines or drop shadows.** Applies to slides, documents, and UI layouts: no divider rules, underlines added beneath headings, table gridlines, or separator strokes between content blocks. Separate content through whitespace, alignment, typography, and Canvas/Plaster surface contrast. Do not inherit borders or shadow effects from presentation themes. Functional chart lines, chart leader lines, control boundaries, link underlines, and keyboard-focus rings follow their existing component/data rules; they are not layout separators. The one exception is the overlay shadow on floating menus and dropdown lists (see `components/navigation.md`).
 - **No colored backgrounds for cards.** Do not use Hard Hat, Bottle Glass, or Traffic Cone as container backgrounds.
 
 ### Surface hierarchy
@@ -437,7 +437,7 @@ Every layout uses four layers, in order of elevation and visual weight:
 
 1. **Ground** — Canvas. The default background for all pages and apps.
 2. **Lifted Surface** — Plaster. Used for cards and isolated containers. Drop shadows are banned; Plaster separates through optical brightness and generous padding. No divider rules or table gridlines. Explicitly specified functional control boundaries use Iron; selection-indicator paint is a separate exception.
-3. **Structure** — Iron. Used for text and explicitly specified functional control boundaries, not layout dividers or table gridlines. It may also be a surface: dark sections, dark-theme decks and documents, floating menus and tooltips, the footer band, modal backdrops and photographic overlays.
+3. **Structure** — Iron. Used for text and explicitly specified functional control boundaries, not layout dividers or table gridlines. It may also be a surface: dark sections, dark-theme decks and documents, tooltips, the footer band, modal backdrops and photographic overlays.
 4. **Signal** — Traffic Cone. Functional action and data cues, not a color-count limit.
 
 ### Rules
