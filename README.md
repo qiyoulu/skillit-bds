@@ -1,5 +1,5 @@
 # Skillit brand guide
-**Version:** v1.11 · **Last updated:** 2026-12-03 · [Release notes](./releases/v1.11.md)
+**Version:** v1.12 · **Last updated:** 2026-12-04 · [Release notes](./releases/v1.12.md)
 
 Use these files when you write, present, design, or build something for Skillit.
 
