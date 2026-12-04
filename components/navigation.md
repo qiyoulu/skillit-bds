@@ -103,16 +103,23 @@ On desktop, the full "Skillit" lockup is visible. When the viewport scales down,
 **Right side:** Primary button ("Join") — Traffic Cone, tactile padding.
 
 ## App shell (Skillit Hire)
-Logged-in product pages use a header across the full width with a sidebar under it. The header carries what applies everywhere; the sidebar carries the product's own sections.
+Logged-in product pages have no header bar. A sidebar on the left carries the logo, global search, the product's sections and the account, and every page gets the full height of the window.
 
-- **Header:** the 64px Canvas row from Primary navigation, spanning the viewport. Left to right: the Hire lockup at `--logo-height` (32px; see `tokens/docs/logo.md`), global search, then flush right any link back to the previous product and the account menu (avatar, name, `chevron-down`). Side padding is `--space-gutter`, so the lockup lines up with the sidebar's icons.
-- **Sidebar:** 240px wide, under the header, holding only top-level product sections (icon plus Text-1x label, 1–2 words). No action buttons: actions such as "New pool" live on their page. Its fill is an open question (an Iron sidebar is not yet an approved Iron surface; see `rules/layout.md`).
+- **Sidebar, expanded:** 272px wide, Plaster, full height. Top to bottom:
+  - the Hire lockup at 24px high with a 32px sidebar toggle (`sidebar-left-chevron-left`, 16px icon) at the right edge, at least 16px apart so they read as two things;
+  - global search, a 40px Canvas pill field;
+  - the top-level sections: icon plus Text-1x label, 1–2 words;
+  - the link back to the previous product, then Settings, then the account (avatar and name) at the bottom.
+- **Sections:** a section with things you jump to (AI Searches, Candidates) is a group with a chevron and a count, such as "Candidates (73)". Only the section you're in is open. Inbox shows its unread count. Home has no count. Hide a group with nothing in it, such as "Archived pools (0)". A section row has two targets. The label goes to the section's page (AI Searches, Candidates), and that page opens the section. The chevron is its own 24px button that only opens or closes the section, without leaving the page, so you can look inside a section from anywhere. The chevron turns and the list slides open in 200–250ms (ease-out). A section's main action is its last item ("New search", "New pool"). A group with no page of its own, such as Starred pools, opens and closes from anywhere on its row. This split is how Notion pages and Gmail labels work: the name opens it, the arrow expands it.
+- **Sidebar, collapsed:** a 64px icon rail: the toggle (`sidebar-left-chevron-right`) at the top, then search, the section icons, the old-product link, Settings and the account avatar. The toggle stays in the same top spot in both states.
+- **Selected section:** a Canvas pill and a SemiBold label.
+- **No action buttons** in the sidebar: actions such as "New pool" live on their page or in a section's list.
 - **Content:** `--space-gutter` side padding (32px from 768px) and `--space-8` (32px) above the first element. Content keeps the 1200px cap from `rules/layout.md`.
-- **Why both bars:** the header holds global tools that are not product sections (search, account, the way back to the old product); a sidebar alone would mix the two, and the 244px Hire lockup does not fit a 240px sidebar with its padding. This follows IBM Carbon's UI shell, where the header holds the product name and global tools and the side panel holds product navigation ([header](https://carbondesignsystem.com/components/UI-shell-header/usage/), [left panel](https://carbondesignsystem.com/components/UI-shell-left-panel/usage/)).
+- **Why no header:** once the account menu moved into the sidebar, a header held only the logo, search and the old-product link, which all fit in the sidebar. Dropping it gives every page 64px more height and puts all navigation in one place, as in Juicebox, Linear, Claude and ChatGPT. The cost is a narrower search field; its results list may be wider than the field.
 
-- **Floating menus and dropdown lists:** white, 16px corners, with one overlay shadow: Iron at 16% (0 8px 24px) plus Iron at 8% (0 1px 2px). This is the only shadow in the system. It shows the menu sits above the page; cards and panels stay flat.
+- **Floating menus and dropdown lists:** white, 16px corners, with one overlay shadow: Iron at 16% (0 8px 24px) plus Iron at 8% (0 1px 2px). The floating action bar for selected items uses the same shadow. These are the only shadows in the system: they show something sits above the page; cards and panels stay flat.
 - **Breadcrumbs:** on every page below a top-level section, above the page title. Only the parent pages, never the current one, since the title already names it. Text-0.75x Iron, underlined links, separated by "/". A top-level page such as Settings has none. On mobile the app bar's back arrow replaces them.
-- **Side panel:** a page can show a panel to the right of its main column, such as search results beside the chat. The panel header holds, left to right, a `chevron-left` to expand the panel to full width, the title, the panel's main action, and `x-mark` to close it. Expanded, the main column shrinks to 320px and the chevron becomes `chevron-right` to collapse. Closed, the main column centers at its cap. No drag-to-resize.
+- **Side panel:** a page can show a panel to the right of its main column, such as search results beside the chat. The panel header holds, left to right, `sidebar-right-chevron-left` (16px icon in a 32px button) to expand the panel to full width, the title, the panel's main action, and `x-mark` to close it. Expanded, the main column shrinks to 320px and the icon becomes `sidebar-right-chevron-right` to collapse. Closed, the panel leaves a 56px bar at the right edge with the expand button and a count, so it's one click to bring back. The title can be a menu (title plus `chevron-down`) that switches what the panel shows, such as results or a review. No drag-to-resize.
 - **Segmented toggles and tabs:** the selected option has a Canvas fill and a SemiBold label; the other options have no fill and a regular label. On a white card the options sit straight on the card. On a Canvas page they sit in a white pill track, so the control reads as one unit next to other white controls. Never Iron fill for selection; Iron reads as a heavy button.
 - **Scroll fade:** wherever scrollable content is cut off, at the top, the bottom, or both, a 40–48px fade from transparent to the surface color shows there is more, for example under a panel header or above a pinned input. Never a border.
 
@@ -121,7 +128,7 @@ For a nav item that leads to a family of offerings, each with its own page. A pl
 
 **Trigger.** A secondary button at the right of the header, after the primary: Canvas fill on the white header, Iron text, pill, Text-1x. It carries a 16px `chevron-down` that turns 180° while the panel is open. While open the button holds its Canvas hover fill. Traffic Cone stays with the primary alone, so one dominant CTA remains.
 
-**Panel.** Plaster, under the header, across the content container; header and panel read as one white surface. Inside, one Canvas card per offering (16px corners), equal width, one column below 899px. Each card keeps its own copy, buttons and "Ideal for" list. Behind the panel, an Iron backdrop at 50%, the same recipe as the modal backdrop, below the header.
+**Panel.** Plaster, under the header, across the content container; header and panel read as one white surface. Inside, one Canvas card per offering (16px corners), equal width, one column below 899px. Each card keeps its own copy, buttons and "Ideal for" list. Behind the panel, the modal backdrop (Iron at 40% with an 8px blur), below the header.
 
 **Audience line.** One line of Text-1x Iron below the cards, naming who the menu serves. Sentence case; acronyms keep their capitals (ENR). It carries no claim and no closing period.
 
@@ -138,12 +145,13 @@ For a nav item that leads to a family of offerings, each with its own page. A pl
 ## Mobile tab bar (app)
 Bottom navigation between the app's top-level sections, on phones only. Tablets and desktop use the sidebar.
 
-- **Tabs:** four, each a 24px icon over a one-word Text-0.75x label (Home, Search, Candidates, Inbox). Never icon-only.
+- **Tabs:** five, each a 24px icon over a short Text-0.75x label: Home, Searches, Candidates, Inbox, and the account (avatar and the person’s name, as on desktop) at the right end. One word where possible. Never icon-only.
 - **Active tab:** the icon sits in a 40px Canvas circle, like the selected item on the desktop icon rail, and the label is bold. Inactive tabs have no circle, a regular label, and Iron at full opacity.
 - **Always visible** on top-level screens. A modal or full-screen task may cover it.
 - **Navigation only.** Actions that act on the screen go in the screen or a bottom bar, never in the tab bar.
 - **Badges:** a small Traffic Cone dot only for something that needs attention, such as unread messages. No counts.
-- **Size:** 72px tall plus `env(safe-area-inset-bottom)`, Plaster, each tab at least 40 × 40px.
+- **Size:** 72px tall plus `env(safe-area-inset-bottom)`, Plaster, tabs share the width equally, each at least 40 × 40px.
+- **Bulk actions:** when items are selected, a white drawer with the count, Clear and the actions sits directly above the tab bar. On desktop the same actions float in a white pill bar at the bottom of the page, with the overlay shadow.
 
 ## Back and forward sticky bar
 

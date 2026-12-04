@@ -428,7 +428,7 @@ A **widow** is a single word left dangling on its own line at the end of a parag
 
 The interface relies on stark, physical separation rather than artificial lighting effects.
 
-- **No layout lines or drop shadows.** Applies to slides, documents, and UI layouts: no divider rules, underlines added beneath headings, table gridlines, or separator strokes between content blocks. Separate content through whitespace, alignment, typography, and Canvas/Plaster surface contrast. Do not inherit borders or shadow effects from presentation themes. Functional chart lines, chart leader lines, control boundaries, link underlines, and keyboard-focus rings follow their existing component/data rules; they are not layout separators. The one exception is the overlay shadow on floating menus and dropdown lists (see `components/navigation.md`).
+- **No layout lines or drop shadows.** Applies to slides, documents, and UI layouts: no divider rules, underlines added beneath headings, table gridlines, or separator strokes between content blocks. Separate content through whitespace, alignment, typography, and Canvas/Plaster surface contrast. Do not inherit borders or shadow effects from presentation themes. Functional chart lines, chart leader lines, control boundaries, link underlines, and keyboard-focus rings follow their existing component/data rules; they are not layout separators. The one exception is the overlay shadow on floating menus, dropdown lists and floating action bars (see `components/navigation.md`).
 - **No colored backgrounds for cards.** Do not use Hard Hat, Bottle Glass, or Traffic Cone as container backgrounds.
 
 ### Surface hierarchy

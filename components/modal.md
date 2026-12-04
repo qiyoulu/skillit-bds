@@ -12,7 +12,7 @@
 A modal is a **focused task surface** — it interrupts the current flow to demand attention or input. The worker must act before returning to the main content. The backdrop signals that the main content is temporarily inaccessible.
 
 ## Anatomy
-1. **Backdrop** — full viewport overlay, `--color-foreground` at 50% opacity
+1. **Backdrop** — full viewport overlay, `--color-foreground` at 40% opacity with an 8px background blur
 2. **Panel** — Plaster fill, 16px corners, `max-width: 560px` (full-width mobile)
 3. **Header** — title (`--text-1.5x`, Semibold) + close button (icon-only, 40×40 hit area)
 4. **Body** — scrollable content area
@@ -28,13 +28,16 @@ A modal is a **focused task surface** — it interrupts the current flow to dema
 **Mobile behavior:** Modal slides up from the bottom as a bottom sheet. Swipe down to close (optional, not required). Full-width; body and header use the padding in the recipes below.
 
 ## Backdrop
+Iron at 40% plus an 8px blur of the page behind. The panel itself stays solid, never translucent, so its text stays readable. Use the same backdrop for every overlay.
+
 ```css
 .modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: var(--z-overlay); /* 30 */
-  background-color: var(--color-foreground);
-  opacity: 0.5;
+  background-color: color-mix(in srgb, var(--color-foreground) 40%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   transition: opacity var(--duration-fast) var(--ease-out);
 }
 ```

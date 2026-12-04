@@ -66,7 +66,7 @@ Consumers must explicitly select `assets/icons/legacy/` or their copied legacy r
 
 Arrows mean going somewhere. Use `arrow-left` and `arrow-right` to go back, to step to the previous or next item, to page through results, and to open another page from a list row or link.
 
-Chevrons mean showing, hiding, or resizing something on the current page. Use `chevron-down` and `chevron-up` for dropdowns, accordions, and details. Use `chevron-left` and `chevron-right` to hide or show the sidebar and to expand or collapse a side panel.
+Chevrons mean showing, hiding, or resizing something on the current page. Use `chevron-down` and `chevron-up` for dropdowns, accordions, and details. Hiding or showing the sidebar and expanding or collapsing a side panel use the sidebar icons, which carry their own chevron: `sidebar-left-chevron-left` and `sidebar-left-chevron-right` for the sidebar, `sidebar-right-chevron-left` and `sidebar-right-chevron-right` for a panel on the right.
 
 ## Naming and migration
 

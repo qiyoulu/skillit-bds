@@ -21,7 +21,7 @@
 These are the rules most often violated. Verify every output against them.
 
 1. **No authored UI hex colors.** Use canonical CSS variables for UI styling. Canonical source tables, explicit token/export workflows, and unchanged approved SVG/graphic exports may contain literal hex paint. This exemption does not permit new UI colors or silent recoloring of fixed logo artwork. If a token is missing, flag it; do not invent or approximate it.
-2. **No layout lines or drop shadows.** Applies to slides, documents, and UI layouts: no divider rules, underlines added beneath headings, table gridlines, or separator strokes between content blocks. Separate content through whitespace, alignment, typography, and Canvas/Plaster surface contrast. Do not inherit borders or shadow effects from presentation themes. Functional chart lines, chart leader lines, control boundaries, link underlines, and keyboard-focus rings follow their existing component/data rules; they are not layout separators. The one exception is the overlay shadow on floating menus and dropdown lists (see `components/navigation.md`).
+2. **No layout lines or drop shadows.** Applies to slides, documents, and UI layouts: no divider rules, underlines added beneath headings, table gridlines, or separator strokes between content blocks. Separate content through whitespace, alignment, typography, and Canvas/Plaster surface contrast. Do not inherit borders or shadow effects from presentation themes. Functional chart lines, chart leader lines, control boundaries, link underlines, and keyboard-focus rings follow their existing component/data rules; they are not layout separators. The one exception is the overlay shadow on floating menus, dropdown lists and floating action bars (see `components/navigation.md`).
 3. **No centered text.** Flush-left alignment only, headlines included.
 4. **No intermediate container radii.** Use `0px` for editable fields/checkbox boxes/axis-based chart bars/table rows (comparison and progress bars are pills; presentation column charts use `16px`; see data viz), `16px` for static containers, and pill (`9999px`) for button-like actions. Radio/status circles and circular selection indicators may use `50%` geometry; this is not another container-radius tier. `4px` and `8px` container radii are banned.
 5. **No title case, no all-caps in UI text.** Sentence case only. Exceptions: industry acronyms (OSHA, HVAC, AI), proper nouns (Skillit, New York), the logo wordmark (a fixed graphic asset, never retyped), user-entered data, and direct quotes (preserve source capitalization).
@@ -209,7 +209,7 @@ Hover states: each color has a `-hover` variant (e.g., `--color-surface-hover`).
 ## 11. VALIDATION CHECKLIST — run before every output
 
 1. Authored UI styles use canonical variables, no hex or duplicate aliases; allow source tables, explicit token/export workflows, and unchanged approved asset paint (§1.1).
-2. No `box-shadow` on any element, except the overlay shadow on floating menus and dropdown lists.
+2. No `box-shadow` on any element, except the overlay shadow on floating menus, dropdown lists and floating action bars.
 3. No `text-align: center` anywhere.
 4. Container radii are `0px`, `16px`, or pill; circular radio/status/selection geometry may use `50%`, not a new radius tier.
 5. Authored UI copy is sentence case; acronyms, proper nouns, fixed wordmark, user data, and direct quotes retain capitalization.
