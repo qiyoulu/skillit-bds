@@ -25,6 +25,7 @@ module.exports = {
         skillit: {
           canvas: 'var(--color-background)',
           plaster: 'var(--color-surface)',
+          peach: 'var(--color-surface-selected)',
           iron: 'var(--color-foreground)',
           'traffic-cone': 'var(--color-primary)',
           'hard-hat': 'var(--color-warning)',

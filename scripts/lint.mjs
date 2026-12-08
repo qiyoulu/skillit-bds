@@ -57,11 +57,12 @@ const approvedIconPaints = new Map(Object.entries({
   'puzzle-piece.svg': ['#33663d'],
   'pause-circle.svg': ['#232f36', '#ffffff'],
   'play-circle.svg': ['#232f36', '#ffffff'],
-  'radio-checked.svg': ['#ef6f1a', '#ffffff'],
+  'radio-checked.svg': ['#ef6f1a', '#232f36'],
   'radio-unchecked.svg': ['#f7f1ed'],
   'switch-off.svg': ['#ffffff', '#232f36'],
   'switch-on.svg': ['#ffffff', '#33663d'],
-  'exclamation-triangle.svg': ['#feb11c', '#ffffff'],
+  'exclamation-triangle.svg': ['#feb11c', '#232f36'],
+  'checkbox-bar.svg': ['#ef6f1a', '#232f36'],
 }).map(([name, paints]) => [resolve(repo, 'assets/icons', name), new Set(paints)]));
 const approvedPaintsFor = path => approvedIconPaints.get(resolve(path)) || new Set();
 

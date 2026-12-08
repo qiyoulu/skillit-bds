@@ -91,6 +91,9 @@
          'link': { $value: '#0077A0', $type: 'color', $description: "Painter's Tape accessible variant — Opt-in only, never a default; the default is Painter's Tape. Opt in where AA is required and Painter's Tape fails. 4.5244:1 on Canvas, 5.0647:1 on Plaster. Text, icons and focus on light surfaces only; never fills, chart data or print." },
          'link-hover': { $value: 'color-mix(in oklab, var(--color-link-accessible), black 10%)', $type: 'color', $description: "Painter's Tape accessible hover — accessible set only; 5.6626:1 on Canvas, 6.3388:1 on Plaster. Never pair with default link tokens." },
       },
+      selected: {
+         'surface': { $value: '#FFE4D6', $type: 'color', $description: 'Peach — selected card or row on Plaster. Carried with the checked Traffic Cone checkbox, never color alone; does not change on hover.' },
+      },
       hover: {
          'bg': { $value: 'color-mix(in oklab, var(--color-background), black 10%)',
             $type: 'color',

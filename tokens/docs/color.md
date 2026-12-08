@@ -29,6 +29,14 @@
 
 **Print status:** This is the single process-color reference table. Existing CMYK numbers are provisional and unprofiled, not approved RGB-to-CMYK conversions or press-ready recipes. Canvas process values conflict with an older instruction table; neither recipe is resolved by `tokens/tokens.json5`. Do not select a paper/process recipe from those percentages. Confirm stock, output ICC profile, and printer conversion, then approve physical proofs on the actual stock before production. Canvas/Plaster may be represented by the paper itself; do not infer that their screen hex values mandate an ink coverage.
 
+## Selected state
+
+| Token | Name | Hex | Use |
+| ----- | ---- | --- | --- |
+| `--color-surface-selected` | Peach | `#FFE4D6` | Selected card or row on Plaster |
+
+A selected card is Peach, with the checked Traffic Cone checkbox carrying the state so it never rests on color alone. It does not change on hover. Iron text on Peach passes AA. Tables keep the rule in `components/tables.md`: no tinted row, only the checkbox.
+
 ## Hover states
 
 Hover colors are generated with `color-mix(in oklab, base, black 10%)` — mixing 10% black in OKLab, not reducing relative luminance by exactly 10%. Hover values live in `tokens/tokens.json5` as `color-mix()` expressions; do not recompute hex.
@@ -148,6 +156,8 @@ Opt-in darker steps of the three brand colors that fail contrast on light surfac
   --color-link-accessible: #0077A0;
   --color-link-accessible-hover: color-mix(in oklab, var(--color-link-accessible), black 10%);
   /* sets: a context uses the default set or the accessible set, never a mix */
+
+  --color-surface-selected: #FFE4D6;
 
   --color-background-hover: color-mix(in oklab, var(--color-background), black 10%);
   --color-surface-hover: color-mix(in oklab, var(--color-surface), black 10%);

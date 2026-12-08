@@ -24,11 +24,12 @@ module IconColors
     'puzzle-piece.svg' => %w[#33663d],
     'pause-circle.svg' => %w[#232f36 #ffffff],
     'play-circle.svg' => %w[#232f36 #ffffff],
-    'radio-checked.svg' => %w[#ef6f1a #ffffff],
+    'radio-checked.svg' => %w[#ef6f1a #232f36],
     'radio-unchecked.svg' => %w[#f7f1ed],
     'switch-off.svg' => %w[#ffffff #232f36],
     'switch-on.svg' => %w[#ffffff #33663d],
-    'exclamation-triangle.svg' => %w[#feb11c #ffffff]
+    'exclamation-triangle.svg' => %w[#feb11c #232f36],
+    'checkbox-bar.svg' => %w[#ef6f1a #232f36]
   }.transform_values { |paints| Set.new(paints).freeze }.freeze
   SEMANTIC_COLORS = %w[#33663d #feb11c #c8102e #007ca6].freeze
   COMPLEX_ELEMENTS = %w[style defs mask filter linearGradient radialGradient pattern image use].freeze

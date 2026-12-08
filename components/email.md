@@ -1,5 +1,5 @@
 # Email — Skillit Kit BDS
-**Last updated:** 2026-10-29
+**Last updated:** 2026-12-08
 ---
 ## Rules
 - All components use tokens from `tokens/docs/color.md`, `tokens/docs/typography.md`, and `tokens/docs/spacing.md`. Never hardcode values.
@@ -32,7 +32,19 @@
 - Footer legal links (Preferences / Unsubscribe / Terms of use / Privacy policy) are NOT underlined. Split into two rows if a single row overflows (subscription row, then legal row).
 - Social icons: 24px display, 16px (`--space-4`) between glyphs. No globe/website icon — the logo already links to the site.
 - **Footer hit areas:** footer links and social icons keep a hit area of at least 40px in both dimensions (44px preferred) by padding the link or its table cell, not by growing the glyph or the type. Footer links are 16px text with 11px vertical padding (44px tall).
-- **Reason line:** the footer opens with one plain sentence saying why the reader got the email (for example, "You're receiving this email because you're a Skillit member."), above Preferences / Unsubscribe.
+- **Reason line:** the footer opens with one plain sentence saying why the reader got the email (for example, "You're receiving this email because you're a Skillit member."), above Preferences / Unsubscribe. In security and account emails the reason line names this reader's role in the change, so it differs by recipient, and there is no Preferences / Unsubscribe row.
+
+## Security and account emails
+For emails about a change to someone's account, such as a new sign-in email or password. Each goes to one person and asks them to check whether they made the change.
+
+- **Order:** title, one opening sentence saying what happened, a details card, then what to do: "If this was you…", "If it wasn't you…", the button, and the support line. The reader sees the facts before deciding whether it was them.
+- **Details card:** a Plaster card holding only facts, as label and value rows with SemiBold labels: When, Device (browser and OS), Location (approximate, "Near Brooklyn, NY"). Explanations and buttons never go on the card.
+- **Times:** in the reader's own time zone with its abbreviation ("1:42 PM ET"), never UTC. A link that expires gives its deadline, not only its length ("The link works for 24 hours, until December 5, 2026, 1:42 PM ET.").
+- **Addresses:** mask an address the reader doesn't own (r•••@example.com) in SemiBold, and stop mail apps from turning its domain into a link.
+- **Support:** every email ends the content with a way to reach a person ("Questions? Email customers@skillit.com."), including the one sent to a new address. The email after a change also says what to do beyond the button, such as asking a teammate to check recent activity.
+- **Fallback link:** an email whose main action is a link also prints the link under the button.
+- **Footer:** add "Skillit never asks for your password by email." between the reason line and the copyright.
+- **Logo:** the product's lockup (SKILLIT Hire for Hire accounts), as in `tokens/docs/logo.md`.
 
 ## Hero stat
 Display statistics use the 8x typography tier: 128px, weight 700, line-height 0.8, tracking -7.68px, Traffic Cone (`--color-primary`). Unit glyphs (%, hrs) scale down proportionally (64px, tracking -3.84px). Full-width is not possible inside the 600px column; 128px is the maximum.

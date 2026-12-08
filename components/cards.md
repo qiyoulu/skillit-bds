@@ -42,11 +42,11 @@ Feature cards (quote cards, author blocks, standalone panels) use generous paddi
 .card-interactive:hover {
    background-color: var(--color-surface-hover);
 }
-/* Selected state — a persistent fill, carried by the checked indicator, never color alone.
-   The fill matches hover, so a selected card shows the Traffic Cone checkbox (checkboxes.md)
-   and does not change again on hover. */
-.card-interactive[aria-selected="true"] {
-   background-color: var(--color-surface-hover);
+/* Selected state — Peach, carried by the checked Traffic Cone checkbox (checkboxes.md),
+   never color alone. It does not change again on hover. */
+.card-interactive[aria-selected="true"],
+.card-interactive[aria-selected="true"]:hover {
+   background-color: var(--color-surface-selected);
    color: var(--color-foreground);
 }
 /* Structured surface */

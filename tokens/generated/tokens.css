@@ -21,6 +21,7 @@
   --color-link-accessible: #0077A0;     /* Painter's Tape accessible */
   --color-link-accessible-hover: color-mix(in oklab, var(--color-link-accessible), black 10%); /* accessible set only */
   /* sets: a context uses the default set or the accessible set, never a mix */
+  --color-surface-selected: #FFE4D6;    /* Peach — selected card */
   /* hover states — color-mix(in oklab, base, black 10%) */
   --color-background-hover: color-mix(in oklab, var(--color-background), black 10%);       /* Canvas hover */
   --color-surface-hover: color-mix(in oklab, var(--color-surface), black 10%);  /* Plaster hover */

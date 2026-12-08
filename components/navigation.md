@@ -1,5 +1,5 @@
 # Navigation — Skillit Kit BDS
-**Last updated:** 2026-10-24
+**Last updated:** 2026-12-08
 ---
 ## Rules
 - All components use tokens from `tokens/docs/color.md`, `tokens/docs/typography.md`, and `tokens/docs/spacing.md`. Never hardcode values.
@@ -111,7 +111,7 @@ Logged-in product pages have no header bar. A sidebar on the left carries the lo
   - the top-level sections: icon plus Text-1x label, 1–2 words;
   - the link back to the previous product, then Settings, then the account (avatar and name) at the bottom.
 - **Sections:** a section with things you jump to (AI Searches, Candidates) is a group with a chevron and a count, such as "Candidates (73)". Only the section you're in is open. Inbox shows its unread count. Home has no count. Hide a group with nothing in it, such as "Archived pools (0)". A section row has two targets. The label goes to the section's page (AI Searches, Candidates), and that page opens the section. The chevron is its own 24px button that only opens or closes the section, without leaving the page, so you can look inside a section from anywhere. The chevron turns and the list slides open in 200–250ms (ease-out). A section's main action is its last item ("New search", "New pool"). A group with no page of its own, such as Starred pools, opens and closes from anywhere on its row. This split is how Notion pages and Gmail labels work: the name opens it, the arrow expands it.
-- **Sidebar, collapsed:** a 64px icon rail: the toggle (`sidebar-left-chevron-right`) at the top, then search, the section icons, the old-product link, Settings and the account avatar. The toggle stays in the same top spot in both states.
+- **Sidebar, collapsed:** a 64px icon rail: the toggle (`sidebar-left-chevron-right`, a 24px icon in a 40px button like the rail's other icons) at the top, then search, the section icons, the old-product link, Settings and the account avatar. The toggle stays in the same top spot in both states.
 - **Selected section:** a Canvas pill and a SemiBold label.
 - **No action buttons** in the sidebar: actions such as "New pool" live on their page or in a section's list.
 - **Content:** `--space-gutter` side padding (32px from 768px) and `--space-8` (32px) above the first element. Content keeps the 1200px cap from `rules/layout.md`.
@@ -122,6 +122,7 @@ Logged-in product pages have no header bar. A sidebar on the left carries the lo
 - **Side panel:** a page can show a panel to the right of its main column, such as search results beside the chat. The panel header holds, left to right, `sidebar-right-chevron-left` (16px icon in a 32px button) to expand the panel to full width, the title, the panel's main action, and `x-mark` to close it. Expanded, the main column shrinks to 320px and the icon becomes `sidebar-right-chevron-right` to collapse. Closed, the panel leaves a 56px bar at the right edge with the expand button and a count, so it's one click to bring back. The title can be a menu (title plus `chevron-down`) that switches what the panel shows, such as results or a review. No drag-to-resize.
 - **Segmented toggles and tabs:** the selected option has a Canvas fill and a SemiBold label; the other options have no fill and a regular label. On a white card the options sit straight on the card. On a Canvas page they sit in a white pill track, so the control reads as one unit next to other white controls. Never Iron fill for selection; Iron reads as a heavy button.
 - **Scroll fade:** wherever scrollable content is cut off, at the top, the bottom, or both, a 40–48px fade from transparent to the surface color shows there is more, for example under a panel header or above a pinned input. Never a border.
+- **Pages opened from an email link** (confirming an email change, an expired or used link, the wrong account): no sidebar or app bar, even when signed in. They follow the email that led there: Canvas, the Hire lockup, a 600px column, the title, the explanation, then the button, and the Iron footer with the mark and copyright. A card holds only facts worth checking, such as the current and new address; explanations and buttons sit on the page in reading order, and each button comes right after the text that says why to press it. The way back into the app is the button ("Go to Settings"), not navigation. Why: these are one-step security pages, the signed-in account may be the wrong one, and a page that looks like the email reads as genuine.
 
 ## Mega menu panel (marketing site)
 For a nav item that leads to a family of offerings, each with its own page. A plain destination stays a plain link. The panel is a marketing-site pattern, not an app one.
