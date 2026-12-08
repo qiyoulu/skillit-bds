@@ -35,7 +35,7 @@ SVG exports are stored in the Rails app at `app/assets/images/bds/icons/`. Rails
 Component CSS recipes with `url()` are intended to be assembled into a consumer-owned stylesheet beside `tokens/generated/tokens.css`, with the repository asset tree preserved. From that directory, `../../assets/icons/check.svg` resolves to the supplied asset. This stylesheet is a deployment convention, not a generated file shipped by this repo. If CSS is moved, bundled, or pasted into an inline `<style>` (including Squarespace Custom CSS), rewrite URLs to the deployed asset paths; inline CSS resolves against the HTML document, not this Markdown file. Prose asset paths are repository-relative, not literal CSS URLs.
 
 ### Tinting and status
-The current imported export contains **127 SVGs**, including 31 additional assets beyond the earlier 75-asset comparison. The current set contains **112 tintable utility exports** using `currentColor` and **15 approved exports** retaining their source paint: 13 semantic/multicolor, plus the single-color `checkbox-unchecked.svg` and `radio-unchecked.svg`. Future raw exports may still need normalization. Never flatten all layers into one inherited color or substitute older geometry.
+The current imported export contains **129 SVGs**, including 31 additional assets beyond the earlier 75-asset comparison. The current set contains **114 tintable utility exports** using `currentColor` and **15 approved exports** retaining their source paint: 13 semantic/multicolor, plus the single-color `checkbox-unchecked.svg` and `radio-unchecked.svg`. Future raw exports may still need normalization. Never flatten all layers into one inherited color or substitute older geometry.
 
 - `check.svg` is the revised standalone angular check; `check-circle.svg` has a green circular ground and opaque white check. `x-octagon.svg` and both information variants also retain semantic-colored grounds and opaque white inner glyphs; `exclamation-triangle.svg` keeps its Hard Hat ground with an opaque Iron glyph, since white fails contrast on yellow, not transparent cutouts. Render these as full images or inline components; a combined alpha mask erases their glyph contrast. Only the standalone glyph is suitable for checkbox/chip inner masks.
 - `play.svg` is a standalone filled triangle, not a circular knockout; `pause.svg` is a standalone pause glyph. `play-circle.svg` and `pause-circle.svg` retain opaque dark circles and white inner glyphs. White areas are painted layers, not transparent knockouts.
@@ -130,7 +130,7 @@ The previous IDs below are migration history, not additional shipped aliases. Up
 
 ## Complete imported inventory
 
-All 127 filenames below are delivered assets, not planned metaphors. Resolver IDs are the exact filenames without `.svg`. Semantic props/classes such as `error`, `warning`, `success`, and `info` remain independent of filenames. User-selected `saw`, `concrete`, `pipe`, `user-hat`, and `user-round` are authoritative; do not substitute recommended library names.
+All 129 filenames below are delivered assets, not planned metaphors. Resolver IDs are the exact filenames without `.svg`. Semantic props/classes such as `error`, `warning`, `success`, and `info` remain independent of filenames. User-selected `saw`, `concrete`, `pipe`, `user-hat`, and `user-round` are authoritative; do not substitute recommended library names.
 
 - `arrow-down-circle.svg`, `arrow-down-left.svg`, `arrow-down-right.svg`, `arrow-down.svg`, `arrow-left-circle.svg`
 - `arrow-left-right.svg`, `arrow-left.svg`, `arrow-path.svg`, `arrow-right-circle.svg`, `arrow-right.svg`
@@ -157,11 +157,12 @@ All 127 filenames below are delivered assets, not planned metaphors. Resolver ID
 - `circle-half.svg`, `circle-three-quarter.svg`, `ellipsis-horizontal.svg`, `hard-hat.svg`, `minus.svg`
 - `no-symbol.svg`, `slash-circle.svg`, `circle-dashed.svg`, `arrow-uturn-left-circle.svg`, `question-mark.svg`
 - `magnifying-glass-sparkle.svg`, `sidebar-left.svg`, `sidebar-left-chevron-left.svg`, `sidebar-left-chevron-right.svg`, `sidebar-right.svg`
-- `sidebar-right-chevron-left.svg`, `sidebar-right-chevron-right.svg`, `stop.svg`
+- `sidebar-right-chevron-left.svg`, `sidebar-right-chevron-right.svg`, `stop.svg`, `hand-thumb-up.svg`
+- `hand-thumb-down.svg`
 
 ### Skillit Hire additions
 
-Twelve tintable (`currentColor`) icons added for Skillit Hire. `circle` is a solid disc; `circle-empty`, `circle-quarter`, `circle-half` and `circle-three-quarter` are the candidate-status progress family, named by how full the circle is. `no-symbol` (outlined circle with a slash, Heroicons name) marks closed statuses; `slash-circle` is a separate solid disc with a cut-out slash. `hard-hat` marks trade (replacing `wrench` in Hire filters); `user-hat` remains the worker icon. `chat-bubble-left` is Reach out, `ellipsis-horizontal` opens row and card menus, `archive-box` is archive, and `minus` pairs with `plus`. Later additions: `magnifying-glass-sparkle` is AI Search; `sidebar-left` and `sidebar-right` show a sidebar or side panel, and their `-chevron-left` and `-chevron-right` versions are the toggles that hide, show, expand or collapse it; `stop` is a solid square, the media-control partner of `play` and `pause`. `saw` was redrawn one block lower so it stays inside the canvas.
+Twelve tintable (`currentColor`) icons added for Skillit Hire. `circle` is a solid disc; `circle-empty`, `circle-quarter`, `circle-half` and `circle-three-quarter` are the candidate-status progress family, named by how full the circle is. `no-symbol` (outlined circle with a slash, Heroicons name) marks closed statuses; `slash-circle` is a separate solid disc with a cut-out slash. `hard-hat` marks trade (replacing `wrench` in Hire filters); `user-hat` remains the worker icon. `chat-bubble-left` is Reach out, `ellipsis-horizontal` opens row and card menus, `archive-box` is archive, and `minus` pairs with `plus`. Later additions: `magnifying-glass-sparkle` is AI Search; `sidebar-left` and `sidebar-right` show a sidebar or side panel, and their `-chevron-left` and `-chevron-right` versions are the toggles that hide, show, expand or collapse it; `stop` is a solid square, the media-control partner of `play` and `pause`. `hand-thumb-up` and `hand-thumb-down` tune the AI's recommendations (for example, on a candidate in a review); they are not a feedback or rating control. `saw` was redrawn one block lower so it stays inside the canvas.
 
 ### Candidate status icons
 
