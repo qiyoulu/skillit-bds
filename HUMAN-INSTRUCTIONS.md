@@ -66,7 +66,7 @@ Use a familiar icon and a clear label with a status. For example, a warning shou
 **Don’t**
 - Don’t use color alone to explain a status or a chart.
 - Don’t use status colors as page backgrounds, card fills, or decoration.
-- Don’t add gradients or invent new colors.
+- Don’t add gradients between colors or invent new colors. A fade of one color, such as a scroll fade, is fine.
 - Don’t use orange for body text or color headings just to show their rank.
 
 Some approved treatments have known readability limitations. A label does not fix low contrast. Get design review rather than changing the color yourself or calling the treatment accessible without checking.
@@ -227,7 +227,7 @@ The “72 hours” claim is blocked from reuse. Published copy measures profile 
 - [ ] Text is left-aligned, sentence case, and readable at the final size.
 - [ ] Each section has one dominant next step; orange has a purpose.
 - [ ] Backgrounds are Canvas or Plaster; statuses have clear labels.
-- [ ] There are no decorative lines, shadows, gradients, or added colors.
+- [ ] There are no decorative lines, shadows, gradients between colors, or added colors.
 - [ ] Logos and icons are approved and unchanged; imagery is genuine.
 - [ ] Email text, including the footer, is at least 16px.
 - [ ] Links work, line breaks hold up, and the finished piece has had a human review.

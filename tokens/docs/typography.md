@@ -268,6 +268,7 @@ To lock text into the rigid 8px/16px baseline grid, vertical spacing between tex
 - **UI Lists:** 16px (`--space-4`). Interactive lists (like a feed of jobs in the app) use a wider gap to protect the 40px minimum touch target rule.
 
 **Blockquotes**
+- **Scope:** these rules apply to standalone quote cards. Inline evidence quotes in product UI use Text-1x for the quote and a Text-0.75x label in opaque Iron for attribution.
 - **Container:** Place quotes inside a Plaster (`#FFFFFF`) card container with 16px border radius. It uses standard card padding.
 - **Headshot sizing:** Lock headshots to 128px desktop / 64px mobile — never scale by font-size ratio. See `components/quote-cards.md`.
 - **Typography:** Roman only. Do not italicize the entire quote (reserve italics for emphasis or titles of works).
