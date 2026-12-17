@@ -180,3 +180,10 @@ test('design checks cite their hard-ban ID and section', () => {
   assert.equal(cited.text_align_center, 'HARD-03 LLM-INSTRUCTIONS.md §1.3');
   assert.equal(cited.radius_scale, 'HARD-04 LLM-INSTRUCTIONS.md §1.4');
 });
+
+test('box-shadow allows none and the overlay token, nothing else', () => {
+  assert.ok(!has(external('.menu { box-shadow: var(--shadow-overlay); } .card { box-shadow: none; }'), 'box_shadow'));
+  const raw = external('.card { box-shadow: 0 1px 2px var(--color-foreground); }');
+  assert.ok(has(raw, 'box_shadow'));
+  assert.match(raw.findings.find(f => f.rule === 'box_shadow').suggestion, /--shadow-overlay/);
+});

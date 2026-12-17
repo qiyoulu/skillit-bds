@@ -63,6 +63,9 @@ module.exports = {
         soft: 'var(--radius-soft)',
         pill: 'var(--radius-pill)'
       },
+      boxShadow: {
+        overlay: 'var(--shadow-overlay)' // floating menus, dropdown lists and floating action bars only
+      },
       spacing: {
         '1': 'var(--space-1)',
          '1.5': 'var(--space-1\\.5)',

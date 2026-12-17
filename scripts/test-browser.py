@@ -27,6 +27,9 @@ for key, token in base['color'].items():
                 expected['--color-' + renames.get(base_name, base_name) + '-accessible-hover'] = acc['$value']
             else:
                 expected['--color-' + renames.get(name, name) + '-accessible'] = acc['$value']
+    elif key == 'selected':
+        for name, sel in token.items():
+            expected['--color-' + name + '-selected'] = sel['$value']
     else:
         expected['--color-' + renames.get(key, key)] = token['$value']
 for name, token in base['spacing'].items():

@@ -240,6 +240,7 @@ function cssVarFor(path) {
     if (segs[2] === 'weight') return `--weight-${segs[3]}`;
   }
   if (segs[1] === 'radius') return `--radius-${segs[2]}`;
+  if (segs[1] === 'shadow') return `--shadow-${segs[2]}`;
   if (segs[1] === 'layout') return `--${segs.slice(2).join('-')}`;
   if (segs[1] === 'breakpoint') return `--breakpoint-${segs[2]}`;
   if (segs[1] === 'motion') {
@@ -575,8 +576,10 @@ function lintExternalFile(pathStr) {
 
   // box_shadow
   if (isCss) {
-    for (const h of scan(text, /box-shadow\s*:/g)) {
-      report({ rule: 'box_shadow', severity: 'error', scope: rel(pathStr), line: h.line, message: `box-shadow present on line ${h.line}`, suggestion: 'separate surfaces with background contrast instead' });
+    for (const h of scanCapture(text, /box-shadow\s*:\s*([^;}]+)/g)) {
+      const value = h.value.replace(/!important/i, '').trim();
+      if (/^(?:none|var\(--shadow-overlay\)|inherit|initial|unset|revert)$/i.test(value)) continue;
+      report({ rule: 'box_shadow', severity: 'error', scope: rel(pathStr), line: h.line, message: `box-shadow ${value} on line ${h.line}`, suggestion: 'no shadows; a floating menu, dropdown list or floating action bar uses var(--shadow-overlay)' });
     }
   }
 

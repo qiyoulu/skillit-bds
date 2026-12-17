@@ -241,6 +241,9 @@
       soft: { $value: '16px', $type: 'dimension', $description: 'alias of sharp. static containers, photos, cards — 16px corners; inner glyph geometry uses its documented silhouette' },
       pill: { $value: '9999px', $type: 'dimension', $description: 'button-like actions and interactive badges — 9999px; status/selection indicator shape alone does not imply action.' },
     },
+    shadow: {
+      overlay: { $value: '0 8px 24px #232F3629, 0 1px 2px #232F3614', $type: 'shadow', $description: 'the only shadow: floating menus, dropdown lists and floating action bars. Iron at 16% (0 8px 24px) plus Iron at 8% (0 1px 2px)' },
+    },
     layout: {
       'max-width-content': { $value: '1200px', $type: 'dimension', $description: 'website / marketing grid max content width — centered; 32px side padding from 768px, so the cap is reached at 1264px' },
       'column-min-width': { $value: '326px', $type: 'dimension', $description: 'single grid column minimum width — below this the column content breaks' },

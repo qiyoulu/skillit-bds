@@ -170,6 +170,9 @@
   --radius-soft: 16px;
   --radius-pill: 9999px;
 
+  /* shadow — floating menus, dropdown lists and floating action bars only */
+  --shadow-overlay: 0 8px 24px #232F3629, 0 1px 2px #232F3614;
+
   /* layout constants */
   --max-width-content: 1200px;
   --column-min-width: 326px;
