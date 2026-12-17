@@ -16,25 +16,23 @@ Use these files when you write, present, design, or build something for Skillit.
 
 ### Use Claude
 
-The **skillit-bds** skill teaches Claude these rules. Claude reads what the task needs, checks its draft with the linter and says what it could not check.
+Claude already has these rules through Skillit's organization skill, so most people do not need to install anything. Just ask: Claude uses the rules for Skillit work. Say what you are making and where it is going, for example "a LinkedIn post about our Dallas hiring event". Review the result before you share it; Claude cannot approve a claim or replace a brand review.
 
-**Install**
+To check the version, ask Claude "Which version of the Skillit brand system are you using?" If it is older than this README (v1.15), tell design.
 
-1. Download the ZIP as above. Do not unzip it.
+**Test a change (design and engineering)**
+
+To try rules before they reach everyone, install your own copy:
+
+1. On GitHub, choose **Code → Download ZIP**. Do not unzip it.
 2. In Claude, open **Plugins** ([claude.ai/plugins](https://claude.ai/plugins)), select **Add**, then **Upload plugin**, and choose the ZIP.
-3. Check that **skillit-bds** appears under **Your plugins**.
+3. Check that **skillit-bds** appears under **Your plugins**, then type `/` and pick it.
 
-If there is no **Upload plugin**, ask an organization owner to turn on uploads.
+Remove your copy when you are done (open it on the Plugins page and choose **Remove** from the **⋯** menu), so Claude does not have two versions to choose from. If there is no **Upload plugin**, ask an organization owner to turn on uploads.
 
-**Use**
+**Update the organization skill (admins)**
 
-Type `/` and pick **skillit-bds**, or just ask: Claude uses it for Skillit work. Say what you are making and where it is going, for example "a LinkedIn post about our Dallas hiring event". Review the result before you share it; Claude cannot approve a claim or replace a brand review.
-
-To check your version, ask Claude "Which skillit-bds version are you using?" This copy is v1.15.
-
-**Update**
-
-New versions do not install themselves. On the Plugins page, open **skillit-bds**, choose **Remove** from the **⋯** menu, then upload the new ZIP.
+After a release merges to `main`, download the ZIP the same way and upload it in place of the organization's Skillit brand skill. Any organization instruction that names the skill should use `skillit-bds`.
 
 ## For the engineering team
 
