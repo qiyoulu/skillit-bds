@@ -10,35 +10,31 @@ Use these files when you write, present, design, or build something for Skillit.
 
 ### Get the files
 
-1. On the GitHub repository page, choose **Code → Download ZIP**. Repository access is required.
-2. Unzip the download.
-3. Open `HUMAN-INSTRUCTIONS.md` for the plain-language brand guide.
-4. Use the supplied files in `assets/logo/` and `assets/icons/`; ask design if you are unsure which asset to use. The ZIP carries the current SVGs. PNG logo exports and the legacy icon archive are not in it: open them in `assets/logo/` and `assets/icons/legacy/` on GitHub.
+1. On GitHub, choose **Code → Download ZIP**. You need access to the repository.
+2. Unzip it and open `HUMAN-INSTRUCTIONS.md`, the plain-language guide.
+3. Use the logos and icons in `assets/logo/` and `assets/icons/`. PNG logo exports and retired icons are not in the ZIP; find them in `assets/logo/` and `assets/icons/legacy/` on GitHub. Ask design if you are unsure which file to use.
 
 ### Use Claude
 
-The **skillit-bds skill** teaches Claude these rules. Claude reads what it needs for the task, checks its draft with the linter, and tells you what it could not check.
+The **skillit-bds** skill teaches Claude these rules. Claude reads what the task needs, checks its draft with the linter and says what it could not check.
 
-**Install it**
+**Install**
 
-1. On the GitHub repository page, choose **Code → Download ZIP**. Keep it zipped; do not unzip or re-zip it.
-2. In Claude, open **Plugins** in the sidebar ([claude.ai/plugins](https://claude.ai/plugins)).
-3. Select **Add**, then **Upload plugin**, and choose the ZIP you downloaded.
-4. Check that **skillit-bds** appears under **Your plugins**.
+1. Download the ZIP as above. Do not unzip it.
+2. In Claude, open **Plugins** ([claude.ai/plugins](https://claude.ai/plugins)), select **Add**, then **Upload plugin**, and choose the ZIP.
+3. Check that **skillit-bds** appears under **Your plugins**.
 
-The download is the skill: `.gitattributes` leaves out of the ZIP everything Claude does not need (release notes, tests, the legacy icon archive and the PNG logo exports), so it stays under Claude's 200-file upload limit. If design sent you a `skillit-bds-v1.15.zip` instead, upload that the same way.
+If there is no **Upload plugin**, ask an organization owner to turn on uploads.
 
-If you do not see **Upload plugin**, uploads are turned off for your account. Ask an organization owner to turn them on.
+**Use**
 
-**Use it**
+Type `/` and pick **skillit-bds**, or just ask: Claude uses it for Skillit work. Say what you are making and where it is going, for example "a LinkedIn post about our Dallas hiring event". Review the result before you share it; Claude cannot approve a claim or replace a brand review.
 
-Type `/` in a chat and pick **skillit-bds**, or just ask; Claude uses the skill when the task is for Skillit. Say what you are making and where it is going, for example "a LinkedIn post about our Dallas hiring event". Review the result before sharing it. Claude cannot approve a claim or replace a brand review.
+To check your version, ask Claude "Which skillit-bds version are you using?" This copy is v1.15.
 
-To check which version you have, ask Claude "Which skillit-bds version are you using?" This copy of the repository is v1.15.
+**Update**
 
-**Update it**
-
-New versions do not install themselves. When one comes out, open **skillit-bds** on the Plugins page, choose **Remove** from its **⋯** menu, then upload the new ZIP the same way.
+New versions do not install themselves. On the Plugins page, open **skillit-bds**, choose **Remove** from the **⋯** menu, then upload the new ZIP.
 
 ## For the engineering team
 
@@ -51,7 +47,7 @@ git clone https://github.com/skillit-eng/skillit-bds.git
 cd skillit-bds
 ```
 
-This is a specification and asset repository, not an application. There is no application installation or build step.
+This is a specification and asset repository, not an application; there is nothing to install or build.
 
 ### Pull updates
 
@@ -121,17 +117,11 @@ Approved exceptions live in `docs/exceptions.json5`, each with a rule ID, where 
 
 The linter fails on an exception that is not registered, covers a different rule or is past its review date, and warns on one that skips nothing. To add an exception, get it approved and add it to the register first.
 
-### Build the Claude skill
+### The Claude skill
 
-Run before committing any change to the rules, and commit the result:
+The repository is the skill. `SKILL.md` sits at the top, and `.gitattributes` decides what GitHub's **Download ZIP** carries, so a merge to `main` is the release. When you add a file Claude does not need, mark it `export-ignore` in `.gitattributes`. `scripts/build-skill.test.mjs` fails if the ZIP would pass Claude's 200-file upload limit or if `SKILL.md` and this README name different versions.
 
-```bash
-node scripts/build-skill.mjs
-```
-
-The repository is the skill: `SKILL.md` sits at the top, and `.gitattributes` decides what GitHub's **Download ZIP** carries. That ZIP is what people upload, so a merge to `main` is the release. The script writes the same files from your working copy to `dist/skillit-bds-v1.15.zip`, for sending a change before it is merged. `scripts/build-skill.test.mjs` fails if the ZIP would pass 200 files or if `SKILL.md` names a different version from this README. When you add files Claude does not need, mark them `export-ignore` in `.gitattributes`.
-
-When you send the ZIP, say the version in the message, so people know to replace an older one.
+To send a change before it is merged, run `node scripts/build-skill.mjs`. It writes `dist/skillit-bds-v1.15.zip` from your working copy. Say the version when you send it.
 
 ### Verification
 
