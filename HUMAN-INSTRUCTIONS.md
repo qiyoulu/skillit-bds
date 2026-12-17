@@ -38,7 +38,7 @@ Use a larger heading to show what matters most, then readable supporting text. K
 **Don’t**
 - Don’t add divider lines, lines beneath headings, table gridlines, or shadows. The one shadow is under floating menus, dropdown lists and floating action bars.
 - Don’t fill open space with shapes, blobs, or illustrations.
-- Don’t center text, including titles and button labels. A lone empty state may center its icon, title and up to two lines.
+- Don’t center text, including titles and button labels. A lone empty state may center its icon, title and up to two lines, and notes from Skillit in a chat history are centered.
 
 Useful chart lines and underlined links are allowed. They explain data or identify a link; they aren’t page decorations.
 

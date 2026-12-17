@@ -686,7 +686,7 @@ function lintCopyFile(pathStr) {
   rule('exclamation', 'VOICE-STYLE-02', 'voice/brand-voice.md › Writing style', 'warning', /[A-Za-z)]!+(?=\s|$)/g, () => 'exclamation mark', 'calm authority: end with a period');
   rule('link_text_here', 'VOICE-STYLE-03', 'components/links.md', 'error', /\[(?:click )?here\]\(/gi, () => 'link text "here"', 'describe the destination');
   rule('all_caps', 'HARD-05', 'LLM-INSTRUCTIONS.md §1.5', 'warning', /\b[A-Z]{4,}\b/g, (m) => `all caps "${m[0]}"`, 'sentence case; acronyms are fine');
-  rule('unsourced_metric', 'VOICE-CLAIM-01', 'brand/narrative.md › Metric-source policy', 'warning', /\b\d[\d,.]*\s?(?:%|x\b(?!\s?\d)|×(?!\s?\d)|percent\b|hours?\b|days?\b|times\b)/gi, (m) => `figure "${m[0].trim()}" with no source on this line`, 'add the approved source, date, cohort and owner, or cut it');
+  rule('unsourced_metric', 'VOICE-CLAIM-01', 'brand/narrative.md › Metric-source policy', 'warning', /(?<![-\w.])\d[\d,.]*\s?(?:%|x\b(?!\s?\d)|×(?!\s?\d)|percent\b|hours?\b|days?\b|times\b)/gi, (m) => `figure "${m[0].trim()}" with no source on this line`, 'add the approved source, date, cohort and owner, or cut it');
   // drop false positives that the rules above cannot express in a regex
   for (let i = findings.length - 1; i >= 0; i--) {
     const f = findings[i];
