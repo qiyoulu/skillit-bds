@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { join, resolve, dirname } from 'node:path';
+import { mkdtempSync, existsSync, readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
+import { join, resolve, dirname, relative } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
@@ -24,4 +24,21 @@ test('the built skill carries its instructions, assets and a working linter', ()
   const lint = spawnSync(process.execPath, [join(skill, 'scripts/lint.mjs'), '--copy', draft, '--channel', 'ads-search'], { encoding: 'utf8', cwd: skill });
   assert.equal(lint.status, 1);
   assert.match(lint.stdout, /LIMIT-ADS-01/);
+});
+
+test('the committed claude-skill folder matches a fresh build', () => {
+  const out = mkdtempSync(join(tmpdir(), 'bds-skill-fresh-'));
+  const build = spawnSync(process.execPath, [join(repo, 'scripts/build-skill.mjs'), out], { encoding: 'utf8' });
+  assert.equal(build.status, 0, build.stderr);
+  const list = (root) => {
+    const files = new Map();
+    const walk = (dir) => { for (const name of readdirSync(dir)) { const p = join(dir, name); if (statSync(p).isDirectory()) walk(p); else files.set(relative(root, p), readFileSync(p)); } };
+    walk(root);
+    return files;
+  };
+  const fresh = list(join(out, 'skillit-bds'));
+  const committed = list(join(repo, 'claude-skill/skillit-bds'));
+  const stale = [...fresh].filter(([path, bytes]) => !committed.get(path)?.equals(bytes)).map(([path]) => path);
+  const extra = [...committed.keys()].filter((path) => !fresh.has(path));
+  assert.deepEqual({ stale, extra }, { stale: [], extra: [] }, 'run node scripts/build-skill.mjs and commit claude-skill/');
 });

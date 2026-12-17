@@ -6,10 +6,12 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+// The built skill folder is committed at claude-skill/skillit-bds so a downloaded copy of the repository can be uploaded without building.
+const folderRoot = resolve(process.argv[2] || join(repo, 'claude-skill'));
 const outRoot = resolve(process.argv[2] || join(repo, 'dist'));
 const version = readFileSync(join(repo, 'README.md'), 'utf8').match(/\*\*Version:\*\* (v[\d.]+)/)?.[1];
 if (!version) throw new Error('README.md has no **Version:** line');
-const skill = join(outRoot, 'skillit-bds');
+const skill = join(folderRoot, 'skillit-bds');
 
 // What the skill carries. Human-only files, release history, the legacy icon archive and archived metrics stay out.
 const INCLUDE = [
@@ -40,6 +42,7 @@ walk(skill);
 
 const zipPath = join(outRoot, `skillit-bds-${version}.zip`);
 rmSync(zipPath, { force: true });
-const zipped = spawnSync('zip', ['-qr', zipPath, 'skillit-bds'], { cwd: outRoot });
+mkdirSync(outRoot, { recursive: true });
+const zipped = spawnSync('zip', ['-qrX', zipPath, 'skillit-bds'], { cwd: folderRoot });
 console.log(`Built ${relative(repo, skill) || skill}: ${files} files, ${(bytes / 1024).toFixed(0)} KB`);
 console.log(zipped.status === 0 ? `Zipped: ${zipPath}` : 'zip not available; upload the folder or zip it yourself');

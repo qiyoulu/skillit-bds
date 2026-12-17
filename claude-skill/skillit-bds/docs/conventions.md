@@ -1,0 +1,58 @@
+# Conventions log
+**Last updated:** 2026-12-10
+
+Industry conventions we looked up while designing, with sources and how Skillit applies them. This is background, not rules: the design system rules in `components/`, `rules/` and `tokens/` win, and `LLM-INSTRUCTIONS.md` does not include this file.
+
+Each entry gives the convention, how strong the evidence is (research, public design systems, or common practice), the sources, and what we do. When a convention becomes a rule, its evidence moves into a "Why" section in that component's file and the entry here shrinks to a pointer.
+
+## Menus and dropdowns
+
+### Showing which control opened a menu
+- **Convention:** a menu opens next to the control that opened it, aligned to one of its edges, and that control shows it is open. Common practice, backed by public design systems.
+  - The trigger stays at the top, left or right of the open menu, depending on space, and the menu is never narrower than the trigger ([Carbon menu buttons](https://carbondesignsystem.com/components/menu-buttons/usage/)).
+  - The trigger exposes `aria-expanded="true"` while the menu is open ([WAI-ARIA APG menu button](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/)). The APG shows the closed cue (a down arrow) but no open-state visual.
+  - Material's dropdown trailing icon changes when the menu is expanded ([Material 3 ExposedDropdownMenuDefaults.TrailingIcon](https://kotlinlang.org/api/compose-multiplatform/material3/androidx.compose.material3/-exposed-dropdown-menu-defaults/-trailing-icon.html)).
+- **What we do:** the menu sits 8px from its trigger, aligned to the trigger's nearer edge. It opens upward when the trigger is at the bottom of the page, such as in the floating selection bar. While open, the trigger takes its pressed (hover) fill and its chevron points up.
+
+### Showing that an item is already handled
+- **Convention:** never show state with color alone; pair it with text or a shape change ([WCAG 2.2, 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)). A subtle grey tint on handled rows is easy to miss, especially for colorblind users.
+- **What we do:** a result card's pool button changes from a plain "+ Add to pool" to a filled pill with a check and the count, "In 1 pool". It opens the pool menu with the current pools checked.
+
+## Layout
+
+### Right-side panels
+- **Convention:** a right-side detail or results panel closes completely and comes back from a button or a link in the content; an icon rail is a left-navigation pattern for moving between places. Common practice: the Claude and ChatGPT side panels, VS Code's secondary sidebar and Figma's right panel all hide fully. Observed in the products, no study or written guideline found.
+- **What we do:** three sizes, large, small and none, because engineering is not building drag-to-resize. Closed leaves no strip; a "Results (22)" button at the top right of the chat and the link in the chat bring it back.
+
+### Space between panes
+- **Convention:** the page margin and the space between panes are one value, 24dp at large window sizes in Material's layout guidance ([Material layout basics, via SAP Fiori](https://www.sap.com/design-system/fiori-design-android/v26-4/foundations/adaptive-layout/layout-basics)). Group related items and separate unrelated ones with space ([NN/g: proximity](https://www.nngroup.com/articles/gestalt-proximity/)).
+- **What we do:** one 32px value (`--space-gutter`) for page margins, the gap from the chat to the side panel, and panel padding. The side panel is docked: full height and flush right, separated by fill instead of a border.
+
+### Mobile tab bars
+- **Convention:** a phone tab bar holds at most five tabs; beyond that, the last tab becomes "More" ([Apple HIG: tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars.md), [Material: bottom navigation](https://material.io/components/bottom-navigation)).
+- **What we do:** five tabs (Home, Searches, Candidates, Inbox, account). New sections, such as Reqs and Reporting, go in the account menu on phones.
+
+### Message panels
+- **Convention:** in a messaging view, the header comes first, the message history fills the middle and scrolls, and the composer with its send button stays pinned to the bottom however long the history is. Public design systems: MUI X Chat puts the composer after the message list in the same thread shell ([MUI X Chat layout](https://mui.com/x/react-chat/basics/layout/)); ServiceTitan's Anvil pins the prompt "to the bottom of the region regardless of how much transcript precedes it" ([Anvil chat layout](https://anvil.servicetitan.com/docs/kits/ai-kit/components/chat-layout/design)). Inbox and support tools (Front, Intercom, Gmail) follow the same order. Common practice.
+- **What we do:** the reach-out pane uses this layout. The header holds navigation only, the candidate block holds "View profile" and the status, past outreach shows as message bubbles in the history, and the message box, job details, contact checkbox and Send are one block pinned to the bottom. Only the history scrolls, and it is anchored to the bottom so the newest message sits just above the message box. Inbox and the profile pane use the same order.
+
+### Titles in a panel you drilled into
+- **Convention:** a toolbar's leading edge holds the sidebar or panel toggle and the back control, then the view title. A title can be left out when it would repeat what the content already says: Apple's example is Notes, which doesn't title a single note because its first line gives enough context ([Apple HIG: toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars)). Public design system.
+- **What we do:** a panel opened from Results, such as the reach-out pane, shows the size toggle and "← Results" with no title, because the candidate's name and avatar sit right below and don't scroll away. Panels opened directly, such as Results or "Reach out to 3", show their title.
+- **Breadcrumbs instead?** Breadcrumbs show where a page sits in a hierarchy, not the path taken to it, and are not needed for shallow structures ([NN/g: breadcrumbs](https://www.nngroup.com/articles/breadcrumbs/)). Research. A panel is one level deep and is reached from the results list it returns to, so a back button fits, and a second breadcrumb next to the page's own would make two "you are here" markers. We keep breadcrumbs for pages in the main column.
+
+### Inputs that grow
+- **Convention:** a message input that grows with its text keeps one fixed corner radius equal to half its one-line height, so it reads as a pill when empty and becomes a rounded rectangle as it gets taller, instead of stretching into a capsule. Common practice: iMessage and the ChatGPT composer behave this way. Observed in the products, no written guideline found. Apple asks for corner radii that are concentric with their container, so an inset control's radius is the container's radius minus the inset ([Apple HIG: toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars)). Public design system.
+- **What we do:** the chat input uses 24px corners and keeps the 40px send circle 4px in, concentric with the corner (24 − 4 = 20). The search field never grows, so it stays a pill. See "Chat input" in `components/forms.md`.
+
+### Footers on sign-in pages
+- **Convention:** sign-in pages keep the footer to legal and help links (terms, privacy, help, contact) and leave out site navigation and marketing, so nothing competes with the form. The U.S. Web Design System's sign-in template keeps its required privacy and accessibility links in the footer, with the sign-up link next to the form ([USWDS sign-in template](https://designsystem.digital.gov/templates/authentication-pages/sign-in)). Auth0, a common sign-in provider, gets frequent requests to add privacy-policy links to its hosted sign-in page ([Auth0 community](https://community.auth0.com/t/add-a-privacy-policy-link-in-the-login-page-with-universal-login/194160)). Public design system and common practice.
+- **What we do:** proposed. The Iron footer band from the email-link pages, with the mark, a row of links (Terms, Privacy, Help center, Contact support) and the copyright. No social icons, product links or app navigation.
+
+### Line length, spacing and tap targets on marketing pages
+- **Convention:** body text runs 50–75 characters per line ([Baymard: line length](https://baymard.com/blog/line-length-readability)). Research. Space between groups is clearly larger than space inside a group, so related items read as one unit ([NN/g: proximity](https://www.nngroup.com/articles/gestalt-proximity/)). Research. Pointer targets are at least 24 × 24px, or spaced so a 24px circle around each doesn't touch the next ([WCAG 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)). Accessibility requirement.
+- **What we do:** the trade page template keeps body text in a 640px card column (about 73 characters at 16px), uses 24px from a section title to its card and 96px (desktop) or 64px (mobile) between sections, and spaces footer link groups further apart than the links inside them. Bullets use real lists with a hanging indent so wrapped lines align with the text, not the bullet.
+
+## Moved into the design system
+- Security emails: see "Why" under "Security and account emails" in `components/email.md`.
+- Pages opened from an email link: see the "Why" in that bullet in `components/navigation.md`.

@@ -1,0 +1,72 @@
+// Where copy goes, and what each place adds to the base rules. Run a draft with
+// `node scripts/lint.mjs --copy draft.md --channel <name>`.
+// Every channel inherits every base rule. `severity` only tunes a rule for that channel ("off" turns it off).
+// Entries marked `law: true` come from a law or a platform's hard limit and cannot be waived by an exception.
+// Fields marked `TBD (Laura)` are copy policy waiting on Laura's answer.
+{
+  channels: {
+    website: {
+      scope: 'external',
+      description: 'skillit.com pages and the help center',
+      claims: 'error',
+      tone: 'TBD (Laura)',
+    },
+    'ads-search': {
+      scope: 'external',
+      description: 'Google responsive search ads. One field per line: "Headline 1: …", "Description 1: …", "Path 1: …"',
+      claims: 'error',
+      fields: [
+        { id: 'LIMIT-ADS-01', label: 'Headline', max: 30, law: true, source: 'Google Ads Help, About responsive search ads' },
+        { id: 'LIMIT-ADS-02', label: 'Description', max: 90, law: true, source: 'Google Ads Help, About responsive search ads' },
+        { id: 'LIMIT-ADS-03', label: 'Path', max: 15, law: true, source: 'Google Ads Help, Create messaging that reflects your brand' },
+      ],
+      tone: 'TBD (Laura)',
+    },
+    linkedin: {
+      scope: 'external',
+      description: 'Posts from the Skillit page or a founder profile',
+      claims: 'error',
+      max_chars: { id: 'LIMIT-LI-01', max: 3000, law: true, source: 'LinkedIn post limit' },
+      fold: { id: 'LIMIT-LI-02', chars: 210, source: 'about 210 characters show on desktop before "see more" (third-party guides)' },
+      tone: 'TBD (Laura)',
+    },
+    'email-marketing': {
+      scope: 'external',
+      description: 'Newsletters and other commercial email',
+      claims: 'error',
+      required: [
+        { id: 'LAW-EMAIL-01', pattern: '\\bunsubscribe\\b|\\bopt[ -]out\\b', message: 'no opt-out link', law: true, source: 'CAN-SPAM: a clear way to opt out' },
+        { id: 'LAW-EMAIL-02', pattern: '\\b\\d{5}(?:-\\d{4})?\\b|\\bP\\.?O\\.? Box\\b', message: 'no physical postal address', law: true, source: 'CAN-SPAM: a valid physical postal address' },
+      ],
+      tone: 'TBD (Laura)',
+    },
+    'email-product': {
+      scope: 'external',
+      description: 'Transactional and account email (security, sign-in, receipts). Keep promotion out, or it becomes marketing email',
+      claims: 'warning',
+      tone: 'components/email.md',
+    },
+    press: {
+      scope: 'external',
+      description: 'Press releases, bylines and media pitches',
+      claims: 'error',
+      tone: 'TBD (Laura)',
+    },
+    'sales-deck': {
+      scope: 'external',
+      description: 'Sales and investor decks and one-pagers',
+      claims: 'error',
+      tone: 'TBD (Laura)',
+    },
+    internal: {
+      scope: 'internal',
+      description: 'Slack, memos and internal decks. Brand words and unsourced figures still count, because internal decks get forwarded',
+      claims: 'warning',
+      severity: { negative_contraction: 'off', exclamation: 'off' },
+      tone: 'TBD (Laura)',
+    },
+  },
+  // Applies to every external channel: quoted customers or members need a consent note,
+  // and a paid or otherwise unexpected connection needs a disclosure (FTC Endorsement Guides).
+  testimonials: { id: 'LAW-QUOTE-01', marker: 'consent:', law: true, source: 'FTC Endorsement Guides (2023): substantiation and disclosure of unexpected connections' },
+}
