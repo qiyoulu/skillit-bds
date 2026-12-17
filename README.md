@@ -74,6 +74,16 @@ Use `--backup-dir /path/to/backup` to retain changed originals. The normalizer p
 
 For AI-assisted implementation, read [LLM-INSTRUCTIONS.md](./LLM-INSTRUCTIONS.md) and the relevant references. Exact values come from `tokens/tokens.json5`. Project guidance does not override an agent’s system instructions.
 
+### Check a copy draft
+
+Generation and checking are separate steps. After drafting, run:
+
+```bash
+node scripts/lint.mjs --copy path/to/draft.md
+```
+
+It checks banned words, transitions and hype from `voice/banned.json5`, banned sentence structures, negative contractions, exclamation marks, "here" links, title case and all caps, and figures with no source on the same line. Each finding names its rule ID and the guide section it comes from; `--json` adds the BDS version and the time of the check. Exit 0 is clean, 1 has errors, 2 has warnings. It cannot judge plain language or overselling: a person still reviews the draft.
+
 ### Verification
 
 Run from the repository root:

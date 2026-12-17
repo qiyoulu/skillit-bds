@@ -177,7 +177,7 @@ Hover states: each color has a `-hover` variant (e.g., `--color-surface-hover`).
 - **Banned words (brand voice):** Serve, Represent, Proud.
 - **Exception:** “Workforce” and “labor marketplace” are permitted only when addressing the market at large — never to describe Skillit’s own network. Our network is a network. Our people are craft professionals, craft pros, members, contractors, or employers.
 - **Banned words (AI-isms):** delve, tapestry, leverage, utilize, harness, foster, cultivate, realm, landscape, overarching, seamless, robust, dynamic, myriad, testament, beacon.
-- **Note:** `LLM-INSTRUCTIONS.md` carries both lists above: brand-voice banned words and AI-ism banned words. `voice/brand-voice.md` carries brand-voice banned words only.
+- **Note:** `voice/banned.json5` is canonical for every banned list here and gives each term a rule ID. `voice/brand-voice.md` carries the brand-voice words only. To check a draft: `node scripts/lint.mjs --copy draft.md`.
 - **Banned transitions:** “Moreover,” “Furthermore,” “In conclusion,” “It is important to note.”
 - **Lists, links, contractions:** lists open with a lead-in and keep each item to one or two short sentences; link text describes its destination (never “here”); avoid negative contractions (“cannot”, not “can’t”). See `voice/brand-voice.md`.
 - **Banned hype:** “Revolutionize,” “disrupt,” “excited to announce,” “world-class.”

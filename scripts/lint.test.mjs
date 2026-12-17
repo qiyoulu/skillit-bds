@@ -147,3 +147,28 @@ test('internal canonical checks catch hover, weight, scalar, doc cycle and Tailw
     assert.equal(r.findings.some(f => f.rule === 'css_identifier_invalid' && f.scope.endsWith('tailwind-theme.js')), false);
   });
 });
+
+test('copy mode flags banned terms with rule IDs, allowlists and sourced figures pass', () => {
+  cpSync(join(repo, 'voice'), join(fixture, 'voice'), { recursive: true });
+  cpSync(join(repo, 'README.md'), join(fixture, 'README.md'));
+  const file = join(fixture, `copy-${serial++}.md`);
+  writeFileSync(file, '# Hire Faster With Skillit\nWe leverage a seamless network. Read more [here](https://example.com).\nSelf-serve setup takes 5 minutes (Source: analytics, Nov 2026).\nOSHA training is included.\n');
+  const report = run(['--copy', file]);
+  const ids = report.findings.map(f => f.id);
+  for (const id of ['BAN-AI-03', 'BAN-AI-11', 'VOICE-STYLE-03', 'TYPE-CASE-01']) assert.ok(ids.includes(id), id);
+  assert.ok(!report.findings.some(f => f.id === 'BAN-BRAND-01'), 'self-serve is allowed');
+  assert.ok(!report.findings.some(f => f.rule === 'unsourced_metric'), 'sourced figure passes');
+  assert.ok(!report.findings.some(f => f.rule === 'all_caps'), 'acronyms pass');
+  assert.equal(report.bds_version, readFileSync(join(repo, 'README.md'), 'utf8').match(/\*\*Version:\*\* (v[\d.]+)/)[1]);
+  assert.equal(report.status, 1);
+});
+
+test('banned lists in the guides must match voice/banned.json5', () => {
+  cpSync(join(repo, 'voice'), join(fixture, 'voice'), { recursive: true });
+  const llm = readFileSync(join(repo, 'LLM-INSTRUCTIONS.md'), 'utf8');
+  writeFileSync(join(fixture, 'LLM-INSTRUCTIONS.md'), llm);
+  assert.ok(!has(run(), 'banned_voice_sync'));
+  writeFileSync(join(fixture, 'LLM-INSTRUCTIONS.md'), llm.replace('delve, tapestry', 'tapestry, synergy'));
+  const drift = run().findings.find(f => f.rule === 'banned_voice_sync');
+  assert.match(drift.message, /missing delve; extra synergy/);
+});

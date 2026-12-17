@@ -5,6 +5,7 @@
  * node scripts/lint.mjs <path> ...         external CSS/HTML/JS/SVG/MD checks
  * --repo <path>                           override script-relative repository
  * --severity rule=error|warning|info       repeatable rule override
+ * --copy <path> ...                      copy checks on prose drafts (.md/.txt), rule IDs from voice/banned.json5
  * --json                                  stderr JSON between stable sentinels
  * Exit: 0 clean, 1 errors, 2 warnings (info does not fail).
  * validate.mjs runs this same current consistency contract.
@@ -25,12 +26,14 @@ import { parseCss, cssFences, htmlStyles, customValues, decodeIdentifier, checkR
 // =================================================================
 const argv = process.argv.slice(2);
 let wantsJson = false;
+let copyMode = false;
 const severityOverrides = new Map();
 const pathArgs = [];
 let repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 for (let i = 0; i < argv.length; i++) {
   const a = argv[i];
   if (a === '--json') wantsJson = true;
+  else if (a === '--copy') copyMode = true;
   else if (a === '--repo' || a.startsWith('--repo=')) {
     const value = a === '--repo' ? argv[++i] : a.slice(7);
     if (!value) throw new Error('--repo requires a path');
@@ -44,6 +47,37 @@ for (let i = 0; i < argv.length; i++) {
   else pathArgs.push(a);
 }
 const internalMode = pathArgs.length === 0;
+
+// =================================================================
+// Banned terms (voice/banned.json5 is canonical)
+// =================================================================
+function loadBannedTerms() {
+  const path = resolve(repo, 'voice/banned.json5');
+  if (!existsSync(path)) return [];
+  return parseJson5(readFileSync(path, 'utf8')).terms.map((t) => ({
+    ...t,
+    re: new RegExp(`\\b(?:${t.pattern || escapeRe(t.term).replace(/ /g, '\\s+')})\\b`, 'gi'),
+    allowRes: (t.allow || []).map((a) => new RegExp(escapeRe(a), 'gi')),
+  }));
+}
+function bdsVersion() {
+  const path = resolve(repo, 'README.md');
+  if (!existsSync(path)) return null;
+  return readFileSync(path, 'utf8').match(/\*\*Version:\*\* (v[\d.]+)/)?.[1] ?? null;
+}
+const sectionSource = { brand: 'LLM-INSTRUCTIONS.md §9, voice/brand-voice.md', ai_ism: 'LLM-INSTRUCTIONS.md §9', transition: 'LLM-INSTRUCTIONS.md §9', hype: 'LLM-INSTRUCTIONS.md §9' };
+function checkBannedTerms(text, scope) {
+  const lines = text.split('\n');
+  for (const term of loadBannedTerms()) {
+    lines.forEach((line, i) => {
+      let masked = line;
+      for (const a of term.allowRes) masked = masked.replace(a, (m) => ' '.repeat(m.length));
+      for (const m of masked.matchAll(term.re)) {
+        report({ rule: 'banned_voice', id: term.id, source: sectionSource[term.category], severity: term.severity, scope, line: i + 1, message: `banned ${term.category.replace('_', '-')} "${m[0]}"`, suggestion: `use: ${term.use}` });
+      }
+    });
+  }
+}
 
 // Approved fresh exports retain their semantic or contrasting layer paints.
 // Applies only to these exact repository paths, never to similarly named external SVGs.
@@ -452,15 +486,29 @@ function lintInternal() {
     }
   }
 
-  // banned_voice_sync
-  if (existsSync(voicePath) && existsSync(llmMdPath)) {
-    const v = readFileSync(voicePath, 'utf8').toLowerCase();
-    const l = readFileSync(llmMdPath, 'utf8').toLowerCase();
-    const sample = ['serve', 'represent', 'proud'];
-    const vHas = sample.every((w) => v.includes(w));
-    const lHas = sample.every((w) => l.includes(w));
-    if (vHas !== lHas) {
-      report({ rule: 'banned_voice_sync', severity: 'info', scope: 'voice ↔ LLM-INSTRUCTIONS', message: `voice/brand-voice.md carries brand-voice banned words; LLM-INSTRUCTIONS.md carries both brand-voice banned words (mirrors voice/brand-voice.md) and AI-ism banned words (voice/brand-voice.md has none). This split is intentional — do not merge the two lists.`, suggestion: 'no action — the two files serve different audiences by design' });
+  // banned_voice_sync: every list in the guides matches voice/banned.json5
+  const terms = loadBannedTerms();
+  if (terms.length && existsSync(voicePath) && existsSync(llmMdPath)) {
+    const listed = (text, label) => {
+      const m = text.match(new RegExp(`\\*\\*Banned ${escapeRe(label)}:\\*\\*\\s*([^\\n]+)`));
+      return m ? m[1].replace(/[“”"*.]/g, '').split(/,\s*/).map((w) => w.trim().toLowerCase()).filter(Boolean) : null;
+    };
+    const llm = readFileSync(llmMdPath, 'utf8');
+    const voice = readFileSync(voicePath, 'utf8');
+    const lists = [
+      ['LLM-INSTRUCTIONS.md', 'words (brand voice)', 'brand', llm],
+      ['voice/brand-voice.md', 'words', 'brand', voice],
+      ['LLM-INSTRUCTIONS.md', 'words (AI-isms)', 'ai_ism', llm],
+      ['LLM-INSTRUCTIONS.md', 'transitions', 'transition', llm],
+      ['LLM-INSTRUCTIONS.md', 'hype', 'hype', llm],
+    ];
+    for (const [file, label, category, text] of lists) {
+      const doc = listed(text, label);
+      const canon = terms.filter((t) => t.category === category).map((t) => t.term.toLowerCase());
+      if (!doc) { report({ rule: 'banned_voice_sync', severity: 'error', scope: file, message: `no "Banned ${label}:" list found` }); continue; }
+      const missing = canon.filter((w) => !doc.includes(w));
+      const extra = doc.filter((w) => !canon.includes(w));
+      if (missing.length || extra.length) report({ rule: 'banned_voice_sync', severity: 'error', scope: file, message: `banned ${label} differ from voice/banned.json5` + (missing.length ? `; missing ${missing.join(', ')}` : '') + (extra.length ? `; extra ${extra.join(', ')}` : ''), suggestion: 'edit voice/banned.json5 first, then copy the list into the guide' });
     }
   }
 }
@@ -597,15 +645,42 @@ function lintExternalFile(pathStr) {
   }
 
   // banned_voice (in markdown body)
-  if (ext === '.md') {
-    const body = stripCodeFences(text);
-    const banned = ['delve', 'tapestry', 'leverage', 'utilize', 'harness', 'foster', 'cultivate', 'seamless', 'robust', 'testament'];
-    for (const w of banned) {
-      for (const h of scan(body, new RegExp(`\\b${escapeRe(w)}\\b`, 'i'))) {
-        report({ rule: 'banned_voice', severity: 'warning', scope: rel(pathStr), line: h.line, message: `banned word "${h.match}"`, suggestion: 'substitute per LLM-INSTRUCTIONS.md §9' });
-      }
-    }
+  if (ext === '.md') checkBannedTerms(stripCodeFences(text), rel(pathStr));
+}
+
+// =================================================================
+// COPY RULES (--copy): prose drafts, generation kept separate from this audit
+// =================================================================
+const ACRONYMS = new Set(['OSHA', 'HVAC', 'AI', 'MEP', 'USA', 'US', 'CEO', 'FAQ', 'PDF', 'CSV', 'SMS', 'URL', 'BLS']);
+function lintCopyFile(pathStr) {
+  const scope = rel(pathStr);
+  const text = stripCodeFences(readFileSync(pathStr, 'utf8'));
+  checkBannedTerms(text, scope);
+  const lines = text.split('\n');
+  const rule = (name, id, source, severity, re, message, suggestion) => lines.forEach((line, i) => {
+    for (const m of line.matchAll(re)) report({ rule: name, id, source, severity, scope, line: i + 1, message: message(m), suggestion });
+  });
+  rule('negation_assertion', 'VOICE-STRUCT-01', 'LLM-INSTRUCTIONS.md §9', 'warning', /\b(?:is|are|was|were)n['’]?t\b[^.!?\n]{0,60}[.;—–-]\s*(?:it|they|this)['’]?(?:s| is| are)\b/gi, () => 'negation-then-assertion ("X isn’t Y. It’s Z")', 'state the point directly');
+  rule('negation_assertion', 'VOICE-STRUCT-02', 'LLM-INSTRUCTIONS.md §9', 'warning', /\bwe (?:don['’]?t|do not) just\b/gi, () => '"we don’t just" upgrade', 'state what Skillit does');
+  rule('negative_contraction', 'VOICE-STYLE-01', 'voice/brand-voice.md › Lists and links', 'warning', /\b(?:can|don|won|doesn|isn|aren|wasn|weren|didn|shouldn|wouldn|couldn|hasn|haven)['’]t\b/gi, (m) => `negative contraction "${m[0]}"`, 'write it out: "cannot", "do not"');
+  rule('exclamation', 'VOICE-STYLE-02', 'voice/brand-voice.md › Writing style', 'warning', /[A-Za-z)]!+(?=\s|$)/g, () => 'exclamation mark', 'calm authority: end with a period');
+  rule('link_text_here', 'VOICE-STYLE-03', 'components/links.md', 'error', /\[(?:click )?here\]\(/gi, () => 'link text "here"', 'describe the destination');
+  rule('all_caps', 'TYPE-CASE-01', 'LLM-INSTRUCTIONS.md §1.5', 'warning', /\b[A-Z]{4,}\b/g, (m) => `all caps "${m[0]}"`, 'sentence case; acronyms are fine');
+  rule('unsourced_metric', 'VOICE-CLAIM-01', 'brand/narrative.md › Metric-source policy', 'warning', /\b\d[\d,.]*\s?(?:%|x\b|×|percent\b|hours?\b|days?\b|times\b)/gi, (m) => `figure "${m[0].trim()}" with no source on this line`, 'add the approved source, date, cohort and owner, or cut it');
+  // drop false positives that the rules above cannot express in a regex
+  for (let i = findings.length - 1; i >= 0; i--) {
+    const f = findings[i];
+    if (f.scope !== scope) continue;
+    const line = lines[f.line - 1] || '';
+    if (f.rule === 'all_caps' && ACRONYMS.has(f.message.match(/"(.+)"/)[1])) findings.splice(i, 1);
+    else if (f.rule === 'unsourced_metric' && /\bsource:|\[\^\w+\]/i.test(line)) findings.splice(i, 1);
   }
+  lines.forEach((line, i) => {
+    const h = line.match(/^#{1,6}\s+(.+)$/);
+    if (!h) return;
+    const words = h[1].split(/\s+/).slice(1).filter((w) => /^[A-Za-z]{4,}$/.test(w) && !ACRONYMS.has(w));
+    if (words.length >= 2 && words.every((w) => /^[A-Z][a-z]/.test(w))) report({ rule: 'title_case', id: 'TYPE-CASE-01', source: 'LLM-INSTRUCTIONS.md §1.5', severity: 'warning', scope, line: i + 1, message: `heading looks title case: "${h[1]}"`, suggestion: 'sentence case; keep proper nouns' });
+  });
 }
 
 // =================================================================
@@ -663,6 +738,7 @@ if (internalMode) {
   for (const a of pathArgs) files.push(...expandPath(a));
   const seen = new Set();
   for (const f of files.filter((f) => { if (seen.has(f)) return false; seen.add(f); return true; })) {
+    if (copyMode) { if (/\.(md|txt)$/i.test(f)) lintCopyFile(f); continue; }
     if (/\.(css|scss|html|htm|js|mjs|ts|jsx|tsx|svg|md)$/i.test(f)) {
       lintExternalFile(f);
     }
@@ -675,18 +751,19 @@ if (internalMode) {
 for (const f of findings) {
   const loc = f.line ? `${f.scope}:${f.line}` : f.scope || 'self';
   const sug = f.suggestion ? `  →  ${f.suggestion}` : '';
-  console.log(`${f.severity.padEnd(7)} ${f.rule.padEnd(28)} ${loc.padEnd(40)} ${f.message}${sug}`);
+  const id = f.id ? ` [${f.id}]` : '';
+  console.log(`${f.severity.padEnd(7)} ${f.rule.padEnd(28)} ${loc.padEnd(40)} ${f.message}${id}${sug}`);
 }
 const errors = findings.filter((f) => f.severity === 'error').length;
 const warnings = findings.filter((f) => f.severity === 'warning').length;
 const infos = findings.filter((f) => f.severity === 'info').length;
-console.log(`\nbds lint: ${errors} error · ${warnings} warning · ${infos} info (${findings.length} total)`);
+console.log(`\nbds lint ${bdsVersion() ?? ''}: ${errors} error · ${warnings} warning · ${infos} info (${findings.length} total)`);
 
 if (wantsJson) {
   // emit parseable JSON to stderr delimited by sentinel lines so consumers can
   // split on them without depending on exact byte positions
   console.error('@bds-lint-json-begin');
-  console.error(JSON.stringify({ mode: internalMode ? 'internal' : 'external', counts: { error: errors, warning: warnings, info: infos }, findings }, null, 2));
+  console.error(JSON.stringify({ mode: internalMode ? 'internal' : copyMode ? 'copy' : 'external', bds_version: bdsVersion(), checked_at: new Date().toISOString(), counts: { error: errors, warning: warnings, info: infos }, findings }, null, 2));
   console.error('@bds-lint-json-end');
 }
 
