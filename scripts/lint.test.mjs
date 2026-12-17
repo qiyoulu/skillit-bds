@@ -14,8 +14,8 @@ cpSync(join(repo, 'tokens'), join(fixture, 'tokens'), { recursive: true });
 // depend on concurrent edits to the live documentation.
 const baselineCss = readFileSync(join(fixture, 'tokens/generated/tokens.css'), 'utf8');
 for (const name of ['color', 'typography']) writeFileSync(join(fixture, `tokens/docs/${name}.md`), `\`\`\`css\n${baselineCss}\n\`\`\`\n`);
-const run = (args = []) => {
-  const result = spawnSync(process.execPath, [join(repo, 'scripts/lint.mjs'), '--repo', fixture, '--json', ...args], { encoding: 'utf8', cwd: scratch });
+const run = (args = [], env = {}) => {
+  const result = spawnSync(process.execPath, [join(repo, 'scripts/lint.mjs'), '--repo', fixture, '--json', ...args], { encoding: 'utf8', cwd: scratch, env: { ...process.env, ...env } });
   const payload = result.stderr.split('@bds-lint-json-begin\n')[1]?.split('\n@bds-lint-json-end')[0];
   assert.ok(payload, result.stderr);
   return { ...JSON.parse(payload), status: result.status };
@@ -187,3 +187,71 @@ test('box-shadow allows none and the overlay token, nothing else', () => {
   assert.ok(has(raw, 'box_shadow'));
   assert.match(raw.findings.find(f => f.rule === 'box_shadow').suggestion, /--shadow-overlay/);
 });
+
+const policyFixture = () => {
+  for (const dir of ['voice', 'docs']) cpSync(join(repo, dir), join(fixture, dir), { recursive: true });
+  cpSync(join(repo, 'README.md'), join(fixture, 'README.md'));
+};
+const draft = (text) => { const file = join(fixture, `draft-${serial++}.md`); writeFileSync(file, text); return file; };
+const ids = (report) => report.findings.map(f => f.id);
+
+test('ads channel enforces Google field limits as unwaivable errors', () => {
+  policyFixture();
+  const report = run(['--copy', '--channel', 'ads-search', draft('Headline 1: Find skilled construction workers fast\nHeadline 2: Hire craft pros\nPath 1: craft-professionals-hiring\n')]);
+  const lengths = report.findings.filter(f => f.rule === 'channel_length');
+  assert.deepEqual(lengths.map(f => [f.id, f.line, f.severity]), [['LIMIT-ADS-01', 1, 'error'], ['LIMIT-ADS-03', 3, 'error']]);
+});
+
+test('marketing email needs an opt-out and a postal address; quotes need consent', () => {
+  policyFixture();
+  const bare = run(['--copy', '--channel', 'email-marketing', draft('> “Skillit got me on a job site in a week, and the pay was right.” — Eric V.\n')]);
+  for (const id of ['LAW-EMAIL-01', 'LAW-EMAIL-02', 'LAW-QUOTE-01']) assert.ok(ids(bare).includes(id), id);
+  const done = run(['--copy', '--channel', 'email-marketing', draft('<!-- consent: Eric V., signed release, 2026-11-10 -->\n> “Skillit got me on a job site in a week, and the pay was right.” — Eric V.\n\nUnsubscribe · Skillit, 123 Main St, New York, NY 10001\n')]);
+  assert.ok(!done.findings.some(f => /^LAW-/.test(f.id || '')), JSON.stringify(done.findings));
+});
+
+test('internal channel relaxes style only; brand words and figures still count', () => {
+  policyFixture();
+  const report = run(['--copy', '--channel', 'internal', draft('We can\'t ship until Friday! We leverage a 3x lift. Proud of it.\n')]);
+  assert.ok(!report.findings.some(f => ['negative_contraction', 'exclamation'].includes(f.rule)));
+  assert.ok(ids(report).includes('BAN-BRAND-03') && ids(report).includes('BAN-AI-03'));
+  assert.equal(report.findings.find(f => f.rule === 'unsourced_metric').severity, 'warning');
+  assert.throws(() => run(['--copy', '--channel', 'nope', draft('Hi.\n')]));
+});
+
+test('bds-allow needs a registered, matching, current exception and must skip something', () => {
+  policyFixture();
+  const css = '/* bds-allow HARD-04 EXC-002 -- chat input grows */\n.chat { border-radius: 24px; }\n.x { border-radius: 24px; } /* bds-allow HARD-04 EXC-099 */\n.y { border-radius: 24px; } /* bds-allow HARD-04 EXC-003 */\n/* bds-allow HARD-03 EXC-003 */\n.z { color: var(--color-foreground); }\n';
+  const report = external(css);
+  const radius = report.findings.filter(f => f.rule === 'radius_scale').map(f => f.line);
+  assert.deepEqual(radius.sort(), [3, 4]);
+  const invalid = report.findings.filter(f => f.rule === 'exception_invalid').map(f => f.message);
+  assert.ok(invalid.some(m => /EXC-099 is not in/.test(m)) && invalid.some(m => /EXC-003 covers HARD-03, not HARD-04/.test(m)));
+  assert.ok(has(report, 'exception_unused'));
+  const later = run([join(fixture, `fixture-${serial - 1}.css`)], { BDS_TODAY: '2099-01-01' });
+  assert.ok(later.findings.some(f => f.rule === 'exception_expired'));
+});
+
+test('legal and platform limits cannot be waived', () => {
+  policyFixture();
+  const report = run(['--copy', '--channel', 'ads-search', draft('<!-- bds-allow LIMIT-ADS-01 EXC-001 -->\nHeadline 1: Find skilled construction workers fast\n')]);
+  assert.ok(report.findings.some(f => f.rule === 'exception_invalid' && /cannot be waived/.test(f.message)));
+  assert.ok(ids(report).includes('LIMIT-ADS-01'));
+});
+
+test('the exception register and channel file are validated', () => {
+  policyFixture();
+  assert.ok(!report_has_rule(run(), 'exception_register'));
+  const path = join(fixture, 'docs/exceptions.json5');
+  const original = readFileSync(path, 'utf8');
+  writeFileSync(path, original.replace("id: 'EXC-002'", "id: 'EXC-001'").replace("rule: 'HARD-03'", "rule: 'HARD-99'"));
+  const broken = run().findings.filter(f => f.rule === 'exception_register').map(f => f.message);
+  assert.ok(broken.some(m => /duplicate/.test(m)) && broken.some(m => /unknown rule ID HARD-99/.test(m)), broken.join('; '));
+  writeFileSync(path, original);
+  const chPath = join(fixture, 'voice/channels.json5');
+  const ch = readFileSync(chPath, 'utf8');
+  writeFileSync(chPath, ch.replace("severity: { negative_contraction: 'off', exclamation: 'off' }", "severity: { banned_voice: 'off' }"));
+  assert.ok(run().findings.some(f => f.rule === 'channel_config' && /stay on internally/.test(f.message)));
+  writeFileSync(chPath, ch);
+});
+function report_has_rule(report, rule) { return report.findings.some(f => f.rule === rule); }

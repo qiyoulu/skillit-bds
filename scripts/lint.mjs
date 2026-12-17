@@ -6,6 +6,7 @@
  * --repo <path>                           override script-relative repository
  * --severity rule=error|warning|info       repeatable rule override
  * --copy <path> ...                      copy checks on prose drafts (.md/.txt), rule IDs from voice/banned.json5
+ * --channel <name>                        with --copy: add a channel's checks from voice/channels.json5
  * --json                                  stderr JSON between stable sentinels
  * Exit: 0 clean, 1 errors, 2 warnings (info does not fail).
  * validate.mjs runs this same current consistency contract.
@@ -27,6 +28,7 @@ import { parseCss, cssFences, htmlStyles, customValues, decodeIdentifier, checkR
 const argv = process.argv.slice(2);
 let wantsJson = false;
 let copyMode = false;
+let channelName = null;
 const severityOverrides = new Map();
 const pathArgs = [];
 let repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -34,6 +36,10 @@ for (let i = 0; i < argv.length; i++) {
   const a = argv[i];
   if (a === '--json') wantsJson = true;
   else if (a === '--copy') copyMode = true;
+  else if (a === '--channel' || a.startsWith('--channel=')) {
+    channelName = a === '--channel' ? argv[++i] : a.slice(10);
+    if (!channelName) throw new Error('--channel requires a name');
+  }
   else if (a === '--repo' || a.startsWith('--repo=')) {
     const value = a === '--repo' ? argv[++i] : a.slice(7);
     if (!value) throw new Error('--repo requires a path');
@@ -64,6 +70,25 @@ function bdsVersion() {
   const path = resolve(repo, 'README.md');
   if (!existsSync(path)) return null;
   return readFileSync(path, 'utf8').match(/\*\*Version:\*\* (v[\d.]+)/)?.[1] ?? null;
+}
+function loadJson5(relPath, key) {
+  const path = resolve(repo, relPath);
+  return existsSync(path) ? parseJson5(readFileSync(path, 'utf8'))[key] : null;
+}
+const today = process.env.BDS_TODAY || new Date().toISOString().slice(0, 10);
+const RULE_ID = /^(?:HARD-\d\d|BAN-[A-Z]+-\d\d|VOICE-[A-Z]+-\d\d|A11Y-[A-Z]+|LAW-[A-Z]+-\d\d|LIMIT-[A-Z]+-\d\d)$/;
+const UNWAIVABLE = /^(?:LAW|LIMIT)-/;
+// Exception comments: <!-- bds-allow RULE EXC-NNN -- reason --> or /* bds-allow RULE EXC-NNN -- reason */
+const ALLOW_RE = /(?:<!--|\/\*)\s*bds-allow\s+(\S+)\s+(\S+)(?:\s+--\s*(.*?))?\s*(?:-->|\*\/)/g;
+const CONSENT_RE = /<!--\s*consent:[^>]*-->/gi;
+const allows = [];
+function collectAllows(text, scope) {
+  text.split('\n').forEach((line, i) => {
+    for (const m of line.matchAll(ALLOW_RE)) allows.push({ scope, line: i + 1, rule: m[1], exc: m[2], reason: m[3] || '', used: false });
+  });
+}
+function maskComments(text) {
+  return text.replace(ALLOW_RE, (m) => m.replace(/[^\n]/g, ' ')).replace(CONSENT_RE, (m) => m.replace(/[^\n]/g, ' '));
 }
 const sectionSource = { brand: 'LLM-INSTRUCTIONS.md §9, voice/brand-voice.md', ai_ism: 'LLM-INSTRUCTIONS.md §9', transition: 'LLM-INSTRUCTIONS.md §9', hype: 'LLM-INSTRUCTIONS.md §9' };
 function checkBannedTerms(text, scope) {
@@ -415,7 +440,7 @@ function findRootRanges(text) {
   return ranges;
 }
 function rel(p) { return relative(repo, p); }
-function stripCodeFences(text) { return text.replace(/```[\s\S]*?```/g, '').replace(/`[^`]*`/g, ''); }
+function stripCodeFences(text) { const blank = (m) => m.replace(/[^\n]/g, ' '); return text.replace(/```[\s\S]*?```/g, blank).replace(/`[^`\n]*`/g, blank); }
 
 // =================================================================
 // INTERNAL RULES
@@ -501,6 +526,31 @@ function lintInternal() {
     }
   }
 
+  // exception register and channel file
+  const hardIds = new Set(existsSync(llmMdPath) ? readFileSync(llmMdPath, 'utf8').match(/`HARD-\d\d`/g)?.map((s) => s.slice(1, -1)) : []);
+  const banIds = new Set(loadBannedTerms().map((term) => term.id));
+  const knownRule = (id) => RULE_ID.test(id) && (id.startsWith('HARD-') ? hardIds.has(id) : id.startsWith('BAN-') ? banIds.has(id) : true);
+  const exceptionList = loadJson5('docs/exceptions.json5', 'exceptions') || [];
+  const seenExc = new Set();
+  for (const e of exceptionList) {
+    const scope = `docs/exceptions.json5 › ${e.id || '?'}`;
+    for (const key of ['id', 'rule', 'applies_to', 'reason', 'approved_by', 'review_by']) if (!e[key]) report({ rule: 'exception_register', severity: 'error', scope, message: `missing ${key}` });
+    if (e.id && !/^EXC-\d{3}$/.test(e.id)) report({ rule: 'exception_register', severity: 'error', scope, message: 'ID must look like EXC-001' });
+    if (seenExc.has(e.id)) report({ rule: 'exception_register', severity: 'error', scope, message: 'duplicate ID; never reuse one' });
+    seenExc.add(e.id);
+    if (e.rule && !knownRule(e.rule)) report({ rule: 'exception_register', severity: 'error', scope, message: `unknown rule ID ${e.rule}` });
+    if (e.rule && UNWAIVABLE.test(e.rule)) report({ rule: 'exception_register', severity: 'error', scope, message: `${e.rule} cannot be waived` });
+    if (e.review_by && !/^\d{4}-\d{2}-\d{2}$/.test(e.review_by)) report({ rule: 'exception_register', severity: 'error', scope, message: 'review_by must be YYYY-MM-DD' });
+    else if (e.review_by && e.review_by < today) report({ rule: 'exception_expired', severity: 'warning', scope, message: `review was due ${e.review_by}`, suggestion: 'renew, change or retire it' });
+  }
+  const channels = loadJson5('voice/channels.json5', 'channels') || {};
+  for (const [name, ch] of Object.entries(channels)) {
+    const scope = `voice/channels.json5 › ${name}`;
+    if (!['external', 'internal'].includes(ch.scope)) report({ rule: 'channel_config', severity: 'error', scope, message: 'scope must be external or internal' });
+    for (const [rule, sev] of Object.entries(ch.severity || {})) if (!['off', 'info', 'warning', 'error'].includes(sev)) report({ rule: 'channel_config', severity: 'error', scope, message: `bad severity ${sev} for ${rule}` });
+    if (ch.scope === 'internal' && ch.severity && ['banned_voice', 'unsourced_metric'].some((r) => ch.severity[r] === 'off')) report({ rule: 'channel_config', severity: 'error', scope, message: 'brand words and unsourced figures stay on internally; internal decks get forwarded' });
+  }
+
   // banned_voice_sync: every list in the guides matches voice/banned.json5
   const terms = loadBannedTerms();
   const dupes = terms.map((t) => t.id).filter((id, i, all) => all.indexOf(id) !== i);
@@ -535,6 +585,7 @@ function lintInternal() {
 // =================================================================
 function lintExternalFile(pathStr) {
   const text = readFileSync(pathStr, 'utf8');
+  collectAllows(text, rel(pathStr));
   const ext = extname(pathStr).toLowerCase();
 
   if (/\.(png|jpe?g|gif|webp|zip|pdf|woff2?|eot|ttf)$/i.test(pathStr)) return;
@@ -670,11 +721,13 @@ function lintExternalFile(pathStr) {
 // =================================================================
 // COPY RULES (--copy): prose drafts, generation kept separate from this audit
 // =================================================================
-const ACRONYMS = new Set(['OSHA', 'HVAC', 'AI', 'MEP', 'USA', 'US', 'CEO', 'FAQ', 'PDF', 'CSV', 'SMS', 'URL', 'BLS', 'NCCER', 'ASAP', 'PPE', 'CDL', 'LLC', 'README']);
+const ACRONYMS = new Set(['OSHA', 'HVAC', 'AI', 'MEP', 'USA', 'US', 'CEO', 'FAQ', 'PDF', 'CSV', 'SMS', 'URL', 'BLS', 'NCCER', 'ASAP', 'PPE', 'CDL', 'LLC', 'README', 'CODEOWNERS', 'REXML']);
 function lintCopyFile(pathStr) {
   const scope = rel(pathStr);
   // Like Vale, skip code and URLs: only the words a reader sees are checked.
-  const text = stripCodeFences(readFileSync(pathStr, 'utf8')).replace(/\]\([^)]*\)/g, ']()').replace(/https?:\/\/\S+/g, (m) => ' '.repeat(m.length));
+  const raw = readFileSync(pathStr, 'utf8');
+  collectAllows(stripCodeFences(raw), scope);
+  const text = maskComments(stripCodeFences(raw)).replace(/\]\([^)]*\)/g, ']()').replace(/https?:\/\/\S+/g, (m) => ' '.repeat(m.length));
   checkBannedTerms(text, scope);
   const lines = text.split('\n');
   const rule = (name, id, source, severity, re, message, suggestion) => lines.forEach((line, i) => {
@@ -685,7 +738,7 @@ function lintCopyFile(pathStr) {
   rule('negative_contraction', 'VOICE-STYLE-01', 'voice/brand-voice.md › Lists and links', 'warning', /\b(?:can|don|won|doesn|isn|aren|wasn|weren|didn|shouldn|wouldn|couldn|hasn|haven)['’]t\b/gi, (m) => `negative contraction "${m[0]}"`, 'write it out: "cannot", "do not"');
   rule('exclamation', 'VOICE-STYLE-02', 'voice/brand-voice.md › Writing style', 'warning', /[A-Za-z)]!+(?=\s|$)/g, () => 'exclamation mark', 'calm authority: end with a period');
   rule('link_text_here', 'VOICE-STYLE-03', 'components/links.md', 'error', /\[(?:click )?here\]\(/gi, () => 'link text "here"', 'describe the destination');
-  rule('all_caps', 'HARD-05', 'LLM-INSTRUCTIONS.md §1.5', 'warning', /\b[A-Z]{4,}\b/g, (m) => `all caps "${m[0]}"`, 'sentence case; acronyms are fine');
+  rule('all_caps', 'HARD-05', 'LLM-INSTRUCTIONS.md §1.5', 'warning', /(?<![-\w.])[A-Z]{4,}(?![-\w.])/g, (m) => `all caps "${m[0]}"`, 'sentence case; acronyms are fine');
   rule('unsourced_metric', 'VOICE-CLAIM-01', 'brand/narrative.md › Metric-source policy', 'warning', /(?<![-\w.])\d[\d,.]*\s?(?:%|x\b(?!\s?\d)|×(?!\s?\d)|percent\b|hours?\b|days?\b|times\b)/gi, (m) => `figure "${m[0].trim()}" with no source on this line`, 'add the approved source, date, cohort and owner, or cut it');
   // drop false positives that the rules above cannot express in a regex
   for (let i = findings.length - 1; i >= 0; i--) {
@@ -701,6 +754,66 @@ function lintCopyFile(pathStr) {
     const words = h[1].split(/\s+/).slice(1).filter((w) => /^[A-Za-z]{4,}$/.test(w) && !ACRONYMS.has(w));
     if (words.length >= 2 && words.every((w) => /^[A-Z][a-z]/.test(w))) report({ rule: 'title_case', id: 'HARD-05', source: 'LLM-INSTRUCTIONS.md §1.5', severity: 'warning', scope, line: i + 1, message: `heading looks title case: "${h[1]}"`, suggestion: 'sentence case; keep proper nouns' });
   });
+  if (channelName) lintChannel(raw, lines, scope);
+}
+
+function activeChannel() {
+  if (!channelName) return null;
+  const all = loadJson5('voice/channels.json5', 'channels') || {};
+  if (!all[channelName]) throw new Error(`unknown channel "${channelName}"; choose from ${Object.keys(all).join(', ')}`);
+  return all[channelName];
+}
+function lintChannel(raw, lines, scope) {
+  const ch = activeChannel();
+  const src = `voice/channels.json5 › ${channelName}`;
+  const fail = (rule, item, extra) => report({ rule, id: item.id, source: `${src} (${item.source})`, severity: item.law ? 'error' : 'warning', scope, ...extra });
+  for (const field of ch.fields || []) {
+    lines.forEach((line, i) => {
+      const m = line.match(new RegExp(`^\\s*${escapeRe(field.label)}(?:\\s*\\d+)?\\s*:\\s*(.*)$`, 'i'));
+      if (m && [...m[1].trim()].length > field.max) fail('channel_length', field, { line: i + 1, message: `${field.label} is ${[...m[1].trim()].length} characters; the limit is ${field.max}`, suggestion: 'shorten it' });
+    });
+  }
+  const body = maskComments(raw).trim();
+  if (ch.max_chars && [...body].length > ch.max_chars.max) fail('channel_length', ch.max_chars, { message: `${[...body].length} characters; the limit is ${ch.max_chars.max}`, suggestion: 'cut it, or link to a longer piece' });
+  if (ch.fold && [...body].length > ch.fold.chars) report({ rule: 'channel_fold', id: ch.fold.id, source: `${src} (${ch.fold.source})`, severity: 'info', scope, message: `readers see this much before "see more": "${[...body].slice(0, ch.fold.chars).join('').replace(/\s+/g, ' ')}"`, suggestion: 'make sure the point lands before the cut' });
+  for (const req of ch.required || []) {
+    if (!new RegExp(req.pattern, 'i').test(body)) fail('channel_required', req, { message: req.message, suggestion: 'add it' });
+  }
+  const quote = loadJson5('voice/channels.json5', 'testimonials');
+  if (ch.scope === 'external' && quote) {
+    lines.forEach((line, i) => {
+      const isQuote = /^>\s*\S/.test(line) || /[“"][^”"]{25,}[”"]\s*[—–-]\s*[A-Z]/.test(line);
+      const nearby = raw.split('\n').slice(Math.max(0, i - 3), i + 4).join('\n');
+      if (isQuote && !/<!--\s*consent:/i.test(nearby)) report({ rule: 'testimonial_consent', id: quote.id, source: `voice/channels.json5 (${quote.source})`, severity: 'warning', scope, line: i + 1, message: 'quote with no consent note within three lines', suggestion: 'add <!-- consent: who, how, date --> and disclose any paid or unexpected connection' });
+    });
+  }
+}
+
+// Applied after every file is checked: channel severities, then approved exceptions.
+function applyPolicy() {
+  const ch = channelName ? activeChannel() : null;
+  for (let i = findings.length - 1; i >= 0; i--) {
+    const f = findings[i];
+    if (!ch) continue;
+    if (f.rule === 'unsourced_metric' && ch.claims) f.severity = ch.claims;
+    const sev = ch.severity?.[f.rule];
+    if (sev === 'off') findings.splice(i, 1);
+    else if (sev) f.severity = sev;
+  }
+  const exceptions = new Map((loadJson5('docs/exceptions.json5', 'exceptions') || []).map((e) => [e.id, e]));
+  for (const a of allows) {
+    const where = { scope: a.scope, line: a.line };
+    const exc = exceptions.get(a.exc);
+    if (UNWAIVABLE.test(a.rule)) { report({ rule: 'exception_invalid', severity: 'error', ...where, message: `${a.rule} is a legal or platform limit and cannot be waived` }); continue; }
+    if (!exc) { report({ rule: 'exception_invalid', severity: 'error', ...where, message: `${a.exc} is not in docs/exceptions.json5`, suggestion: 'get the exception approved and add it to the register first' }); continue; }
+    if (exc.rule !== a.rule) { report({ rule: 'exception_invalid', severity: 'error', ...where, message: `${a.exc} covers ${exc.rule}, not ${a.rule}` }); continue; }
+    if (exc.review_by < today) { report({ rule: 'exception_expired', severity: 'error', ...where, message: `${a.exc} was due for review on ${exc.review_by}`, suggestion: 'renew it in docs/exceptions.json5 or fix the finding' }); continue; }
+    for (let i = findings.length - 1; i >= 0; i--) {
+      const f = findings[i];
+      if (f.scope === a.scope && f.id === a.rule && (f.line === a.line || f.line === a.line + 1)) { findings.splice(i, 1); a.used = true; }
+    }
+    if (!a.used) report({ rule: 'exception_unused', severity: 'warning', ...where, message: `bds-allow ${a.rule} ${a.exc} skips nothing`, suggestion: 'remove the comment' });
+  }
 }
 
 // =================================================================
@@ -765,6 +878,8 @@ if (internalMode) {
   }
 }
 
+applyPolicy();
+
 // =================================================================
 // Output
 // =================================================================
@@ -783,7 +898,7 @@ if (wantsJson) {
   // emit parseable JSON to stderr delimited by sentinel lines so consumers can
   // split on them without depending on exact byte positions
   console.error('@bds-lint-json-begin');
-  console.error(JSON.stringify({ mode: internalMode ? 'internal' : copyMode ? 'copy' : 'external', bds_version: bdsVersion(), checked_at: new Date().toISOString(), counts: { error: errors, warning: warnings, info: infos }, findings }, null, 2));
+  console.error(JSON.stringify({ mode: internalMode ? 'internal' : copyMode ? 'copy' : 'external', channel: channelName, bds_version: bdsVersion(), checked_at: new Date().toISOString(), counts: { error: errors, warning: warnings, info: infos }, findings }, null, 2));
   console.error('@bds-lint-json-end');
 }
 

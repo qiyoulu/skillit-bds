@@ -177,6 +177,7 @@ Hover states: each color has a `-hover` variant (e.g., `--color-surface-hover`).
 - **Banned words (brand voice):** Serve, Represent, Proud.
 - **Exception:** “Workforce” and “labor marketplace” are permitted only when addressing the market at large — never to describe Skillit’s own network. Our network is a network. Our people are craft professionals, craft pros, members, contractors, or employers.
 - **Banned words (AI-isms):** delve, tapestry, leverage, utilize, harness, foster, cultivate, realm, landscape, overarching, seamless, robust, dynamic, myriad, testament, beacon.
+- **Channels and exceptions:** `voice/channels.json5` adds per-channel rules (ads, LinkedIn, marketing email and others); ask which channel a draft is for and check it with `--channel`. Approved exceptions are in `docs/exceptions.json5`; never invent one, and never waive a legal or platform limit.
 - **Note:** `voice/banned.json5` is canonical for every banned list here and gives each term a rule ID. `voice/brand-voice.md` carries the brand-voice words only. To check a draft: `node scripts/lint.mjs --copy draft.md`.
 - **Banned transitions:** “Moreover,” “Furthermore,” “In conclusion,” “It is important to note.”
 - **Lists, links, contractions:** lists open with a lead-in and keep each item to one or two short sentences; link text describes its destination (never “here”); avoid negative contractions (“cannot”, not “can’t”). See `voice/brand-voice.md`.
