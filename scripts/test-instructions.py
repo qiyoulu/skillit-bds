@@ -185,6 +185,9 @@ def version_key(name):
 latest = max((p.stem[1:] for p in (root / 'releases').glob('v*.md')), key=version_key)
 readme = read_text(root / 'README.md')
 check(f'**Version:** v{latest} ' in readme, f'README.md version differs from latest release v{latest}')
+# Every version named in the README's skill and release instructions is the current one.
+for named in re.findall(r'(?:skillit-bds-v|releases/tag/v|release (?:create|upload) v|releases/v|--title "v)(\d+(?:\.\d+)*)', readme):
+    check(named == latest, f'README.md names v{named} in the skill instructions; the latest release is v{latest}')
 check(f'**Version {latest} ' in human_guide, f'HUMAN-INSTRUCTIONS.md version differs from latest release v{latest}')
 check(f'**Version {latest} ' in human, f'docs/design-reference.md version differs from latest release v{latest}')
 check(f'**Release status:** v{latest}.' in human, f'docs/design-reference.md release status differs from latest release v{latest}')

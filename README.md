@@ -17,9 +17,26 @@ Use these files when you write, present, design, or build something for Skillit.
 
 ### Use Claude
 
-Use the **skillit-bds skill**. Claude reads the rules it needs for the task, checks its draft with the linter, and tells you what it could not check. If your organization has shared it, it is on the Plugins page; otherwise ask design for the current ZIP and add it with "Upload plugin".
+The **skillit-bds skill** teaches Claude these rules. Claude reads what it needs for the task, checks its draft with the linter, and tells you what it could not check.
 
-Ask for what you need and say where it is going, for example "a LinkedIn post about our Dallas hiring event". Review the result before sharing it. Claude cannot approve a claim or replace a brand review.
+**Install it**
+
+1. Download `skillit-bds-v1.14.zip` from the [v1.14 release on GitHub](https://github.com/skillit-eng/skillit-bds/releases/tag/v1.14). Keep it zipped.
+2. In Claude, open **Plugins** in the sidebar ([claude.ai/plugins](https://claude.ai/plugins)).
+3. Select **Add**, then **Upload plugin**, and choose the ZIP.
+4. Check that **skillit-bds** appears under **Your plugins**.
+
+If Skillit's organization has already shared the skill, skip the download: open **Plugins**, go to **Your plugins** › **Show all**, and turn **skillit-bds** on. Shared plugins start off.
+
+If you do not see **Upload plugin**, uploads are turned off for your account. Ask an organization owner to turn on **Plugins and skills** under **Organization settings** › **Library** › **Policy**.
+
+**Use it**
+
+Type `/` in a chat and pick **skillit-bds**, or just ask; Claude uses the skill when the task is for Skillit. Say what you are making and where it is going, for example "a LinkedIn post about our Dallas hiring event". Review the result before sharing it. Claude cannot approve a claim or replace a brand review.
+
+**Update it**
+
+When a new version is released, open the skill's **⋯** menu on the Plugins page, choose **Remove**, then upload the new ZIP.
 
 ## For the engineering team
 
@@ -102,15 +119,29 @@ Approved exceptions live in `docs/exceptions.json5`, each with a rule ID, where 
 
 The linter fails on an exception that is not registered, covers a different rule or is past its review date, and warns on one that skips nothing. To add an exception, get it approved and add it to the register first.
 
-### Build the Claude skill
+### Build and release the Claude skill
 
-Run after each release, then upload the ZIP on Claude's Plugins page (an organization owner can share it with everyone):
+After tagging a release, build the skill from the repository root:
 
 ```bash
 node scripts/build-skill.mjs
 ```
 
-It writes `dist/skillit-bds/` and `dist/skillit-bds-<version>.zip`. The skill carries `skill/SKILL.md`, `LLM-INSTRUCTIONS.md`, `docs/ai-reference.md`, the components, rules, tokens, voice and brand files, current icons and logos, and the linter. It leaves out the human guide, release notes, the legacy icon archive and archived metrics. Edit the repository, never the built copy.
+This writes `dist/skillit-bds/` and `dist/skillit-bds-v1.14.zip`. The skill carries `skill/SKILL.md`, `LLM-INSTRUCTIONS.md`, `docs/ai-reference.md`, the components, rules, tokens, voice and brand files, current icons and logos, and the linter. It leaves out the human guide, release notes, the legacy icon archive and archived metrics. Edit the repository, never the built copy.
+
+Attach the ZIP to the GitHub release so people can download it:
+
+```bash
+gh release create v1.14 dist/skillit-bds-v1.14.zip --repo skillit-eng/skillit-bds --title "v1.14" --notes-file releases/v1.14.md
+```
+
+If the release already exists, add the ZIP to it instead:
+
+```bash
+gh release upload v1.14 dist/skillit-bds-v1.14.zip --repo skillit-eng/skillit-bds
+```
+
+To give everyone the skill, an organization owner uploads the ZIP on the Plugins page and shares it from the skill's **⋯** menu.
 
 ### Verification
 
