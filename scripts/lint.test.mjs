@@ -221,20 +221,32 @@ test('internal channel relaxes style only; brand words and figures still count',
 
 test('bds-allow needs a registered, matching, current exception and must skip something', () => {
   policyFixture();
-  const css = '/* bds-allow HARD-04 EXC-002 -- chat input grows */\n.chat { border-radius: 24px; }\n.x { border-radius: 24px; } /* bds-allow HARD-04 EXC-099 */\n.y { border-radius: 24px; } /* bds-allow HARD-04 EXC-003 */\n/* bds-allow HARD-03 EXC-003 */\n.z { color: var(--color-foreground); }\n';
-  const report = external(css);
-  const radius = report.findings.filter(f => f.rule === 'radius_scale').map(f => f.line);
-  assert.deepEqual(radius.sort(), [3, 4]);
-  const invalid = report.findings.filter(f => f.rule === 'exception_invalid').map(f => f.message);
-  assert.ok(invalid.some(m => /EXC-099 is not in/.test(m)) && invalid.some(m => /EXC-003 covers HARD-03, not HARD-04/.test(m)));
-  assert.ok(has(report, 'exception_unused'));
-  const later = run([join(fixture, `fixture-${serial - 1}.css`)], { BDS_TODAY: '2099-01-01' });
-  assert.ok(later.findings.some(f => f.rule === 'exception_expired'));
+  const register = join(fixture, 'docs/exceptions.json5');
+  const original = readFileSync(register, 'utf8');
+  writeFileSync(register, `{ exceptions: [
+    { id: 'EXC-901', rule: 'HARD-04', applies_to: 'test', reason: 'test', approved_by: 'test', review_by: '2098-12-31' },
+    { id: 'EXC-902', rule: 'HARD-03', applies_to: 'test', reason: 'test', approved_by: 'test', review_by: '2098-12-31' },
+  ] }`);
+  try {
+    const css = '/* bds-allow HARD-04 EXC-901 -- test */\n.chat { border-radius: 24px; }\n.x { border-radius: 24px; } /* bds-allow HARD-04 EXC-099 */\n.y { border-radius: 24px; } /* bds-allow HARD-04 EXC-902 */\n/* bds-allow HARD-03 EXC-902 */\n.z { color: var(--color-foreground); }\n';
+    const report = external(css);
+    assert.deepEqual(report.findings.filter(f => f.rule === 'radius_scale').map(f => f.line).sort(), [3, 4]);
+    const invalid = report.findings.filter(f => f.rule === 'exception_invalid').map(f => f.message);
+    assert.ok(invalid.some(m => /EXC-099 is not in/.test(m)) && invalid.some(m => /EXC-902 covers HARD-03, not HARD-04/.test(m)));
+    assert.ok(has(report, 'exception_unused'));
+    const later = run([join(fixture, `fixture-${serial - 1}.css`)], { BDS_TODAY: '2099-01-01' });
+    assert.ok(later.findings.some(f => f.rule === 'exception_expired'));
+  } finally { writeFileSync(register, original); }
+});
+
+test('a growing field may use --radius-field; raw 24px still fails', () => {
+  const report = external('.chat { border-radius: var(--radius-field); }\n.card { border-radius: 24px; }\n');
+  assert.deepEqual(report.findings.filter(f => f.rule === 'radius_scale').map(f => f.line), [2]);
 });
 
 test('legal and platform limits cannot be waived', () => {
   policyFixture();
-  const report = run(['--copy', '--channel', 'ads-search', draft('<!-- bds-allow LIMIT-ADS-01 EXC-001 -->\nHeadline 1: Find skilled construction workers fast\n')]);
+  const report = run(['--copy', '--channel', 'ads-search', draft('<!-- bds-allow LIMIT-ADS-01 EXC-006 -->\nHeadline 1: Find skilled construction workers fast\n')]);
   assert.ok(report.findings.some(f => f.rule === 'exception_invalid' && /cannot be waived/.test(f.message)));
   assert.ok(ids(report).includes('LIMIT-ADS-01'));
 });
@@ -244,9 +256,9 @@ test('the exception register and channel file are validated', () => {
   assert.ok(!report_has_rule(run(), 'exception_register'));
   const path = join(fixture, 'docs/exceptions.json5');
   const original = readFileSync(path, 'utf8');
-  writeFileSync(path, original.replace("id: 'EXC-002'", "id: 'EXC-001'").replace("rule: 'HARD-03'", "rule: 'HARD-99'"));
+  writeFileSync(path, original.replace("id: 'EXC-007'", "id: 'EXC-006'").replace("rule: 'A11Y-CONTRAST'", "rule: 'HARD-99'").replace("id: 'EXC-008'", "id: 'EXC-002'"));
   const broken = run().findings.filter(f => f.rule === 'exception_register').map(f => f.message);
-  assert.ok(broken.some(m => /duplicate/.test(m)) && broken.some(m => /unknown rule ID HARD-99/.test(m)), broken.join('; '));
+  assert.ok(broken.some(m => /duplicate/.test(m)) && broken.some(m => /unknown rule ID HARD-99/.test(m)) && broken.some(m => /EXC-002 is retired/.test(m)), broken.join('; '));
   writeFileSync(path, original);
   const chPath = join(fixture, 'voice/channels.json5');
   const ch = readFileSync(chPath, 'utf8');

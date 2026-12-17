@@ -219,6 +219,7 @@ export function checkGeometry(blocks, known, scope, report, lineOffset = 0) {
     for (const d of block.declarations.filter(d => /^(border-radius|border-(?:top|bottom)-(?:left|right)-radius)$/i.test(d.name))) {
       const resolved = resolveValue(d.value, values);
       const parts = resolved?.trim().split(/[\s/]+/) || [];
+      if (/^var\(--radius-field\)$/.test(d.value.trim())) continue;
       if (parts.length && parts.every(v => /^(?:0(?:px|rem|em)?|16px|9999px|50%)$/.test(v))) continue;
       report({ rule: 'radius_scale', severity: 'error', scope, line: d.line + lineOffset, message: `${d.name}: ${d.value}`, suggestion: 'use 0, canonical 16px or pill radius; 50% is reserved for circle indicators' });
     }

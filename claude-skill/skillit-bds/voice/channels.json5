@@ -2,14 +2,14 @@
 // `node scripts/lint.mjs --copy draft.md --channel <name>`.
 // Every channel inherits every base rule. `severity` only tunes a rule for that channel ("off" turns it off).
 // Entries marked `law: true` come from a law or a platform's hard limit and cannot be waived by an exception.
-// Fields marked `TBD (Laura)` are copy policy waiting on Laura's answer.
+// `tone` sums up the register for the channel; voice/brand-voice.md has the full voice rules.
 {
   channels: {
     website: {
       scope: 'external',
       description: 'skillit.com pages and the help center',
       claims: 'error',
-      tone: 'TBD (Laura)',
+      tone: 'Confident and proof-heavy. Short to medium sentences, second or third person, and an imperative call to action. One call to action per section.',
     },
     'ads-search': {
       scope: 'external',
@@ -20,7 +20,7 @@
         { id: 'LIMIT-ADS-02', label: 'Description', max: 90, law: true, source: 'Google Ads Help, About responsive search ads' },
         { id: 'LIMIT-ADS-03', label: 'Path', max: 15, law: true, source: 'Google Ads Help, Create messaging that reflects your brand' },
       ],
-      tone: 'TBD (Laura)',
+      tone: 'Outcome first, one idea per field, and an imperative call to action in a description. Name the trade or the place when the ad targets one. No figure unless it is approved.',
     },
     linkedin: {
       scope: 'external',
@@ -28,7 +28,7 @@
       claims: 'error',
       max_chars: { id: 'LIMIT-LI-01', max: 3000, law: true, source: 'LinkedIn post limit' },
       fold: { id: 'LIMIT-LI-02', chars: 210, source: 'about 210 characters show on desktop before "see more" (third-party guides)' },
-      tone: 'TBD (Laura)',
+      tone: 'Company page: plain and factual, the news and what it means for people. Founder posts: first person and opinionated, with one counterintuitive point backed by an approved figure or a named source. Make the point before "see more". At most three hashtags, at the end.',
     },
     'email-marketing': {
       scope: 'external',
@@ -38,32 +38,32 @@
         { id: 'LAW-EMAIL-01', pattern: '\\bunsubscribe\\b|\\bopt[ -]out\\b', message: 'no opt-out link', law: true, source: 'CAN-SPAM: a clear way to opt out' },
         { id: 'LAW-EMAIL-02', pattern: '\\b\\d{5}(?:-\\d{4})?\\b|\\bP\\.?O\\.? Box\\b', message: 'no physical postal address', law: true, source: 'CAN-SPAM: a valid physical postal address' },
       ],
-      tone: 'TBD (Laura)',
+      tone: 'Worker newsletters: short and respectful, one practical next step per section. Employer newsletters: lead with a verified outcome and the evidence behind it. Subject lines say what is inside.',
     },
     'email-product': {
       scope: 'external',
       description: 'Transactional and account email (security, sign-in, receipts). Keep promotion out, or it becomes marketing email',
       claims: 'warning',
-      tone: 'components/email.md',
+      tone: 'Calm and exact: what happened, what to do and by when. No promotion, which would make it marketing email. Layout and wording rules are in components/email.md.',
     },
     press: {
       scope: 'external',
       description: 'Press releases, bylines and media pitches',
       claims: 'error',
-      tone: 'TBD (Laura)',
+      tone: 'Plain and factual, in the third person. Lead with what changes for people, then the facts. Quotes are attributed and approved by the person quoted. No superlatives.',
     },
     'sales-deck': {
       scope: 'external',
       description: 'Sales and investor decks and one-pagers',
       claims: 'error',
-      tone: 'TBD (Laura)',
+      tone: 'Precise and outcome-led: what changes for the contractor. One claim per slide, with its source on the slide.',
     },
     internal: {
       scope: 'internal',
       description: 'Slack, memos and internal decks. Brand words and unsourced figures still count, because internal decks get forwarded',
       claims: 'warning',
       severity: { negative_contraction: 'off', exclamation: 'off' },
-      tone: 'TBD (Laura)',
+      tone: 'Plain and direct, with the same vocabulary as external copy.',
     },
   },
   // Applies to every external channel: quoted customers or members need a consent note,

@@ -371,6 +371,7 @@ const HARD_BAN_IDS = {
   token_reference_unknown: 'HARD-11',
 };
 function report(f) {
+  if (!f.id && (f.rule === 'wcag_contrast' || f.rule === 'wcag_contrast_unresolved')) f = { ...f, id: 'A11Y-CONTRAST', source: 'rules/accessibility.md, docs/exceptions.json5' };
   if (!f.id && HARD_BAN_IDS[f.rule]) {
     const id = HARD_BAN_IDS[f.rule];
     f = { ...f, id, source: `LLM-INSTRUCTIONS.md §1.${Number(id.slice(5))}` };
@@ -531,12 +532,14 @@ function lintInternal() {
   const banIds = new Set(loadBannedTerms().map((term) => term.id));
   const knownRule = (id) => RULE_ID.test(id) && (id.startsWith('HARD-') ? hardIds.has(id) : id.startsWith('BAN-') ? banIds.has(id) : true);
   const exceptionList = loadJson5('docs/exceptions.json5', 'exceptions') || [];
+  const retiredExc = new Set(loadJson5('docs/exceptions.json5', 'retired') || []);
   const seenExc = new Set();
   for (const e of exceptionList) {
     const scope = `docs/exceptions.json5 › ${e.id || '?'}`;
     for (const key of ['id', 'rule', 'applies_to', 'reason', 'approved_by', 'review_by']) if (!e[key]) report({ rule: 'exception_register', severity: 'error', scope, message: `missing ${key}` });
     if (e.id && !/^EXC-\d{3}$/.test(e.id)) report({ rule: 'exception_register', severity: 'error', scope, message: 'ID must look like EXC-001' });
     if (seenExc.has(e.id)) report({ rule: 'exception_register', severity: 'error', scope, message: 'duplicate ID; never reuse one' });
+    if (retiredExc.has(e.id)) report({ rule: 'exception_register', severity: 'error', scope, message: `${e.id} is retired; use a new ID` });
     seenExc.add(e.id);
     if (e.rule && !knownRule(e.rule)) report({ rule: 'exception_register', severity: 'error', scope, message: `unknown rule ID ${e.rule}` });
     if (e.rule && UNWAIVABLE.test(e.rule)) report({ rule: 'exception_register', severity: 'error', scope, message: `${e.rule} cannot be waived` });

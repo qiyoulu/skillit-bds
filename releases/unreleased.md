@@ -9,7 +9,7 @@
   - Marketing email: an opt-out link and a physical postal address, from CAN-SPAM (`LAW-EMAIL-01`, `02`).
   - Quotes in external copy need a consent note, from the FTC Endorsement Guides (`LAW-QUOTE-01`).
   - Internal copy relaxes contractions and exclamation marks only. A channel cannot turn off brand words or unsourced figures.
-- **Exception register** (`docs/exceptions.json5`): 10 exceptions already written into the guides, each with a rule ID, where it applies, the reason, the approver and a review date of 2027-06-30. New contrast rule ID `A11Y-CONTRAST` for the contrast exceptions.
+- **Exception register** (`docs/exceptions.json5`): the five contrast exceptions (Painter’s Tape on Canvas, Traffic Cone display text and focus on Canvas, Hard Hat icons, highlight tags), each with a rule ID, where it applies, the reason, the approver and a review date of 2027-06-30, under the new `A11Y-CONTRAST` rule ID. Lint contrast findings now cite `A11Y-CONTRAST`. Retired IDs are listed and cannot be reused.
 - **`bds-allow` comments** (`scripts/lint.mjs`): skip one finding with a registered exception. Unknown, mismatched and expired exceptions fail; unused ones warn. Legal and platform limits cannot be waived.
 - **Register checks** (`scripts/lint.mjs`): exception IDs are unique and point at real rules; channel files cannot turn off brand words or unsourced figures internally.
 
@@ -20,17 +20,19 @@
 ## Changed
 - **`LLM-INSTRUCTIONS.md`** is a 16KB core instead of 40KB: the router, the hard bans, a token index, core rules, voice, a checklist and how to check work and report gaps. Repeated sentences are gone; the detail moved to `docs/ai-reference.md`. Voice is now §5 and the checklist §6.
 - **`HUMAN-INSTRUCTIONS.md`** is rewritten for people: the rules in one minute, a contents list, a color table, shorter sentences, and the new email, consent and Claude notes. The rules are unchanged.
-- **Legacy metrics** moved out of the files Claude reads, to `brand/archive/legacy-metrics.md`. Examples in `voice/brand-voice.md`, `brand/strategy.md` and `brand/audience.md` use placeholders such as [approved figure]; `voice/copy-examples.md` keeps its published copy with a note that its figures show structure only.
+- **Legacy metrics** moved out of the files Claude reads, to `brand/archive/legacy-metrics.md`. Examples in `voice/brand-voice.md`, `brand/strategy.md` and `brand/audience.md` no longer depend on them: the data-poetry example uses a crew, not a Skillit statistic, and the others make the point without a figure. `voice/copy-examples.md` keeps its published copy with a note that its figures show structure only.
 - **History removed from rule text:** lines such as "no colored toast-background exception remains" and "fresh exports include 15 additions", and stale counts ("106-icon", "116-asset").
 
 ## Fixed
 - `LLM-INSTRUCTIONS.md` named v1.8 as the release; the version test now covers it.
 
-## Open questions for Laura
-- What else relaxes for internal copy?
-- Tone and claim policy per channel: every `TBD (Laura)` in `voice/channels.json5`. For example, may ads use any figure?
-- Who approves copy exceptions, and should they expire by default?
-- Will she review in GitHub? If so, a CODEOWNERS file can require her approval on `voice/` and the exception register.
+## Changed rules
+- **Fewer exceptions** (`LLM-INSTRUCTIONS.md` §1, `rules/layout.md`, `components/forms.md`, `HUMAN-INSTRUCTIONS.md`): five exceptions are now part of the rules, so nothing needs a waiver.
+  - `HARD-02`: elevation has one level. Layers that float over the page (menus, dropdown lists, floating action bars) use `--shadow-overlay`.
+  - `HARD-03`: centering is for a message that stands alone with nothing to align to, a lone empty state or a chat system line.
+  - `HARD-04`: three radii by what the element is, and a field with a button inside has rounded ends: pill at one line (search), `--radius-field` if it grows (chat input).
+- **New token:** `--radius-field` (24px), also `rounded-field` in the Tailwind theme. The linter accepts it; a raw 24px still fails.
+- **Channel tone** (`voice/channels.json5`): each channel states its register, from the existing voice guide. LinkedIn adds at most three hashtags, at the end; press quotes are approved by the person quoted; sales slides carry each claim's source on the slide.
 
 ## Known limitations
 - Quote detection is a heuristic: block quotes, and quoted sentences followed by a dash and a name.

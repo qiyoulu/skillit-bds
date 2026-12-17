@@ -70,7 +70,7 @@ Make the most important thing the biggest. Keep the logo, headings and buttons l
 **Don't**
 - Add divider lines, lines under headings, table gridlines or shadows. The only shadow is under menus, dropdowns and action bars that float over the page.
 - Fill space with shapes, blobs or illustrations.
-- Center text, including titles and buttons. Two small exceptions: an empty screen with only a message, and notes from Skillit in a chat.
+- Center text, including titles and buttons. Only a message that stands alone is centered, such as an empty screen's message or a note from Skillit in a chat.
 
 Chart lines and underlined links are fine. They do a job; they aren't decoration.
 

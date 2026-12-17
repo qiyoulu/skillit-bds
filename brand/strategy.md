@@ -33,7 +33,7 @@ _See `brand/narrative.md` — "The dream" and "The tagline" for the full context
 
 ## Why Skillit Exists
 
-The construction industry has spent decades assuming the problem is a labor shortage. The data says otherwise: only a small share of workers are actually missing from the labor pool ([approved figure]). The real constraint is a lack of **digital access** to the skilled workers who already exist.
+The construction industry has spent decades assuming the problem is a labor shortage. The workers exist. The real constraint is a lack of **digital access** to the skilled workers who are already out there.
 
 _See `brand/narrative.md` — "The problem" for the detailed argument and key statistics._
 

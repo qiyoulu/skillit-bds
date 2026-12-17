@@ -239,6 +239,7 @@
     radius: {
       sharp: { $value: '16px', $type: 'dimension', $description: 'static containers, photos, cards — 16px corners; inner glyph geometry uses its documented silhouette' },
       soft: { $value: '16px', $type: 'dimension', $description: 'alias of sharp. static containers, photos, cards — 16px corners; inner glyph geometry uses its documented silhouette' },
+      field: { $value: '24px', $type: 'dimension', $description: 'a field with a button inside that grows past one line (chat input): half its 48px one-line height, so it is a pill at one line' },
       pill: { $value: '9999px', $type: 'dimension', $description: 'button-like actions and interactive badges — 9999px; status/selection indicator shape alone does not imply action.' },
     },
     shadow: {

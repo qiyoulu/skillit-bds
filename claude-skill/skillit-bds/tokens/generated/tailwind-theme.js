@@ -61,6 +61,7 @@ module.exports = {
       borderRadius: {
         sharp: 'var(--radius-sharp)',
         soft: 'var(--radius-soft)',
+        field: 'var(--radius-field)',
         pill: 'var(--radius-pill)'
       },
       boxShadow: {

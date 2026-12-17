@@ -128,7 +128,7 @@ The text field for a conversation, such as a message thread or an AI chat. It fo
 
 | Property | Value |
 |---|---|
-| Field | Plaster on Canvas, 24px corners (`calc(var(--space-12) / 2)`, half its 48px one-line height), 16px left padding, 4px top, right and bottom padding |
+| Field | Plaster on Canvas, 24px corners (`--radius-field`, half its 48px one-line height), 16px left padding, 4px top, right and bottom padding |
 | Text | Text-1x, Iron; placeholder `--color-foreground-hover`. The pill grows to more lines as people type. |
 | Send button | 40px Traffic Cone circle, 24px Iron `arrow-up` icon, no visible text, inset 4px from the right end |
 

@@ -129,7 +129,7 @@ Channels live in `voice/channels.json5`: website, ads-search, linkedin, email-ma
 Approved exceptions live in `docs/exceptions.json5`, each with a rule ID, where it applies, the reason, who approved it and a review date. To skip one finding, put a comment on the same line or the line above:
 
 ```css
-/* bds-allow HARD-04 EXC-002 -- chat input grows */
+/* bds-allow A11Y-CONTRAST EXC-010 -- one highlight tag per card */
 ```
 
 The linter fails on an exception that is not registered, covers a different rule or is past its review date, and warns on one that skips nothing. To add an exception, get it approved and add it to the register first.

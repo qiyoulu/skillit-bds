@@ -165,9 +165,10 @@
   --weight-extrabold-dark: 775;
   --weight-black-dark: 875;
 
-  /* radius — 16px for structural containers, 9999px for pills, nothing between */
+  /* radius — 16px for structural containers, 9999px for pills, 24px for a growing field with a button inside */
   --radius-sharp: 16px;
   --radius-soft: 16px;
+  --radius-field: 24px;
   --radius-pill: 9999px;
 
   /* shadow — floating menus, dropdown lists and floating action bars only */
