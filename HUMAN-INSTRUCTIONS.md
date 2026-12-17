@@ -1,8 +1,8 @@
 # Skillit brand guide
 
 **Version 1.13 · December 2026**
-**Last updated:** 2026-11-02
-**Last synced with LLM-INSTRUCTIONS.md:** 2026-10-08
+**Last updated:** 2026-12-17
+**Last synced with LLM-INSTRUCTIONS.md:** 2026-12-17
 
 Use this guide when making a sales presentation, writing an email, planning a campaign, or reviewing work for Skillit. It covers the everyday decisions. You don’t need to learn the design system’s technical details to use it.
 
@@ -36,15 +36,15 @@ Use a larger heading to show what matters most, then readable supporting text. K
 - Keep the approved rounded cards and fully rounded buttons.
 
 **Don’t**
-- Don’t add divider lines, lines beneath headings, table gridlines, or shadows.
+- Don’t add divider lines, lines beneath headings, table gridlines, or shadows. The one shadow is under floating menus, dropdown lists and floating action bars.
 - Don’t fill open space with shapes, blobs, or illustrations.
-- Don’t center text, including titles and button labels.
+- Don’t center text, including titles and button labels. A lone empty state may center its icon, title and up to two lines.
 
 Useful chart lines and underlined links are allowed. They explain data or identify a link; they aren’t page decorations.
 
 ## Use color for a reason
 
-Canvas is the warm off-white page background. Plaster is white, used for cards and separate content areas. Iron is the dark color for ordinary text. Keep these as the foundation; Iron is not a page background; the footer is the exception.
+Canvas is the warm off-white page background. Plaster is white, used for cards and separate content areas. Iron is the dark color for ordinary text. Keep these as the foundation. Iron can also be a background for dark sections, dark decks and documents, tooltips and the footer. A selected card turns Peach, a pale orange, and stays Peach on hover.
 
 Traffic Cone is our orange. Use it for the main action, selected choices, and the visible outline that helps someone see which control they are using. More than one orange element is fine when each has a job. This is not an orange quota.
 
@@ -161,7 +161,7 @@ Use at least 16px for all readable email text. This includes contact details, ad
 
 Use Work Sans where supported and check the result in the email tools your audience uses. Keep text and buttons left-aligned. Let contact details wrap on a phone rather than shrinking them.
 
-Give each section one main next step. Keep button wording consistent: use “Join” for account creation. Don’t add an arrow to a button label or present “Start hiring” and “Get hired” as competing primary buttons.
+Give each section one main next step. Keep button wording consistent: use “Join” for account creation. An arrow goes after a button label when it points where the button goes, such as Next or an external link; a back arrow goes before it. Don’t present “Start hiring” and “Get hired” as competing primary buttons.
 
 For worker newsletters, make the next step practical and easy to find. For employer newsletters, lead with a verified outcome and the evidence behind it.
 
@@ -226,7 +226,7 @@ The “72 hours” claim is blocked from reuse. Published copy measures profile 
 - [ ] Claims have approval and enough context; the blocked timing claim is absent.
 - [ ] Text is left-aligned, sentence case, and readable at the final size.
 - [ ] Each section has one dominant next step; orange has a purpose.
-- [ ] Backgrounds are Canvas or Plaster; statuses have clear labels.
+- [ ] Backgrounds are Canvas, Plaster or, for dark sections, Iron; statuses have clear labels.
 - [ ] There are no decorative lines, shadows, gradients between colors, or added colors.
 - [ ] Logos and icons are approved and unchanged; imagery is genuine.
 - [ ] Email text, including the footer, is at least 16px.

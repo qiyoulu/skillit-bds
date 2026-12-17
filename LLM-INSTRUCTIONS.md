@@ -1,7 +1,7 @@
 # Skillit Kit Brand Design System (BDS) — PROJECT INSTRUCTIONS (READ FIRST)
-**Last updated:** 2026-11-02
+**Last updated:** 2026-12-17
 
-**Last synced with HUMAN-INSTRUCTIONS.md:** 2026-11-02
+**Last synced with HUMAN-INSTRUCTIONS.md:** 2026-12-17
 
 **Release:** v1.8. See [release notes](./releases/v1.8.md). Changes since v1.3 are in the [v1.4](./releases/v1.4.md), [v1.5](./releases/v1.5.md), [v1.6](./releases/v1.6.md), [v1.7](./releases/v1.7.md) and v1.8 notes.
 
@@ -22,7 +22,7 @@ These are the rules most often violated. Verify every output against them.
 
 1. **No authored UI hex colors.** Use canonical CSS variables for UI styling. Canonical source tables, explicit token/export workflows, and unchanged approved SVG/graphic exports may contain literal hex paint. This exemption does not permit new UI colors or silent recoloring of fixed logo artwork. If a token is missing, flag it; do not invent or approximate it.
 2. **No layout lines or drop shadows.** Applies to slides, documents, and UI layouts: no divider rules, underlines added beneath headings, table gridlines, or separator strokes between content blocks. Separate content through whitespace, alignment, typography, and Canvas/Plaster surface contrast. Do not inherit borders or shadow effects from presentation themes. Functional chart lines, chart leader lines, control boundaries, link underlines, and keyboard-focus rings follow their existing component/data rules; they are not layout separators. The one exception is the overlay shadow on floating menus, dropdown lists and floating action bars (see `components/navigation.md`).
-3. **No centered text.** Flush-left alignment only, headlines included.
+3. **No centered text.** Flush-left alignment only, headlines included. Exception: a lone empty state may center its icon, title and up to two lines (`rules/layout.md`).
 4. **No intermediate container radii.** Use `0px` for editable fields/checkbox boxes/axis-based chart bars/table rows (comparison and progress bars are pills; presentation column charts use `16px`; see data viz), `16px` for static containers, and pill (`9999px`) for button-like actions. Radio/status circles and circular selection indicators may use `50%` geometry; this is not another container-radius tier. `4px` and `8px` container radii are banned.
 5. **No title case, no all-caps in UI text.** Sentence case only. Exceptions: industry acronyms (OSHA, HVAC, AI), proper nouns (Skillit, New York), the logo wordmark (a fixed graphic asset, never retyped), user-entered data, and direct quotes (preserve source capitalization).
 6. **No semantic colors for decoration.** Bottle Glass, Hard Hat, Toolbox, and Painter’s Tape require functional message, status-icon, control, or data meaning, not decorative fills or layout backgrounds. Semantic status icons use error = Toolbox red (`--color-error`), warning = Hard Hat yellow (`--color-warning`), success = Bottle Glass green (`--color-success`), info = Painter’s Tape blue (`--color-link`). Noninteractive does not mean neutral: only nonsemantic utility icons and completed progress use Iron. Checkbox, radio, and selection-chip control paint uses Traffic Cone, not Bottle Glass: unselected radio/chip outlines and selected fills are orange. Keep chip pills Plaster with Iron text; the contrasting inner check glyph is Iron (4.5443:1 on Cone), not Canvas (2.6958:1). Focus rings also use Cone. Charts may use Cone alongside Painter’s Tape and other canonical palette colors for purposeful categories with legends or direct labels and non-color cues; monochromatic is a default, not exclusive. All toast types use Plaster bodies with Iron text and their semantic icon color; close controls use Iron with Traffic Cone focus. Toast bodies remain static 16px-corner feedback panels, not actions; only close/link controls are actionable. No colored success/error/warning toast-background exception remains. Hard Hat icons on Plaster are 1.8229:1 and on Canvas 1.6285:1, below the 3:1 graphical floor; retain yellow with triangle + label, document the limitation, and do not darken the palette or claim AA. Toolbox, Bottle Glass, and Painter’s Tape icons on Plaster meet 3:1; check each actual surface. Shape and label do not fix contrast. Status/progress/data displays are not actions themselves.
@@ -43,6 +43,7 @@ These are the rules most often violated. Verify every output against them.
 |---|---|---|
 | `--color-background` | Canvas `#F7F1ED` | Default background — all surfaces |
 | `--color-surface` | Plaster `#FFFFFF` | Elevated cards, panels, isolated inputs |
+| `--color-surface-selected` | Peach `#FFE4D6` | Selected card on Plaster, always with the checked checkbox; no change on hover. Tables mark selection with the checkbox only |
 | `--color-foreground` | Iron `#232F36` | Default text, functional control boundaries, neutral utility icons, completed progress. No layout dividers. Never `#000000` |
 | `--color-primary` | Traffic Cone `#EF6F1A` | Primary actions, selection controls, and focus; functional repetition allowed. One dominant CTA per section, not one orange element. Charts follow assigned data roles |
 | `--color-link` | Painter’s Tape `#007CA6` | Links (underlined), info text (not underlined), blue info status icons; purposeful data encoding including supply-side maps/charts |
@@ -82,7 +83,7 @@ Hover states: each color has a `-hover` variant (e.g., `--color-surface-hover`).
 
 **Buttons (CTAs):**
 - Left-aligned, never centered. `align="left"` on wrapping `<td>` and inner `<table>`. Industry default is center; Skillit voice is left.
-- **No arrow on the button label.** Button labels carry affordance through shape (pill), color (Cone), and weight. Arrows (`&rarr;` / `→`) are reserved for inline body links where the underlined text is a complete standalone sentence (“Read his article on LinkedIn →”). Not for buttons.
+- **Icons on buttons:** icons that point where the action goes (forward arrows, external link, dropdown chevron) follow the label; icons that name the action or its object (add, edit, delete, back arrows) lead it. Arrows mean going somewhere; chevrons mean showing or hiding something on the page. See `components/buttons.md` and `components/icons.md`.
 - Iron text on Cone background for primary CTAs. Sentence-case imperative copy.
 
 ---

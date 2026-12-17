@@ -1,7 +1,7 @@
 # Skillit Kit Brand Design System (BDS)
-**Last updated:** 2026-11-02
+**Last updated:** 2026-12-17
 
-**Last synced with LLM-INSTRUCTIONS.md:** 2026-10-08
+**Last synced with LLM-INSTRUCTIONS.md:** 2026-12-17
 
 ## **Version 1.13 · December 2026**
 
@@ -206,7 +206,7 @@ The lockup is the mark and wordmark together. It is the primary logo — use it 
 | Iron on Canvas       | 12.2506:1  | Default — all light backgrounds                   |
 | Canvas on Iron       | 12.2506:1  | Modal backdrops, photo overlays                   |
 | Plaster on Iron      | 13.7135:1  | Text, marks and icons on Iron surfaces            |
-| Iron on Traffic Cone | 4.5443:1   | Button backgrounds only — marginal, use sparingly |
+| Iron on Traffic Cone | 4.5443:1   | Buttons, and highlight blocks in static layouts |
 | Single-color solid | —        | Print, embroidery, engraving only                 |
 | Single-color outline | —      | Embroidery, engraving only                        |
 
@@ -442,7 +442,7 @@ Every layout uses four layers, in order of elevation and visual weight:
 
 ### Rules
 
-- **Flush left.** All typography and content blocks align flush left. Centered text is banned, including headlines. The grid provides the structure; strict alignment makes it visible.
+- **Flush left.** All typography and content blocks align flush left. Centered text is banned, including headlines, except a lone empty state, which may center its icon, title and up to two lines. The grid provides the structure; strict alignment makes it visible.
 - **Optical Top Alignment.** Elements positioned across columns should align perfectly at their top edge. Because digital typography includes internal leading, text should be vertically trimmed using the measured cap-height ratio of the inspected Work Sans file (`0.66`); remeasure a different deployed file. For Text-1x, set `line-height: var(--text-1x-leading); margin-top: calc((0.66 - var(--text-1x-leading)) * 0.5em);`. A `1.4` leading value produces `-0.37em`; substitute the matching tier’s leading token for other sizes.
 - **Button Alignment.** When aligning a button alongside text, align the button by its typography (its internal cap height), not its external padding bubble. Use the matching canonical padding token; when needed, compensate for its top padding and the measured glyph alignment. Test the result at supported widths and zoom; optical `em` adjustments are not ordinary layout spacing.
 - **Tension through scale.** Create hierarchy through dramatic leaps in scale (e.g., placing a 64px headline directly next to a 16px body copy block). Do not rely on intermediate sizes or color shifts to organize information.
