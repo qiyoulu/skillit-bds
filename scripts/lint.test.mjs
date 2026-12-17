@@ -155,7 +155,7 @@ test('copy mode flags banned terms with rule IDs, allowlists and sourced figures
   writeFileSync(file, '# Hire Faster With Skillit\nWe leverage a seamless network. Read more [here](https://example.com).\nSelf-serve setup takes 5 minutes (Source: analytics, Nov 2026).\nOSHA training is included.\n');
   const report = run(['--copy', file]);
   const ids = report.findings.map(f => f.id);
-  for (const id of ['BAN-AI-03', 'BAN-AI-11', 'VOICE-STYLE-03', 'TYPE-CASE-01']) assert.ok(ids.includes(id), id);
+  for (const id of ['BAN-AI-03', 'BAN-AI-11', 'VOICE-STYLE-03', 'HARD-05']) assert.ok(ids.includes(id), id);
   assert.ok(!report.findings.some(f => f.id === 'BAN-BRAND-01'), 'self-serve is allowed');
   assert.ok(!report.findings.some(f => f.rule === 'unsourced_metric'), 'sourced figure passes');
   assert.ok(!report.findings.some(f => f.rule === 'all_caps'), 'acronyms pass');
@@ -171,4 +171,12 @@ test('banned lists in the guides must match voice/banned.json5', () => {
   writeFileSync(join(fixture, 'LLM-INSTRUCTIONS.md'), llm.replace('delve, tapestry', 'tapestry, synergy'));
   const drift = run().findings.find(f => f.rule === 'banned_voice_sync');
   assert.match(drift.message, /missing delve; extra synergy/);
+});
+
+test('design checks cite their hard-ban ID and section', () => {
+  const report = external('.a { box-shadow: 0 1px 2px var(--color-foreground); text-align: center; border-radius: 8px; }');
+  const cited = Object.fromEntries(report.findings.filter(f => f.id).map(f => [f.rule, `${f.id} ${f.source}`]));
+  assert.equal(cited.box_shadow, 'HARD-02 LLM-INSTRUCTIONS.md §1.2');
+  assert.equal(cited.text_align_center, 'HARD-03 LLM-INSTRUCTIONS.md §1.3');
+  assert.equal(cited.radius_scale, 'HARD-04 LLM-INSTRUCTIONS.md §1.4');
 });

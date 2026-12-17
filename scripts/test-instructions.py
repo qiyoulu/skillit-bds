@@ -186,4 +186,9 @@ check(f'**Version:** v{latest} ' in readme, f'README.md version differs from lat
 check(f'**Version {latest} ' in human_guide, f'HUMAN-INSTRUCTIONS.md version differs from latest release v{latest}')
 check(f'**Version {latest} ' in human, f'docs/design-reference.md version differs from latest release v{latest}')
 check(f'**Release status:** v{latest}.' in human, f'docs/design-reference.md release status differs from latest release v{latest}')
+# Hard bans keep stable, sequential IDs that lint output cites.
+hard_section = llm.split('## 1. HARD BANS', 1)[1].split('\n## ', 1)[0]
+hard_ids = re.findall(r'^(\d+)\. \*\*[^*]+\*\* `HARD-(\d\d)`', hard_section, re.M)
+check(hard_ids and all(int(n) == int(i) for n, i in hard_ids), 'LLM-INSTRUCTIONS.md §1: every hard ban needs its HARD-NN ID, numbered in order')
+check(len(hard_ids) == len(re.findall(r'^\d+\. \*\*', hard_section, re.M)), 'LLM-INSTRUCTIONS.md §1: a hard ban is missing its ID')
 print(json.dumps({'status': 'PASS', 'checks': checks, 'repo': str(root)}, indent=2))

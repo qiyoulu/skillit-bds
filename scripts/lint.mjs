@@ -334,7 +334,21 @@ if (Math.abs(contrastRatio('#767676', '#FFFFFF') - 4.54) > 0.05) {
 // Findings buffer + reporter
 // =================================================================
 const findings = [];
+// Hard bans in LLM-INSTRUCTIONS.md §1 that a check enforces. Bans 6, 8, 9 and 10 need a person.
+const HARD_BAN_IDS = {
+  hard_token_reference: 'HARD-01', svg_fill_color: 'HARD-01',
+  box_shadow: 'HARD-02',
+  text_align_center: 'HARD-03',
+  radius_scale: 'HARD-04',
+  text_transform_uppercase: 'HARD-05', all_caps: 'HARD-05', title_case: 'HARD-05',
+  gradient_banned: 'HARD-07',
+  token_reference_unknown: 'HARD-11',
+};
 function report(f) {
+  if (!f.id && HARD_BAN_IDS[f.rule]) {
+    const id = HARD_BAN_IDS[f.rule];
+    f = { ...f, id, source: `LLM-INSTRUCTIONS.md §1.${Number(id.slice(5))}` };
+  }
   if (severityOverrides.has(f.rule)) {
     f = { ...f, severity: severityOverrides.get(f.rule) };
   }
@@ -668,8 +682,8 @@ function lintCopyFile(pathStr) {
   rule('negative_contraction', 'VOICE-STYLE-01', 'voice/brand-voice.md › Lists and links', 'warning', /\b(?:can|don|won|doesn|isn|aren|wasn|weren|didn|shouldn|wouldn|couldn|hasn|haven)['’]t\b/gi, (m) => `negative contraction "${m[0]}"`, 'write it out: "cannot", "do not"');
   rule('exclamation', 'VOICE-STYLE-02', 'voice/brand-voice.md › Writing style', 'warning', /[A-Za-z)]!+(?=\s|$)/g, () => 'exclamation mark', 'calm authority: end with a period');
   rule('link_text_here', 'VOICE-STYLE-03', 'components/links.md', 'error', /\[(?:click )?here\]\(/gi, () => 'link text "here"', 'describe the destination');
-  rule('all_caps', 'TYPE-CASE-01', 'LLM-INSTRUCTIONS.md §1.5', 'warning', /\b[A-Z]{4,}\b/g, (m) => `all caps "${m[0]}"`, 'sentence case; acronyms are fine');
-  rule('unsourced_metric', 'VOICE-CLAIM-01', 'brand/narrative.md › Metric-source policy', 'warning', /\b\d[\d,.]*\s?(?:%|x\b|×|percent\b|hours?\b|days?\b|times\b)/gi, (m) => `figure "${m[0].trim()}" with no source on this line`, 'add the approved source, date, cohort and owner, or cut it');
+  rule('all_caps', 'HARD-05', 'LLM-INSTRUCTIONS.md §1.5', 'warning', /\b[A-Z]{4,}\b/g, (m) => `all caps "${m[0]}"`, 'sentence case; acronyms are fine');
+  rule('unsourced_metric', 'VOICE-CLAIM-01', 'brand/narrative.md › Metric-source policy', 'warning', /\b\d[\d,.]*\s?(?:%|x\b(?!\s?\d)|×(?!\s?\d)|percent\b|hours?\b|days?\b|times\b)/gi, (m) => `figure "${m[0].trim()}" with no source on this line`, 'add the approved source, date, cohort and owner, or cut it');
   // drop false positives that the rules above cannot express in a regex
   for (let i = findings.length - 1; i >= 0; i--) {
     const f = findings[i];
@@ -682,7 +696,7 @@ function lintCopyFile(pathStr) {
     const h = line.match(/^#{1,6}\s+(.+)$/);
     if (!h) return;
     const words = h[1].split(/\s+/).slice(1).filter((w) => /^[A-Za-z]{4,}$/.test(w) && !ACRONYMS.has(w));
-    if (words.length >= 2 && words.every((w) => /^[A-Z][a-z]/.test(w))) report({ rule: 'title_case', id: 'TYPE-CASE-01', source: 'LLM-INSTRUCTIONS.md §1.5', severity: 'warning', scope, line: i + 1, message: `heading looks title case: "${h[1]}"`, suggestion: 'sentence case; keep proper nouns' });
+    if (words.length >= 2 && words.every((w) => /^[A-Z][a-z]/.test(w))) report({ rule: 'title_case', id: 'HARD-05', source: 'LLM-INSTRUCTIONS.md §1.5', severity: 'warning', scope, line: i + 1, message: `heading looks title case: "${h[1]}"`, suggestion: 'sentence case; keep proper nouns' });
   });
 }
 
