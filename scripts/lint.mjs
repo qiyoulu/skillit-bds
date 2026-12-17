@@ -488,6 +488,8 @@ function lintInternal() {
 
   // banned_voice_sync: every list in the guides matches voice/banned.json5
   const terms = loadBannedTerms();
+  const dupes = terms.map((t) => t.id).filter((id, i, all) => all.indexOf(id) !== i);
+  if (dupes.length) report({ rule: 'banned_id_duplicate', severity: 'error', scope: 'voice/banned.json5', message: `rule IDs must be unique: ${[...new Set(dupes)].join(', ')}`, suggestion: 'give each term its own ID and never reuse a retired one' });
   if (terms.length && existsSync(voicePath) && existsSync(llmMdPath)) {
     const listed = (text, label) => {
       const m = text.match(new RegExp(`\\*\\*Banned ${escapeRe(label)}:\\*\\*\\s*([^\\n]+)`));
@@ -651,10 +653,11 @@ function lintExternalFile(pathStr) {
 // =================================================================
 // COPY RULES (--copy): prose drafts, generation kept separate from this audit
 // =================================================================
-const ACRONYMS = new Set(['OSHA', 'HVAC', 'AI', 'MEP', 'USA', 'US', 'CEO', 'FAQ', 'PDF', 'CSV', 'SMS', 'URL', 'BLS']);
+const ACRONYMS = new Set(['OSHA', 'HVAC', 'AI', 'MEP', 'USA', 'US', 'CEO', 'FAQ', 'PDF', 'CSV', 'SMS', 'URL', 'BLS', 'NCCER', 'ASAP', 'PPE', 'CDL', 'LLC', 'README']);
 function lintCopyFile(pathStr) {
   const scope = rel(pathStr);
-  const text = stripCodeFences(readFileSync(pathStr, 'utf8'));
+  // Like Vale, skip code and URLs: only the words a reader sees are checked.
+  const text = stripCodeFences(readFileSync(pathStr, 'utf8')).replace(/\]\([^)]*\)/g, ']()').replace(/https?:\/\/\S+/g, (m) => ' '.repeat(m.length));
   checkBannedTerms(text, scope);
   const lines = text.split('\n');
   const rule = (name, id, source, severity, re, message, suggestion) => lines.forEach((line, i) => {

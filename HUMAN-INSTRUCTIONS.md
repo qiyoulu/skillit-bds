@@ -1,6 +1,6 @@
 # Skillit brand guide
 
-**Version 1.13 · December 2026**
+**Version 1.14 · December 2026**
 **Last updated:** 2026-12-17
 **Last synced with LLM-INSTRUCTIONS.md:** 2026-12-17
 
