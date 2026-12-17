@@ -13,7 +13,7 @@ Use these files when you write, present, design, or build something for Skillit.
 1. On the GitHub repository page, choose **Code → Download ZIP**. Repository access is required.
 2. Unzip the download.
 3. Open `HUMAN-INSTRUCTIONS.md` for the plain-language brand guide.
-4. Use the supplied files in `assets/logo/` and `assets/icons/`. Choose current files, not the legacy folder; ask design if you are unsure which asset to use.
+4. Use the supplied files in `assets/logo/` and `assets/icons/`; ask design if you are unsure which asset to use. The ZIP carries the current SVGs. PNG logo exports and the legacy icon archive are not in it: open them in `assets/logo/` and `assets/icons/legacy/` on GitHub.
 
 ### Use Claude
 
@@ -21,25 +21,12 @@ The **skillit-bds skill** teaches Claude these rules. Claude reads what it needs
 
 **Install it**
 
-You need a ZIP of the skill to upload. How you get one depends on what you have.
+1. On the GitHub repository page, choose **Code → Download ZIP**. Keep it zipped; do not unzip or re-zip it.
+2. In Claude, open **Plugins** in the sidebar ([claude.ai/plugins](https://claude.ai/plugins)).
+3. Select **Add**, then **Upload plugin**, and choose the ZIP you downloaded.
+4. Check that **skillit-bds** appears under **Your plugins**.
 
-*If design sent you `skillit-bds-v1.15.zip`:* keep it zipped and go to step 4.
-
-*If you downloaded this repository from GitHub (Code › Download ZIP):*
-
-1. Unzip the download.
-2. Open the unzipped folder, then the `claude-skill` folder inside it.
-3. Zip the `skillit-bds` folder on its own:
-   - Mac: right-click `skillit-bds` and choose **Compress "skillit-bds"**.
-   - Windows: right-click `skillit-bds` and choose **Compress to ZIP file** (or **Send to › Compressed (zipped) folder**).
-
-   Do not upload the whole repository ZIP. Claude needs the ZIP that has `skillit-bds` at the top, with `SKILL.md` inside it.
-
-Then, either way:
-
-4. In Claude, open **Plugins** in the sidebar ([claude.ai/plugins](https://claude.ai/plugins)).
-5. Select **Add**, then **Upload plugin**, and choose the ZIP.
-6. Check that **skillit-bds** appears under **Your plugins**.
+The download is the skill: `.gitattributes` leaves out of the ZIP everything Claude does not need (release notes, tests, the legacy icon archive and the PNG logo exports), so it stays under Claude's 200-file upload limit. If design sent you a `skillit-bds-v1.15.zip` instead, upload that the same way.
 
 If you do not see **Upload plugin**, uploads are turned off for your account. Ask an organization owner to turn them on.
 
@@ -142,7 +129,7 @@ Run before committing any change to the rules, and commit the result:
 node scripts/build-skill.mjs
 ```
 
-This updates `claude-skill/skillit-bds/`, the folder people zip after downloading the repository, and writes `dist/skillit-bds-v1.15.zip` to send to people. A test fails if `claude-skill/` is out of date. The skill carries `skill/SKILL.md`, `LLM-INSTRUCTIONS.md`, `docs/ai-reference.md`, the components, rules, tokens, voice and brand files, current icons and logos, and the linter. It leaves out the human guide, release notes, the legacy icon archive and archived metrics. Edit the source files, never the built copy.
+The repository is the skill: `SKILL.md` sits at the top, and `.gitattributes` decides what GitHub's **Download ZIP** carries. That ZIP is what people upload, so a merge to `main` is the release. The script writes the same files from your working copy to `dist/skillit-bds-v1.15.zip`, for sending a change before it is merged. `scripts/build-skill.test.mjs` fails if the ZIP would pass 200 files or if `SKILL.md` names a different version from this README. When you add files Claude does not need, mark them `export-ignore` in `.gitattributes`.
 
 When you send the ZIP, say the version in the message, so people know to replace an older one.
 

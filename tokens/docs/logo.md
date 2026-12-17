@@ -80,5 +80,5 @@ The pattern is a step-and-repeat tessellation of the mark. Because the mark feat
 - Do not recreate the mark or wordmark in another application — always use the approved file
 - **Never use the wordmark alone.** The wordmark is a component of the lockup, not a standalone logo. Use the lockup, or use the mark alone on mobile.
 - Do not use raster formats (PNG, JPG, BMP) of the logo — always use the vector SVG
-- **Exception — raster-only platforms:** PNG exports (`lockup-*.png`, `mark-*.png` in `assets/logo/`) are approved for platforms that reject SVG uploads (e.g., Google Slides, some CMS editors, deck tools). SVG remains the source of truth and the standard for web.
+- **Exception — raster-only platforms:** PNG exports (`lockup-*.png`, `mark-*.png` in `assets/logo/`) are approved for platforms that reject SVG uploads (e.g., Google Slides, some CMS editors, deck tools). SVG remains the source of truth and the standard for web. The Claude skill carries the SVGs only; render a PNG from the matching SVG at the size the platform needs.
 - **PNG export size:** All raster exports are rendered at **512px height** for digital use. For print, render at 300 DPI at the final printed size.

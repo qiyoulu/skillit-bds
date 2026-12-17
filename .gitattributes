@@ -1,0 +1,40 @@
+# GitHub's Download ZIP (git archive) is the Claude skill: upload it as it is.
+# Everything is left out of the ZIP except the files below. Keep the ZIP at 200 files or fewer
+# (the upload limit); scripts/build-skill.test.mjs checks the count.
+* export-ignore
+/SKILL.md -export-ignore
+# git archive skips a whole folder that is export-ignored, so the folders are let back in too.
+/docs -export-ignore
+/brand -export-ignore
+/scripts -export-ignore
+/assets -export-ignore
+/components -export-ignore
+/rules -export-ignore
+/voice -export-ignore
+/tokens -export-ignore
+/assets/icons -export-ignore
+/assets/logo -export-ignore
+/README.md -export-ignore
+/LLM-INSTRUCTIONS.md -export-ignore
+/HUMAN-INSTRUCTIONS.md -export-ignore
+/docs/ai-reference.md -export-ignore
+/docs/exceptions.json5 -export-ignore
+/docs/conventions.md -export-ignore
+/docs/design-reference.md -export-ignore
+/brand/narrative.md -export-ignore
+/brand/strategy.md -export-ignore
+/brand/audience.md -export-ignore
+/components/** -export-ignore
+/rules/** -export-ignore
+/voice/** -export-ignore
+/tokens/** -export-ignore
+/assets/icons/** -export-ignore
+/assets/logo/** -export-ignore
+/scripts/lint.mjs -export-ignore
+/scripts/css-checks.mjs -export-ignore
+/scripts/legacy-icons.mjs -export-ignore
+# Left out again inside the folders above: the legacy icon archive and PNG logo exports
+# (they stay in the repository; Claude renders a PNG from the SVG when a platform needs one).
+/assets/icons/legacy export-ignore
+/assets/icons/legacy/** export-ignore
+/assets/logo/*.png export-ignore

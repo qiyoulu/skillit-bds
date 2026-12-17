@@ -1,9 +1,9 @@
 ---
 name: skillit-bds
-description: Skillit's brand design system ({{VERSION}}). Use for anything made for Skillit or Skillit Hire, including copy, emails, ads, LinkedIn posts, slides, documents, print, charts, icons, logo use, skillit.com pages and Hire UI, and for checking a draft against Skillit's brand rules.
+description: Skillit's brand design system (v1.15). Use for anything made for Skillit or Skillit Hire, including copy, emails, ads, LinkedIn posts, slides, documents, print, charts, icons, logo use, skillit.com pages and Hire UI, and for checking a draft against Skillit's brand rules.
 ---
 
-# Skillit brand design system ({{VERSION}})
+# Skillit brand design system (v1.15)
 
 1. **Read `LLM-INSTRUCTIONS.md` first.** It holds the hard bans, the voice rules and a table that says which other files to read for the task. Load only those files.
 2. **Ask what you are making if it is unclear,** and for copy, which channel: website, ads-search, linkedin, email-marketing, email-product, press, sales-deck or internal.
@@ -16,4 +16,4 @@ description: Skillit's brand design system ({{VERSION}}). Use for anything made 
 5. **Say what you could not check:** figures, customer names and quotes you cannot verify, and decisions no rule covers ("no rule"). For a gap, follow well-supported convention, name the source, and suggest an entry for `docs/conventions.md`.
 6. **Exceptions** are only the ones in `docs/exceptions.json5`. Never invent one, and never waive a legal or platform limit.
 
-This skill is built from the skillit-bds repository by `scripts/build-skill.mjs`. Do not edit the copy inside the skill; changes go in the repository.
+This skill is the skillit-bds repository itself: GitHub's **Download ZIP** gives the skill, and `.gitattributes` keeps out what Claude does not need. Changes go in the repository, never in an uploaded copy.
