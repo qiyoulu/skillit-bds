@@ -102,7 +102,7 @@ A pill field with a round Traffic Cone search button inside its right end, as on
   height: var(--touch-target-min);
   border: none;
   border-radius: var(--radius-pill);
-  background: var(--color-primary) url("search.svg") center / var(--space-6) no-repeat; /* 24px Iron icon */
+  background: var(--color-primary) url("../../assets/icons/magnifying-glass.svg") center / var(--space-6) no-repeat; /* 24px Iron icon */
 }
 .search-submit:hover { background-color: var(--color-primary-hover); }
 .search-input:focus-visible,
