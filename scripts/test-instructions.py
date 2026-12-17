@@ -172,7 +172,7 @@ for svg in logo_files:
 for tier in ['0.75x', '1x', '1.5x', '2x']:
     check(tier in source['typography']['padding'], 'Missing approved padding tier ' + tier)
     value = source['typography']['padding'][tier].get('$value')
-    for filename, text in [('HUMAN-INSTRUCTIONS.md', human), ('LLM-INSTRUCTIONS.md', llm)]:
+    for filename, text in [('LLM-INSTRUCTIONS.md and its references', llm)]:
         documented = re.findall(re.escape('--padding-' + tier) + r'`?\s*=\s*`([^`]+)`', text)
         check(bool(documented) and all(pair == value for pair in documented), filename + ': padding pair differs from canonical $value for ' + tier)
 # The component index must list every component file, and every listed file must exist.

@@ -38,6 +38,7 @@ Color roles are scoped by function, not by whether an element is generally calle
 ## Grid
 ### Website / marketing
 - Strict equal-track 12-column grid on desktop: `grid-template-columns: repeat(12, minmax(0, 1fr))` is permitted. Assign content by integer column spans. Do not replace the shared grid with arbitrary fractional ratios (e.g., `1fr 1.5fr`) or local percentage splits.
+- Blocks span fixed column counts so vertical alignment holds down the page, for example 7 columns for hero text and 5 for the hero call to action. Macro spacing (`--space-128`) is fluid, so desktop margins compress smoothly instead of jumping at breakpoints.
 - Gutter: `--space-gutter`, 16px to 512px, ramping to 32px at 768px. It is also the page side margin, so margins and column gaps are one value. Exception: list cards use `--space-4` (16px) between cards at every width (`components/cards.md`).
 - Content max-width: `1200px`, centered. The side padding (32px from 768px) stays in place until the viewport can hold 1200px plus both margins, so the cap is reached at 1264px; a centered 1200px block never touches the screen edge.
 - Minimum content-block width: `326px` (`--column-min-width`), not the width of each track in the 12-column grid. At narrower viewports, allow a single content block to shrink to the available width so reflow is preserved.

@@ -724,7 +724,7 @@ function lintExternalFile(pathStr) {
 // =================================================================
 // COPY RULES (--copy): prose drafts, generation kept separate from this audit
 // =================================================================
-const ACRONYMS = new Set(['OSHA', 'HVAC', 'AI', 'MEP', 'USA', 'US', 'CEO', 'FAQ', 'PDF', 'CSV', 'SMS', 'URL', 'BLS', 'NCCER', 'ASAP', 'PPE', 'CDL', 'LLC', 'README', 'CODEOWNERS', 'REXML']);
+const ACRONYMS = new Set(['OSHA', 'HVAC', 'AI', 'MEP', 'USA', 'US', 'CEO', 'FAQ', 'PDF', 'CSV', 'SMS', 'URL', 'BLS', 'NCCER', 'ASAP', 'PPE', 'CDL', 'LLC', 'README', 'CODEOWNERS', 'REXML', 'WCAG']);
 function lintCopyFile(pathStr) {
   const scope = rel(pathStr);
   // Like Vale, skip code and URLs: only the words a reader sees are checked.

@@ -54,6 +54,9 @@ These are non-negotiable in all generated image briefs, art direction, and asset
 - Grid collages of separate authentic photographs are permitted: keep each image distinct, aligned to the shared grid, naturally colored, and hard-cropped.
 - Do not blend separate photographs into a fabricated scene, replace a worker’s environment, overlay pattern texture, or imply that separately captured people/events occurred together.
 - Apply worker-framing rules to worker subjects in every tile; an environmental tile may use its permitted aerial/wide framing.
+- Keep lighting consistent across tiles; do not mix golden-hour warmth with midday cool.
+- No tile smaller than 120px on its longest side at desktop. Gaps are 16px on desktop and 8px on mobile.
+- Grid layouts only: no overlaps, diagonal cuts or feathered edges.
 
 ## Subject: product screenshots / UI
 - Capture at `2x` resolution (retina). Always.

@@ -4,7 +4,7 @@
 ## Rules before you use this file
 - Use only Work Sans for human text. Never substitute with system fonts, other Google Fonts, or unlicensed alternatives.
 - JetBrains Mono is the only approved monospace — metadata, IDs, data, and code only, never running copy.
-- Pair both typefaces intentionally at the same tier size (1:1 font size), not equal x-height. Current Google Fonts files measure Work Sans x-height 0.50em and JetBrains Mono 0.55em; Work Sans cap height is 0.66em.
+- Pair both typefaces intentionally at the same tier size (1:1 font size), not equal x-height. Current Google Fonts files measure Work Sans x-height 0.50em and JetBrains Mono 0.55em; Work Sans cap height is 0.66em. Font files measured: [Work Sans](https://raw.githubusercontent.com/google/fonts/main/ofl/worksans/WorkSans%5Bwght%5D.ttf) and [JetBrains Mono](https://raw.githubusercontent.com/google/fonts/main/ofl/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf); remeasure if the deployed files differ.
 - All sizes are in `rem` (base 16px). Never use `px` for type — it breaks accessibility scaling.
 - All text should be sentence-case. No title case in UI. No ALL CAPS in authored text except the exceptions below.
 - **Exceptions to sentence case:**
@@ -47,6 +47,10 @@ Use only the defined tiers and their canonical weights below. Above Text-8x, onl
 | **Text-1.5x** | `--text-1.5x` | 24px | 1.5rem | 18pt | 450 | **650** | 1.30 | -1% |
 | **Text-1x** | `--text-1x` | 16px | 1rem | 12pt | 400 | 600 | 1.40 | 0% |
 | **Text-0.75x** | `--text-0.75x` | 12px | 0.75rem | 9pt | 400 | 600 | 1.40 | 0% |
+
+### When to use Text-8x
+
+Use the 8x tier sparingly: homepage and landing page hero headlines, section titles on long pages where the section fills the viewport, and the main headline of a campaign page. Never for body copy, subheadings, buttons, labels or fields, text that wraps past two lines at desktop width, or anything below the fold that competes with the hero. If 128px appears more than twice on a page, step secondary emphasis down to Text-6x (96px) or Text-4x (64px).
 
 ### Static display tiers
 
