@@ -1,5 +1,4 @@
 # Metadata & Data Strings — Skillit Kit BDS
-**Last updated:** 2026-10-22
 ---
 ## Rules
 - All components use tokens from `tokens/docs/color.md`, `tokens/docs/typography.md`, and `tokens/docs/spacing.md`. Never hardcode values.

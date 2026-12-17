@@ -28,7 +28,10 @@ human_guide = read_text(root / 'HUMAN-INSTRUCTIONS.md')
 human = read_text(root / 'docs/design-reference.md')
 llm_core = read_text(root / 'LLM-INSTRUCTIONS.md')
 # The AI rules are the core file plus the detail it routes to.
-llm = llm_core + '\n' + read_text(root / 'docs/ai-reference.md')
+ai_reference = read_text(root / 'docs/ai-reference.md')
+# The AI rules are the core, its detail file, and the files that detail file routes to.
+routed = sorted(set(re.findall(r'\]\(\.\./([^)#]+\.md)\)', ai_reference.split('## Where the rest lives', 1)[-1])))
+llm = '\n'.join([llm_core, ai_reference] + [read_text(root / path) for path in routed])
 try:
     source = json5.loads(read_text(root / 'tokens/tokens.json5'))['base']
 except (ValueError, KeyError, TypeError) as error:
@@ -58,10 +61,10 @@ check(not re.search(r'perfectly on-brand|token library \(via MCP\)', human, re.I
 check(not re.search(r'Reference[^\n]*(?:14px|50%)', human), 'Chart reference must use an approved type tier and readable opacity')
 check('Accent color: Traffic Cone for the attribution name' not in human, 'Quote attribution cannot use low-contrast orange body text')
 check(not re.search(r'Force at least two words[^\n]*any text block', human), 'Wrapping rules must allow reflow-safe exceptions')
-check('single-color outline' in human.lower() and 'single-color outline for embroidery and engraving only' in llm.lower(), 'Logo outline exception must agree')
+check('single-color outline' in human.lower() and 'single-color outline for embroidery and engraving' in llm.lower(), 'Logo outline exception must agree')
 check('Proposed' in human or 'proposed' in human, 'Website proposal must not masquerade as a live inventory')
 check('MCP' not in human or re.search(r'(?:not documented|not established|unverified|not provided|not provisioned)', human, re.I), 'Any MCP mention requires a qualified access claim')
-reference_rules = [line for line in llm.splitlines() if line.startswith('- **References:**')]
+reference_rules = [line for line in llm.splitlines() if line.startswith(('- **References:**', '- **References and footnotes:**'))]
 check(any('Text-0.75x' in line and 'opaque Iron' in line for line in reference_rules), 'Chart references must use the approved opaque functional tier')
 check('circle' in llm.lower() and 'indicator' in llm.lower(), 'Checklist must distinguish indicator geometry from container radii')
 check('progress' in llm.lower(), 'Functional progress fill exception must be represented')
@@ -204,4 +207,16 @@ check(len(hard_ids) == len(re.findall(r'^\d+\. \*\*', hard_section, re.M)), 'LLM
 for rel_path in ['LLM-INSTRUCTIONS.md', 'docs/ai-reference.md']:
     for link in re.findall(r'\]\((\.{1,2}/[^)#\s]+)', read_text(root / rel_path)):
         check(((root / rel_path).parent / link).resolve().exists(), f'{rel_path}: broken link {link}')
+# Icon counts written in the docs match the icons in assets/icons.
+icon_total = len(list((root / 'assets/icons').glob('*.svg')))
+for rel_path, pattern in [('README.md', r'\*\*(\d+) canonical icons\*\*'), ('components/icons.md', r'\*\*(\d+) canonical icons\*\*'), ('components/icons.md', r'contains \*\*(\d+) SVGs\*\*'), ('components/README.md', r'the (\d+)-icon inventory')]:
+    for count in re.findall(pattern, read_text(root / rel_path)):
+        check(int(count) == icon_total, f'{rel_path} says {count} icons; assets/icons has {icon_total}')
+# Dates live in git and in the release notes. Only the versioned guides carry a Last updated line.
+dated = {'README.md', 'HUMAN-INSTRUCTIONS.md', 'LLM-INSTRUCTIONS.md', 'docs/design-reference.md'}
+for md in root.rglob('*.md'):
+    rel_md = md.relative_to(root).as_posix()
+    if rel_md.startswith(('claude-skill/', 'releases/', 'dist/', 'node_modules/', 'assets/icons/legacy/')) or rel_md in dated:
+        continue
+    check('**Last updated:**' not in read_text(md), f'{rel_md}: drop the Last updated line; dates live in git and the release notes')
 print(json.dumps({'status': 'PASS', 'checks': checks, 'repo': str(root)}, indent=2))

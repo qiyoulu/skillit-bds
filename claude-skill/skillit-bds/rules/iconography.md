@@ -1,5 +1,4 @@
 # Iconography Rules — Skillit Kit BDS
-**Last updated:** 2026-10-14
 ---
 ## 1. Core Principles
 - **Utilitarian & Honest:** Icons should be instantly recognizable and strictly utilitarian. No decorative embellishments, unnecessary gradients, or clever visual puns. They are tools, not art.

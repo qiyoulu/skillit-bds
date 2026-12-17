@@ -1,7 +1,5 @@
 # Brand Narrative — Skillit Kit BDS
 
-## **Last updated:** 2026-08-27
-
 ## Load this file when generating any Skillit content.
 
 ## This is the contextual foundation. Every output — a LinkedIn post, a product screen, a press release, an investor slide — should be grounded in what is written here. If what you are generating contradicts this, stop and revise.

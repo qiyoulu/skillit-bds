@@ -1,5 +1,4 @@
 # Spacing Tokens — Skillit Kit BDS
-**Last updated:** 2026-10-22
 **Canonical source:** `tokens/tokens.json5` (machine-readable). This file is the human-readable spec; never add a token here without adding it there.
 ---
 ## Rules before you use this file

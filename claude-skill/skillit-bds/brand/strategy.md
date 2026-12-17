@@ -1,7 +1,5 @@
 # Brand Strategy — Skillit Kit BDS
 
-**Last updated:** 2026-09-06
-
 ---
 
 ## Purpose
@@ -120,8 +118,8 @@ _See `voice/brand-voice.md` for full voice rules and `voice/copy-examples.md` fo
 ## Reason to Believe
 
 - **Founder's story:** Fraser Patterson was a journeyman carpenter and steel worker who struggled to find good work despite having valuable craft skills. Later, as a general contractor, he experienced the reverse. Same problem, two sides.
-- **Data insight:** Only 1 in 20 workers are missing from the labor pool. The constraint is access, not scarcity.
-- **Customer validation:** 13 of America's 25 largest datacenter builders trust Skillit.
+- **Data insight:** The workers exist. The constraint is access, not scarcity.
+- **Customer validation:** name customers and counts only with the customer's permission and an approved claim (`brand/narrative.md` › Metric-source policy).
 - **Team traits:** Agency, judgment, craftsmanship, stamina, responsibility.
 
 _See `brand/narrative.md` — "Founding credibility" for the full story. Legacy figures are archived and blocked._

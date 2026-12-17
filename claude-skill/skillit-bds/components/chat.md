@@ -1,5 +1,4 @@
 # Chat — Skillit Kit BDS
-**Last updated:** 2026-11-23
 ---
 Message threads between a recruiter and a worker, and conversations with Skillit AI.
 

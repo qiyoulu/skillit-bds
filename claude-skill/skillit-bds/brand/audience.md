@@ -1,7 +1,5 @@
 # Audience — Skillit Kit BDS
 
-## **Last updated:** 2026-08-17
-
 ## Default rule
 
 When in doubt, write for the worker first. The worker is the subject. The contractor is the customer. These are not the same thing.
@@ -100,14 +98,14 @@ When in doubt, write for the worker first. The worker is the subject. The contra
 
 - The market size argument: the size of the infrastructure build cycle (with an approved source), workforce as the bottleneck.
 - The insight: access is the constraint, and better data makes craft professionals findable.
-- The moat: 230,000+ verified workers, proprietary skill data, three interlocking systems.
+- The moat: a large verified network, proprietary skill data, three interlocking systems. Quote the network size only with an approved figure.
 - Founding credibility: not tech tourists, but builders who built tech.
 - The arc: Act 1 (construction) → Act 2 (training pathways) → Act 3 (every physical industry).
 
 ### How to write for investors
 
 - Infrastructure framing throughout. “Operating system,” not “platform.” “Data layer,” not “app.”
-- Counterintuitive framing on the labor gap (5% gap, 9-in-10 pain — explain the delta).
+- Counterintuitive framing on the labor gap: the gap is smaller than people assume, yet employers still cannot find workers. Explain the difference, with approved figures only.
 - Ambitious but grounded. “Scale the world’s craft” followed by “here’s how we’re doing it.”
 - Executives speak for themselves in investor contexts — use his voice directly.
 

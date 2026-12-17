@@ -1,5 +1,4 @@
 # Photography & Image Rules — Skillit Kit BDS
-**Last updated:** 2026-10-14
 ---
 ## The principle
 Photography is the brand’s most human element. Every image should make a craft pro feel seen — not as a stock photo prop, not as a demographic data point, but as a skilled professional whose work builds the physical world.
@@ -83,6 +82,8 @@ A product graphic is a drawn, simplified view of the product or of a data story.
 ## Photography sourcing
 Skillit does not use AI generation for photography. All photography is real, human-captured, and sourced from genuine work sites. This is a hard brand lock.
 - **No AI-generated images.** Banned universally — no Midjourney, Firefly, DALL-E, Flux, or any generative model output, in any context.
+- **Stock:** use design-approved images first. For new stock, Adobe Stock is preferred, not required; the same authenticity rules apply.
+- **Text on a photo:** put 50% Iron behind the text so it stays readable. Standalone images get no overlay.
 - **When commissioning or briefing a photographer**, use this template to art-direct the shoot:
 ```
 Subject: [describe subject precisely]

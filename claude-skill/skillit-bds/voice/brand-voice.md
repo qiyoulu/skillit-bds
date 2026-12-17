@@ -6,7 +6,7 @@ Write like the smartest person on the job site—an industry veteran who knows t
 ## Scannability (Inline Emphasis)
 Users scan. Use inline bolding (`**markdown**`) for critical action verbs and data points.
 - *Test:* If you only read the bolded words, the core argument should still make sense.
-- *Example:* "**1 in 20 skilled workers** are missing from the labor pool. The other 19 are **already out there**."
+- *Example:* "**The workers exist.** What contractors lack is **a way to find them**."
 
 ## Core Attributes
 **1. Direct and unhedged**
@@ -132,7 +132,7 @@ These patterns read as machine-generated emphasis, not earned insight. State the
 - **Anchor:** "Technology should make humans more essential, not more expendable." (Use as the ultimate filter).
 - **Tagline:** "Scale your craft."
 - **Signature:** "The workers exist. The system to find them doesn't."
-- **Data-poetry:** "1 in 20 feels like 1 in 3."
+- **Data-poetry:** cite the number, then put it in human terms, as in "two electricians short on a twelve-person crew is one in six hands missing."
 - **Terminology:** "Craft labor" (preferred over employees/labor).
 
 ## Approved vocabulary

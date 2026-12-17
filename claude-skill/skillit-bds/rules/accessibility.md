@@ -1,5 +1,4 @@
 # Accessibility Rules — Skillit Kit BDS
-**Last updated:** 2026-10-06
 ---
 ## Non-negotiable
 Every output — website, app, social asset, document, generated content — should meet these requirements. Accessibility is baked in, not bolted on. The brand was designed around these constraints.

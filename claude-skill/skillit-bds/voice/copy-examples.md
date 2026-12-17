@@ -1,8 +1,6 @@
 # Copy Examples — Skillit BDS
 
-**Last updated:** 2026-10-29
-
-**Figures in these examples show structure only.** Several are legacy and blocked (`brand/narrative.md` › Metric-source policy). Before reusing any number, confirm it has an approved source, date, cohort, definition and owner.
+**Figures:** these examples use none. Add a figure only when it has an approved source, date, cohort, definition and owner (`brand/narrative.md` › Metric-source policy).
 
 Use this file to calibrate tone before generating any Skillit copy. Read a few examples in the relevant channel before writing. If your output sounds like the “Wrong” column, revise.
 ---
@@ -12,14 +10,14 @@ Use this file to calibrate tone before generating any Skillit copy. Read a few e
 |---|---|
 | “The future of construction hiring is here.” | “The workers exist. The system to find them does not.” |
 | “Empowering craft pros with AI-driven solutions.” | “AI workforce systems that make craft more essential.” |
-| “Connecting contractors and workers at scale.” | “Only 1 in 20 workers are missing. 9 in 10 employers still cannot find them.” |
+| “Connecting contractors and workers at scale.” | “The workers exist. Contractors still cannot find them.” |
 ### Section copy
 **Section 1 — The problem (approved copy):**
 > AI workforce systems that make craft more essential.
-**Section 2 — The insight (approved copy):**
-> Only 1 in 20 workers are missing from the labor force, yet 9 out of 10 employers cannot find them. Skillit’s data-driven platform makes craft labor more visible, routable, and hireable at scale.
-**Section 3 — The CTA (approved copy):**
-> Trusted by the largest contractors in the world, vetted craft pros in our growing network get hired 10x as fast. Create a free profile today.
+**Section 2 — The insight (approved copy, with its unsourced figures removed):**
+> The skilled workers contractors need already exist, yet employers cannot find them. Skillit’s data-driven platform makes craft labor more visible, routable, and hireable at scale.
+**Section 3 — The CTA (approved copy, with its unsourced figure removed):**
+> Trusted by the largest contractors in the world, vetted craft pros in our growing network get hired faster. Create a free profile today.
 ## CTAs
 || Wrong | Right |
 |---|---|
@@ -93,11 +91,11 @@ No exclamation marks. A period is enough. Exclamation marks signal marketing ent
 [What Skillit does about it — one sentence, no hype]
 ```
 **Example:**
-> Construction has the smallest labor gap of any major industry.
+> Construction’s labor gap is smaller than most people think.
 >
-> Everyone assumes it’s a shortage problem. The gap is 5% of the workforce — lower than hospitality (25%) or manufacturing (17%).
+> Everyone assumes it’s a shortage problem. Most of the skilled workers contractors need are already out there.
 >
-> The problem is that 1 in 20 missing workers feels like 1 in 3 because there’s no data infrastructure for the workforce. We track materials, schedules, and budgets. Not the people.
+> A small gap feels huge because there’s no data infrastructure for the workforce. We track materials, schedules, and budgets. Not the people.
 >
 > Skillit fixes the data layer. The workers are already there.
 ---

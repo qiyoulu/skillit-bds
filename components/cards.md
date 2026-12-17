@@ -1,5 +1,4 @@
 # Cards — Skillit Kit BDS
-**Last updated:** 2026-10-24
 ---
 ## Rules
 - All components use tokens from `tokens/docs/color.md`, `tokens/docs/typography.md`, and `tokens/docs/spacing.md`. Never hardcode values.
@@ -19,7 +18,7 @@ Feature cards (quote cards, author blocks, standalone panels) use generous paddi
 
 **No drop shadows.** Cards separate from the Canvas ground through Plaster background contrast and typographic structure alone.
 
-**No top stroke.** The top border/stroke on cards was a bug — it has been removed from the system.
+**No top stroke.** Cards have no top border or stroke.
 
 ```css
 /* Standard structural card */

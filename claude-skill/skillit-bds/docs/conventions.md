@@ -1,5 +1,4 @@
 # Conventions log
-**Last updated:** 2026-12-10
 
 Industry conventions we looked up while designing, with sources and how Skillit applies them. This is background, not rules: the design system rules in `components/`, `rules/` and `tokens/` win, and `LLM-INSTRUCTIONS.md` does not include this file.
 

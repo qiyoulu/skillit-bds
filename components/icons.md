@@ -1,5 +1,4 @@
 # Icons — Skillit Kit BDS
-**Last updated:** 2026-12-08
 ---
 ## Rules
 - All components use tokens from `tokens/docs/color.md`, `tokens/docs/typography.md`, and `tokens/docs/spacing.md`. Never hardcode values.
@@ -58,7 +57,7 @@ Retain each supplied silhouette and accompanying label. Toast panels are Plaster
 
 ## Legacy compatibility
 
-The [deprecated archive](../assets/icons/legacy/README.md) contains **75 frozen legacy SVGs**, separate from the **106 canonical icons**. It preserves the 75 pre-v1.2-migration files; unpublished temporary export IDs are not compatibility assets. The manifest maps each legacy filename to its canonical target and verifies archived bytes; do not normalize or redraw the archive.
+The [deprecated archive](../assets/icons/legacy/README.md) contains **75 frozen legacy SVGs**, separate from the **129 canonical icons**. It preserves the 75 pre-v1.2-migration files; unpublished temporary export IDs are not compatibility assets. The manifest maps each legacy filename to its canonical target and verifies archived bytes; do not normalize or redraw the archive.
 
 Consumers must explicitly select `assets/icons/legacy/` or their copied legacy resolver directory. Old root paths are not automatically restored, and matching Heroicons IDs does not reroute a helper. This is a staged-migration source, not a claim of unchanged-path SemVer compatibility. Keep legacy mobile `phone` and round-cropped `user-circle` separate from the current handset and enclosed-circle assets. See the archive README for migration steps.
 

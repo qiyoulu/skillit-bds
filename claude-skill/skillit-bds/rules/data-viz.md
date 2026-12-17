@@ -56,6 +56,7 @@ For slides and other graphics read at a glance, where each value is printed and 
 - **Interaction:** Charts do not define inactive series. Tooltips may identify the hovered data point, while every series remains visible at its assigned opacity.
 - **Pie Charts (Solid State):** Slices must sit flush against each other with zero gap and zero stroke. Use approved category colors or optional opacity steps, with direct labels identifying every slice.
 - **Pie labels and legends:** Label each slice directly outside the chart on the Canvas background, connected by a 1px Iron leader line. A labeled legend may supplement direct labels; never require color or shade matching alone.
+- **Flowcharts:** decision nodes are Plaster with Iron text. No semantic fills unless an exception is registered. A single actionable call-to-action node may be Traffic Cone with Iron text.
 
 ## 6. Banned Elements
 - 3D effects.

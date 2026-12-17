@@ -17,8 +17,8 @@ Ask if it is not clear. Then read only the files for that task.
 | Skillit Hire UI (Rails) | `docs/ai-reference.md` › Implementation targets, `components/README.md` and the component files it lists, `tokens/generated/tokens.css` | `node scripts/lint.mjs onboarding.css`, with the file you changed |
 | skillit.com (Squarespace) | `docs/ai-reference.md` › Implementation targets, `rules/layout.md`, `components/buttons.md` | `node scripts/lint.mjs custom.css`, with the custom CSS saved as a file |
 | Email | `components/email.md`, §5 below | lint the copy with `--channel email-marketing` or `email-product` |
-| Slides, documents, print | `docs/ai-reference.md` › Type tokens and Logo and mark, `tokens/docs/typography.md`, `rules/layout.md` | the §6 checklist |
-| Charts and maps | `rules/data-viz.md`, `docs/ai-reference.md` › Data visualization | the §6 checklist |
+| Slides, documents, print | `tokens/docs/typography.md`, `tokens/docs/logo.md`, `rules/layout.md` | the §6 checklist |
+| Charts and maps | `rules/data-viz.md` | the §6 checklist |
 | Icons or logo use | `components/icons.md`, `tokens/docs/logo.md`; use the files in `assets/` | the §6 checklist |
 
 ---
@@ -57,7 +57,7 @@ Check every output against these. Each has a stable ID that `lint.mjs` cites whe
 | `--color-warning` | Hard Hat `#FEB11C` | Warning messages, yellow warning status icons (triangle + label), appropriate controls/data; documented icon contrast limitation |
 | `--color-error` | Toolbox `#C8102E` | Error messages, red error status icons (octagon + label), destructive actions and appropriate data |
 
-Every color has a `-hover` token; never use opacity or brightness filters for hover. Type, spacing and padding tokens are in `docs/ai-reference.md`.
+Every color has a `-hover` token; never use opacity or brightness filters for hover. Type, spacing and padding tokens are in `docs/ai-reference.md`; radius and shadow tokens in `tokens/docs/shape.md`.
 
 ---
 
@@ -71,7 +71,7 @@ Every color has a `-hover` token; never use opacity or brightness filters for ho
 - **Contrast exceptions** are documented in `docs/exceptions.json5` (Painter’s Tape on Canvas, Traffic Cone display text and focus on Canvas, Hard Hat icons, highlight tags). Use them as written; never claim they pass AA, and never darken the palette to fix them. Where AA is required, opt in to the `-accessible` tokens.
 - **Humans vs. machines:** Work Sans for human text, JetBrains Mono for machine data only.
 - **Logo:** every external piece carries it. Use the approved SVGs in `assets/logo/`; never retype, redraw or recolor them.
-- Full detail for each rule: `docs/ai-reference.md`.
+- Full detail: `docs/ai-reference.md` for tokens, core rules and targets; it lists where every other topic lives.
 
 ---
 
