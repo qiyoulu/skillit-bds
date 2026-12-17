@@ -1,5 +1,5 @@
 // Where copy goes, and what each place adds to the base rules. Run a draft with
-// `node scripts/lint.mjs --copy draft.md --channel <name>`.
+// `node scripts/lint.mjs --copy post.md --channel linkedin`, using the channel names below.
 // Every channel inherits every base rule. `severity` only tunes a rule for that channel ("off" turns it off).
 // Entries marked `law: true` come from a law or a platform's hard limit and cannot be waived by an exception.
 // `tone` sums up the register for the channel; voice/brand-voice.md has the full voice rules.

@@ -9,10 +9,10 @@ description: Skillit's brand design system ({{VERSION}}). Use for anything made 
 2. **Ask what you are making if it is unclear,** and for copy, which channel: website, ads-search, linkedin, email-marketing, email-product, press, sales-deck or internal.
 3. **Use the real files** for logos and icons, from `assets/logo/` and `assets/icons/`. Never redraw, retype or recolor them.
 4. **Check your work before you hand it over.** This skill's linter needs only Node:
-   - Copy: `node scripts/lint.mjs --copy draft.md --channel <channel>`
-   - CSS, HTML or SVG: `node scripts/lint.mjs path/to/file`
+   - Copy: save the draft as a file and name its channel, for example `node scripts/lint.mjs --copy post.md --channel linkedin`. The channels are website, ads-search, linkedin, email-marketing, email-product, press, sales-deck and internal.
+   - CSS, HTML or SVG: name the file, for example `node scripts/lint.mjs onboarding.css`.
 
-   Run it from this skill's folder, with the path to the draft. Fix what it finds and run it again. Tell the person what is left, with each rule ID. If code cannot run here, go through the checklist in `LLM-INSTRUCTIONS.md` §6 and say the draft was not linted.
+   Run it from this skill's folder. Fix what it finds and run it again. Tell the person what is left, with each rule ID. If code cannot run here, go through the checklist in `LLM-INSTRUCTIONS.md` §6 and say the draft was not linted.
 5. **Say what you could not check:** figures, customer names and quotes you cannot verify, and decisions no rule covers ("no rule"). For a gap, follow well-supported convention, name the source, and suggest an entry for `docs/conventions.md`.
 6. **Exceptions** are only the ones in `docs/exceptions.json5`. Never invent one, and never waive a legal or platform limit.
 

@@ -1,5 +1,5 @@
 # Skillit BDS — instructions for AI agents
-**Version:** v1.14 · **Last updated:** 2026-12-17
+**Version:** v1.15 · **Last updated:** 2026-12-17
 
 These are the rules for anything you make for Skillit: copy, design, slides, documents, code or charts. This file wins when reference files disagree, and `tokens/tokens.json5` wins for token values. People read `HUMAN-INSTRUCTIONS.md`; you read this file and the files the table below points to.
 
@@ -13,9 +13,9 @@ Ask if it is not clear. Then read only the files for that task.
 
 | Making | Read | Check with |
 |---|---|---|
-| Copy: web, email, ads, LinkedIn, press, decks, internal | §5 below, `voice/brand-voice.md`, `voice/copy-examples.md`, `voice/channels.json5` | `node scripts/lint.mjs --copy draft.md --channel <channel>` |
-| Skillit Hire UI (Rails) | `docs/ai-reference.md` › Implementation targets, `components/README.md` and the component files it lists, `tokens/generated/tokens.css` | `node scripts/lint.mjs path/to/file.css` |
-| skillit.com (Squarespace) | `docs/ai-reference.md` › Implementation targets, `rules/layout.md`, `components/buttons.md` | `node scripts/lint.mjs path/to/custom.css` |
+| Copy: web, email, ads, LinkedIn, press, decks, internal | §5 below, `voice/brand-voice.md`, `voice/copy-examples.md`, `voice/channels.json5` | `node scripts/lint.mjs --copy post.md --channel linkedin`, with the draft's own file and channel |
+| Skillit Hire UI (Rails) | `docs/ai-reference.md` › Implementation targets, `components/README.md` and the component files it lists, `tokens/generated/tokens.css` | `node scripts/lint.mjs onboarding.css`, with the file you changed |
+| skillit.com (Squarespace) | `docs/ai-reference.md` › Implementation targets, `rules/layout.md`, `components/buttons.md` | `node scripts/lint.mjs custom.css`, with the custom CSS saved as a file |
 | Email | `components/email.md`, §5 below | lint the copy with `--channel email-marketing` or `email-product` |
 | Slides, documents, print | `docs/ai-reference.md` › Type tokens and Logo and mark, `tokens/docs/typography.md`, `rules/layout.md` | the §6 checklist |
 | Charts and maps | `rules/data-viz.md`, `docs/ai-reference.md` › Data visualization | the §6 checklist |
@@ -30,7 +30,7 @@ Check every output against these. Each has a stable ID that `lint.mjs` cites whe
 1. **No authored UI hex colors.** `HARD-01` Use canonical CSS variables for UI styling. Canonical source tables, explicit token/export workflows, and unchanged approved SVG/graphic exports may contain literal hex paint. This exemption does not permit new UI colors or silent recoloring of fixed logo artwork. If a token is missing, flag it; do not invent or approximate it.
 2. **No layout lines or drop shadows.** `HARD-02` Applies to slides, documents and UI: no divider rules, lines under headings, table gridlines or separator strokes between content blocks. Separate content with space, alignment, type and Canvas/Plaster contrast, and do not inherit borders or shadows from presentation themes. Functional chart lines, leader lines, control boundaries, link underlines and focus rings are not layout lines. Elevation has one level: layers that float over the page (menus, dropdown lists, floating action bars) use `var(--shadow-overlay)`; nothing else casts a shadow.
 3. **No centered text.** `HARD-03` Text that sits in a layout is flush left, headlines included. Centering is for a message that stands alone with nothing to align to: a lone empty state (icon, title and up to two lines) and a system line in a chat history.
-4. **Three radii, by what the element is.** `HARD-04` `0px` for editable fields, checkbox boxes, axis-based chart bars and table rows; `16px` for static containers (cards, panels, photos, toasts, presentation column charts); pill (`--radius-pill`) for button-like actions, comparison and progress bars. A field with a button inside it has rounded ends: pill if it stays one line (search), `--radius-field` (24px, half its one-line height) if it grows (chat input). Circles (`50%`) are for radio, status and selection indicators. No other radii; `4px` and `8px` are banned.
+4. **Radius follows what the element is.** `HARD-04` `0px` for editable fields, checkbox boxes, axis-based chart bars and table rows; `16px` for static containers (cards, panels, photos, toasts, presentation column charts); pill (`--radius-pill`) for button-like actions, comparison and progress bars. A field with a button inside it has rounded ends: pill if it stays one line (search), `--radius-field` (24px, half its one-line height) if it grows (chat input). Circles (`50%`) are for radio, status and selection indicators. No other radii; `4px` and `8px` are banned.
 5. **No title case, no all-caps in UI text.** `HARD-05` Sentence case only. Exceptions: industry acronyms (OSHA, HVAC, AI), proper nouns (Skillit, New York), the logo wordmark (a fixed graphic asset, never retyped), user-entered data, and direct quotes (preserve source capitalization).
 6. **No semantic colors for decoration.** `HARD-06` Bottle Glass, Hard Hat, Toolbox, and Painter’s Tape need a functional meaning: a message, a status icon, a control or data. Never decorative fills or layout backgrounds. Status colors, selection paint and contrast limits are under Core rules (§3).
 7. **No gradients between colors.** `HARD-07` All transitions between colors are hard edges. A fade between opacities of one palette color is allowed, such as the scroll fade (`components/navigation.md`).
@@ -126,7 +126,7 @@ Confirm the target before writing code. skillit.com is Squarespace: custom CSS o
 
 ## 7. Check your work, and say what you could not check
 
-- **Run the linter when you can.** Copy: `node scripts/lint.mjs --copy draft.md --channel <channel>`. CSS, HTML or SVG: `node scripts/lint.mjs path/to/file`. Fix what it finds, run it again, and report anything left with its rule ID. If you cannot run code, go through the §6 checklist and say the draft was not linted.
+- **Run the linter when you can.** Copy: `node scripts/lint.mjs --copy post.md --channel linkedin`, with the draft's own file and channel. CSS, HTML or SVG: `node scripts/lint.mjs onboarding.css`. Fix what it finds, run it again, and report anything left with its rule ID. If you cannot run code, go through the §6 checklist and say the draft was not linted.
 - **Exceptions:** to keep a breach on purpose, cite an entry in `docs/exceptions.json5` with a `bds-allow` comment. Never invent an exception, and never waive a legal or platform limit (`LAW-*`, `LIMIT-*`).
 - **Gaps:** when no rule covers a decision, say "no rule" instead of stretching a nearby one. Follow well-supported convention, name the source, and suggest an entry for `docs/conventions.md`.
 - **Claims:** flag any figure, customer name or quote you cannot verify. A quote in external copy needs a consent note.

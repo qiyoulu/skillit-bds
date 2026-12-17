@@ -3,9 +3,9 @@
 
 **Last synced with LLM-INSTRUCTIONS.md:** 2026-12-17
 
-## **Version 1.14 · December 2026**
+## **Version 1.15 · December 2026**
 
-**Release status:** v1.14. See the [v1.14 release notes](../releases/v1.14.md).
+**Release status:** v1.15. See the [v1.15 release notes](../releases/v1.15.md).
 
 > **AI agents: read [`LLM-INSTRUCTIONS.md`](../LLM-INSTRUCTIONS.md) first.** That file is the authoritative constraint set for machine-generated output — code, design, copy, data viz. Where behavioral rules conflict, `LLM-INSTRUCTIONS.md` wins; `tokens/tokens.json5` governs token values. This document is the human-readable rationale and full guideline set; the LLM file is the enforcement layer.
 
@@ -14,7 +14,7 @@ This is the detailed design and implementation reference. For the plain-language
 ## Table of Contents
 
 - [Skillit Kit Brand Design System (BDS)](#skillit-kit-brand-design-system-bds)
-  - [**Version 1.14 · December 2026**](#version-114--december-2026)
+  - [**Version 1.15 · December 2026**](#version-115--december-2026)
   - [Table of Contents](#table-of-contents)
   - [Introduction](#introduction)
   - [At a Glance](#at-a-glance)

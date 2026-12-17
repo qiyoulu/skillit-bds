@@ -1,5 +1,5 @@
 # Skillit brand guide
-**Version:** v1.14 · **Last updated:** 2026-12-17 · [Release notes](./releases/v1.14.md)
+**Version:** v1.15 · **Last updated:** 2026-12-17 · [Release notes](./releases/v1.15.md)
 
 Use these files when you write, present, design, or build something for Skillit.
 
@@ -23,7 +23,7 @@ The **skillit-bds skill** teaches Claude these rules. Claude reads what it needs
 
 You need a ZIP of the skill to upload. How you get one depends on what you have.
 
-*If design sent you `skillit-bds-v1.14.zip`:* keep it zipped and go to step 4.
+*If design sent you `skillit-bds-v1.15.zip`:* keep it zipped and go to step 4.
 
 *If you downloaded this repository from GitHub (Code › Download ZIP):*
 
@@ -47,7 +47,7 @@ If you do not see **Upload plugin**, uploads are turned off for your account. As
 
 Type `/` in a chat and pick **skillit-bds**, or just ask; Claude uses the skill when the task is for Skillit. Say what you are making and where it is going, for example "a LinkedIn post about our Dallas hiring event". Review the result before sharing it. Claude cannot approve a claim or replace a brand review.
 
-To check which version you have, ask Claude "Which skillit-bds version are you using?" This copy of the repository is v1.14.
+To check which version you have, ask Claude "Which skillit-bds version are you using?" This copy of the repository is v1.15.
 
 **Update it**
 
@@ -100,7 +100,7 @@ ruby scripts/normalize_icon_colors.rb --dry-run
 ruby scripts/normalize_icon_colors.rb
 ```
 
-Use `--backup-dir /path/to/backup` to retain changed originals. The normalizer preserves geometry and contrasting multicolor layers. Complex paints are skipped for review. `--check` exits 1 when conversion is needed and 2 for invalid input.
+Use `--backup-dir ../icon-backup` to keep the changed originals in a folder next to the repository. The normalizer preserves geometry and contrasting multicolor layers. Complex paints are skipped for review. `--check` exits 1 when conversion is needed and 2 for invalid input.
 
 For AI-assisted implementation, read [LLM-INSTRUCTIONS.md](./LLM-INSTRUCTIONS.md) and the relevant references. Exact values come from `tokens/tokens.json5`. Project guidance does not override an agent’s system instructions.
 
@@ -109,7 +109,7 @@ For AI-assisted implementation, read [LLM-INSTRUCTIONS.md](./LLM-INSTRUCTIONS.md
 Generation and checking are separate steps. After drafting, run:
 
 ```bash
-node scripts/lint.mjs --copy path/to/draft.md
+node scripts/lint.mjs --copy post.md
 ```
 
 It checks banned words, transitions and hype from `voice/banned.json5`, banned sentence structures, negative contractions, exclamation marks, "here" links, title case and all caps, and figures with no source on the same line. Each finding names its rule ID and the guide section it comes from; `--json` adds the BDS version and the time of the check. Exit 0 is clean, 1 has errors, 2 has warnings. It cannot judge plain language or overselling: a person still reviews the draft.
@@ -142,7 +142,7 @@ Run before committing any change to the rules, and commit the result:
 node scripts/build-skill.mjs
 ```
 
-This updates `claude-skill/skillit-bds/`, the folder people zip after downloading the repository, and writes `dist/skillit-bds-v1.14.zip` to send to people. A test fails if `claude-skill/` is out of date. The skill carries `skill/SKILL.md`, `LLM-INSTRUCTIONS.md`, `docs/ai-reference.md`, the components, rules, tokens, voice and brand files, current icons and logos, and the linter. It leaves out the human guide, release notes, the legacy icon archive and archived metrics. Edit the source files, never the built copy.
+This updates `claude-skill/skillit-bds/`, the folder people zip after downloading the repository, and writes `dist/skillit-bds-v1.15.zip` to send to people. A test fails if `claude-skill/` is out of date. The skill carries `skill/SKILL.md`, `LLM-INSTRUCTIONS.md`, `docs/ai-reference.md`, the components, rules, tokens, voice and brand files, current icons and logos, and the linter. It leaves out the human guide, release notes, the legacy icon archive and archived metrics. Edit the source files, never the built copy.
 
 When you send the ZIP, say the version in the message, so people know to replace an older one.
 

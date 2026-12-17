@@ -1,6 +1,6 @@
 # Skillit brand guide
 
-**Version 1.14 · December 2026**
+**Version 1.15 · December 2026**
 **Last updated:** 2026-12-17
 
 This guide is for anyone making something for Skillit: a deck, an email, a post, a flyer or a web page. It covers the everyday decisions in plain words. You don't need to know the design system's technical side.

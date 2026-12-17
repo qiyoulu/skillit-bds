@@ -6,7 +6,7 @@
  * --repo <path>                           override script-relative repository
  * --severity rule=error|warning|info       repeatable rule override
  * --copy <path> ...                      copy checks on prose drafts (.md/.txt), rule IDs from voice/banned.json5
- * --channel <name>                        with --copy: add a channel's checks from voice/channels.json5
+ * --channel linkedin                      with --copy: add that channel's checks from voice/channels.json5
  * --json                                  stderr JSON between stable sentinels
  * Exit: 0 clean, 1 errors, 2 warnings (info does not fail).
  * validate.mjs runs this same current consistency contract.
