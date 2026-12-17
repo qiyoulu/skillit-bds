@@ -30,10 +30,6 @@ To try rules before they reach everyone, install your own copy:
 
 Remove your copy when you are done (open it on the Plugins page and choose **Remove** from the **⋯** menu), so Claude does not have two versions to choose from. If there is no **Upload plugin**, ask an organization owner to turn on uploads.
 
-**Update the organization skill (admins)**
-
-After a release merges to `main`, download the ZIP the same way and upload it in place of the organization's Skillit brand skill. Any organization instruction that names the skill should use `skillit-bds`.
-
 ## For the engineering team
 
 ### Get a local copy
