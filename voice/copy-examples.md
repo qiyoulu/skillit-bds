@@ -1,5 +1,9 @@
 # Copy Examples — Skillit BDS
+
 **Last updated:** 2026-10-29
+
+**Figures in these examples show structure only.** Several are legacy and blocked (`brand/narrative.md` › Metric-source policy). Before reusing any number, confirm it has an approved source, date, cohort, definition and owner.
+
 Use this file to calibrate tone before generating any Skillit copy. Read a few examples in the relevant channel before writing. If your output sounds like the “Wrong” column, revise.
 ---
 ## Website / marketing

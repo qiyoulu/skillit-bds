@@ -10,7 +10,7 @@ This document is the executive summary of Skillit's brand strategy. It defines t
 
 | Document                    | Purpose                                                                    | Load this when...               |
 | --------------------------- | -------------------------------------------------------------------------- | ------------------------------- |
-| `brand/narrative.md`        | Full brand story, mission, vision, tagline, key stats, what Skillit is not | Writing any Skillit content     |
+| `brand/narrative.md`        | Full brand story, mission, vision, tagline, metric-source policy, what Skillit is not | Writing any Skillit content     |
 | `brand/audience.md`         | Detailed audience profiles, writing guidance, two vantage points           | Writing for a specific audience |
 | `voice/brand-voice.md`      | Voice rules, banned words, tone guidelines                                 | Writing or editing copy         |
 | `components/`               | Component-specific rules (buttons, cards, quotes, etc.)                    | Designing a UI element          |
@@ -33,7 +33,7 @@ _See `brand/narrative.md` — "The dream" and "The tagline" for the full context
 
 ## Why Skillit Exists
 
-The construction industry has spent decades assuming the problem is a labor shortage. The data says otherwise: only 1 in 20 workers are actually missing from the labor pool. The real constraint is a lack of **digital access** to the 95% of skilled workers who already exist.
+The construction industry has spent decades assuming the problem is a labor shortage. The data says otherwise: only a small share of workers are actually missing from the labor pool ([approved figure]). The real constraint is a lack of **digital access** to the skilled workers who already exist.
 
 _See `brand/narrative.md` — "The problem" for the detailed argument and key statistics._
 
@@ -124,7 +124,7 @@ _See `voice/brand-voice.md` for full voice rules and `voice/copy-examples.md` fo
 - **Customer validation:** 13 of America's 25 largest datacenter builders trust Skillit.
 - **Team traits:** Agency, judgment, craftsmanship, stamina, responsibility.
 
-_See `brand/narrative.md` — "Founding credibility" and "Key statistics" for the full story and data._
+_See `brand/narrative.md` — "Founding credibility" for the full story. Legacy figures are archived and blocked._
 
 ---
 

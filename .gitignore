@@ -23,3 +23,6 @@ memory/
 
 # Generated exports — never commit binaries
 *.pdf
+
+# Built Claude skill
+/dist/

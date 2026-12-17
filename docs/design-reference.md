@@ -131,7 +131,7 @@ Designers, marketers, writers, engineers, and anyone who has ever asked “does 
 
 **Writers** — Start with voice & tone for vocabulary, mechanics, and channel-specific rules. Use the typography section for hierarchy and scale. Reference the [brand narrative](../brand/narrative.md) for the core narrative and its claim-verification policy.
 
-**AI ingest** — If you are an AI agent assisting with Skillit work, read `LLM-INSTRUCTIONS.md` first for behavioral rules and `tokens/tokens.json5` for token values; these guidelines provide rationale and reference. For mission, story, and company context, read the [brand narrative](../brand/narrative.md). Follow the [README](../README.md#use-an-ai-tool) for file ingestion and review.
+**AI ingest** — If you are an AI agent assisting with Skillit work, read `LLM-INSTRUCTIONS.md` first for behavioral rules and `tokens/tokens.json5` for token values; these guidelines provide rationale and reference. For mission, story, and company context, read the [brand narrative](../brand/narrative.md). Follow the [README](../README.md#use-claude) for file ingestion and review.
 
 ---
 

@@ -16,12 +16,13 @@ No qualifiers ("we believe", "we think").
 
 **2. Counterintuitive framing**
 Pattern: [Common belief] -> [Contradictory data] -> [Real insight].
-- *Example:* "Construction has the smallest labor gap. Yet 9 in 10 employers cannot find workers. The constraint is access."
+- *Example:* "Construction has the smallest labor gap. Yet [approved figure] employers cannot find workers. The constraint is access."
 
 **3. Data-poetry hybrid**
 Cite the number, then translate to human scale.
-- *Avoid:* "400,000 workers are missing."
-- *Use:* "400,000 workers are missing. That's 5% of the workforce. It feels like 33%."
+- *Avoid:* "[number] workers are missing."
+- *Use:* "[number] workers are missing. That's [share] of the workforce. It feels like [human-scale comparison]."
+- Use only figures that meet the metric-source policy (`brand/narrative.md`).
 
 **4. Grounded in physical reality**
 No digital abstraction.

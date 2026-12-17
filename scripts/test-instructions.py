@@ -26,7 +26,9 @@ def read_text(path):
 human_guide = read_text(root / 'HUMAN-INSTRUCTIONS.md')
 # Detailed numerical/implementation rules remain covered after the audience split.
 human = read_text(root / 'docs/design-reference.md')
-llm = read_text(root / 'LLM-INSTRUCTIONS.md')
+llm_core = read_text(root / 'LLM-INSTRUCTIONS.md')
+# The AI rules are the core file plus the detail it routes to.
+llm = llm_core + '\n' + read_text(root / 'docs/ai-reference.md')
 try:
     source = json5.loads(read_text(root / 'tokens/tokens.json5'))['base']
 except (ValueError, KeyError, TypeError) as error:
@@ -186,9 +188,17 @@ check(f'**Version:** v{latest} ' in readme, f'README.md version differs from lat
 check(f'**Version {latest} ' in human_guide, f'HUMAN-INSTRUCTIONS.md version differs from latest release v{latest}')
 check(f'**Version {latest} ' in human, f'docs/design-reference.md version differs from latest release v{latest}')
 check(f'**Release status:** v{latest}.' in human, f'docs/design-reference.md release status differs from latest release v{latest}')
+check(f'**Version:** v{latest} ' in llm_core, f'LLM-INSTRUCTIONS.md version differs from latest release v{latest}')
+# Every file the router names must exist.
+for ref in set(re.findall(r'`((?:voice|components|rules|tokens|docs|assets|brand)/[^`\s›]+?)`', llm_core.split('## 1. Hard bans', 1)[0])):
+    check((root / ref.split('#')[0]).exists(), f'LLM-INSTRUCTIONS.md routes to missing file {ref}')
 # Hard bans keep stable, sequential IDs that lint output cites.
-hard_section = llm.split('## 1. HARD BANS', 1)[1].split('\n## ', 1)[0]
+hard_section = llm_core.split('## 1. Hard bans', 1)[1].split('\n## ', 1)[0]
 hard_ids = re.findall(r'^(\d+)\. \*\*[^*]+\*\* `HARD-(\d\d)`', hard_section, re.M)
 check(hard_ids and all(int(n) == int(i) for n, i in hard_ids), 'LLM-INSTRUCTIONS.md §1: every hard ban needs its HARD-NN ID, numbered in order')
 check(len(hard_ids) == len(re.findall(r'^\d+\. \*\*', hard_section, re.M)), 'LLM-INSTRUCTIONS.md §1: a hard ban is missing its ID')
+# Relative links in the AI files must resolve.
+for rel_path in ['LLM-INSTRUCTIONS.md', 'docs/ai-reference.md']:
+    for link in re.findall(r'\]\((\.{1,2}/[^)#\s]+)', read_text(root / rel_path)):
+        check(((root / rel_path).parent / link).resolve().exists(), f'{rel_path}: broken link {link}')
 print(json.dumps({'status': 'PASS', 'checks': checks, 'repo': str(root)}, indent=2))

@@ -13,6 +13,18 @@
 - **`bds-allow` comments** (`scripts/lint.mjs`): skip one finding with a registered exception. Unknown, mismatched and expired exceptions fail; unused ones warn. Legal and platform limits cannot be waived.
 - **Register checks** (`scripts/lint.mjs`): exception IDs are unique and point at real rules; channel files cannot turn off brand words or unsourced figures internally.
 
+- **Claude skill** (`skill/SKILL.md`, `scripts/build-skill.mjs`): builds `dist/skillit-bds-<version>.zip` from the repository. The skill reads the core rules, loads only the files for the task, uses the real logo and icon files, runs the linter on its draft, and says what it could not check.
+- **Task router** (`LLM-INSTRUCTIONS.md`): a table at the top says which files to read and which check to run for copy, Hire UI, skillit.com, email, slides and print, charts, and icons or logos.
+
+## Changed
+- **`LLM-INSTRUCTIONS.md`** is a 16KB core instead of 40KB: the router, the hard bans, a token index, core rules, voice, a checklist and how to check work and report gaps. Repeated sentences are gone; the detail moved to `docs/ai-reference.md`. Voice is now §5 and the checklist §6.
+- **`HUMAN-INSTRUCTIONS.md`** is rewritten for people: the rules in one minute, a contents list, a color table, shorter sentences, and the new email, consent and Claude notes. The rules are unchanged.
+- **Legacy metrics** moved out of the files Claude reads, to `brand/archive/legacy-metrics.md`. Examples in `voice/brand-voice.md`, `brand/strategy.md` and `brand/audience.md` use placeholders such as [approved figure]; `voice/copy-examples.md` keeps its published copy with a note that its figures show structure only.
+- **History removed from rule text:** lines such as "no colored toast-background exception remains" and "fresh exports include 15 additions", and stale counts ("106-icon", "116-asset").
+
+## Fixed
+- `LLM-INSTRUCTIONS.md` named v1.8 as the release; the version test now covers it.
+
 ## Open questions for Laura
 - What else relaxes for internal copy?
 - Tone and claim policy per channel: every `TBD (Laura)` in `voice/channels.json5`. For example, may ads use any figure?

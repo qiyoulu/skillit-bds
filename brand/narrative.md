@@ -26,14 +26,12 @@ The product is built by engineers. The story is that we are founded by someone w
 
 ---
 
-## The problem (legacy quantitative framing; verify before reuse)
+## The problem
 
 > The world needs to build more than ever. But we track materials, schedules, and budgets — not the people doing the work.
-> The labor gap in construction is **5%** of the workforce — 400,000 workers out of 8.3 million. That is the smallest gap of any major industry (hospitality: 25%, manufacturing: 17%).
-> Yet 9 in 10 employers say they cannot find the workers they need.
 > **The constraint is access.** The workers exist. The system to find them doesn’t.
 
-The access framing is the brand argument; the quantitative claims above are legacy/unverified. Do not restate the numbers until they meet the metric-source policy below.
+The access framing is the brand argument. The figures that used to support it are unverified and live in `brand/archive/legacy-metrics.md`; do not use them until they meet the metric-source policy below.
 
 ## The solution (three systems)
 
@@ -76,7 +74,7 @@ Three words. No BS. The tagline carries the promise — when a worker joins Skil
 **“Find the workers who already exist.”**
 
 - The gap is an access problem. Better data closes it.
-- Legacy proof references: Mortenson, DPR, Kiewit adoption; 230,000+ workers in network. Verify relationship permissions and source/date/cohort/definition before reuse; this is not a current count.
+- Legacy proof references: Mortenson, DPR, Kiewit adoption. Verify relationship permissions and source/date/cohort/definition before reuse; these are not current claims.
 - Brand emphasis: _Visible, routable, hireable._
 
 ### Act 2: Solve the shortage (2027–2029)
@@ -144,18 +142,3 @@ Reusable metrics require an approved source (dataset/report or auditable URL), o
 **Pricing scope:** “Free” refers only to craft professionals; it is not a universal statement about employer pricing or the entire platform. Confirm current approved terms before reuse.
 
 **Proposal boundary:** “Two agents, one platform” is proposed website framing, not confirmed architecture or shipping status. This narrative does not establish a two-agent implementation. Obtain a product source and approval before making that claim.
-
-## Key statistics (legacy/unverified; reuse blocked)
-
-| Stat            | Value                                                           | Legacy source label (not approval) |
-| --------------- | --------------------------------------------------------------- | ---------------------- |
-| Labor gap       | ~400,000 workers / ~5% of construction workforce                | Fraser / industry data |
-| Employer pain   | 9 in 10 employers can’t find the workers they need              | Skillit research       |
-| Competitor gaps | Hospitality: 25% gap. Manufacturing: 17% gap. Construction: 5%. | Comparative framing    |
-| Network         | 230,000+ vetted, interview-ready workers                        | Skillit network size   |
-| Contractors     | 200+ hiring companies                                           | Skillit network        |
-| Interview timing (definition disputed) | Legacy: 72 hours average from search to interview; published site: profile setup to interview | Unverified; owner resolution required |
-| Cost per hire   | \$500 on Skillit vs. \$1,000+ traditional                         | Skillit platform data  |
-| Better outreach | 18.3X better than Indeed                                        | Mortenson case study   |
-
-All rows are legacy/unverified. The labels above are not auditable sources or approval records. Do not use these values as written, or as current statistics, until each meets the metric-source policy; retain the unresolved interview-timing conflict explicitly.

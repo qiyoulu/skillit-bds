@@ -74,7 +74,7 @@ When in doubt, write for the worker first. The worker is the subject. The contra
 ### How to write for contractors
 
 - Outcome-first. Lead with the result: “Hire qualified welders in Dallas before Monday.”
-- Precise and data-backed. 4x productivity, 2x interviews, 3x retention — use real numbers.
+- Precise and data-backed: productivity, interviews and retention, with approved figures only (`brand/narrative.md` › Metric-source policy).
 - Infrastructure framing. Skillit is not a vendor — it is the hiring operating system.
 - Professional but not corporate. Our direct register applies here too.
 - ROI language is acceptable at the enterprise level: “guaranteed positive ROI,” “cost per hire,” “time to fill.”
@@ -98,7 +98,7 @@ When in doubt, write for the worker first. The worker is the subject. The contra
 
 ### What they need
 
-- The market size argument: \$600B+ infrastructure build cycle, workforce as the bottleneck.
+- The market size argument: the size of the infrastructure build cycle (with an approved source), workforce as the bottleneck.
 - The insight: access is the constraint, and better data makes craft professionals findable.
 - The moat: 230,000+ verified workers, proprietary skill data, three interlocking systems.
 - Founding credibility: not tech tourists, but builders who built tech.
@@ -121,7 +121,7 @@ When in doubt, write for the worker first. The worker is the subject. The contra
 ### What they need
 
 - A strong lead: Fraser’s biography, or the counterintuitive labor gap stat.
-- A human angle: the two-by-four test, the worker who got hired 10x faster.
+- A human angle: the two-by-four test, a worker who got hired faster.
 - A broader thesis: AI making humans more essential, not more expendable.
 
 ### How to write for press

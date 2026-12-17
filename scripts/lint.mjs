@@ -90,7 +90,7 @@ function collectAllows(text, scope) {
 function maskComments(text) {
   return text.replace(ALLOW_RE, (m) => m.replace(/[^\n]/g, ' ')).replace(CONSENT_RE, (m) => m.replace(/[^\n]/g, ' '));
 }
-const sectionSource = { brand: 'LLM-INSTRUCTIONS.md §9, voice/brand-voice.md', ai_ism: 'LLM-INSTRUCTIONS.md §9', transition: 'LLM-INSTRUCTIONS.md §9', hype: 'LLM-INSTRUCTIONS.md §9' };
+const sectionSource = { brand: 'LLM-INSTRUCTIONS.md §5, voice/brand-voice.md', ai_ism: 'LLM-INSTRUCTIONS.md §5', transition: 'LLM-INSTRUCTIONS.md §5', hype: 'LLM-INSTRUCTIONS.md §5' };
 function checkBannedTerms(text, scope) {
   const lines = text.split('\n');
   for (const term of loadBannedTerms()) {
@@ -733,8 +733,8 @@ function lintCopyFile(pathStr) {
   const rule = (name, id, source, severity, re, message, suggestion) => lines.forEach((line, i) => {
     for (const m of line.matchAll(re)) report({ rule: name, id, source, severity, scope, line: i + 1, message: message(m), suggestion });
   });
-  rule('negation_assertion', 'VOICE-STRUCT-01', 'LLM-INSTRUCTIONS.md §9', 'warning', /\b(?:is|are|was|were)n['’]?t\b[^.!?\n]{0,60}[.;—–-]\s*(?:it|they|this)['’]?(?:s| is| are)\b/gi, () => 'negation-then-assertion ("X isn’t Y. It’s Z")', 'state the point directly');
-  rule('negation_assertion', 'VOICE-STRUCT-02', 'LLM-INSTRUCTIONS.md §9', 'warning', /\bwe (?:don['’]?t|do not) just\b/gi, () => '"we don’t just" upgrade', 'state what Skillit does');
+  rule('negation_assertion', 'VOICE-STRUCT-01', 'LLM-INSTRUCTIONS.md §5', 'warning', /\b(?:is|are|was|were)n['’]?t\b[^.!?\n]{0,60}[.;—–-]\s*(?:it|they|this)['’]?(?:s| is| are)\b/gi, () => 'negation-then-assertion ("X isn’t Y. It’s Z")', 'state the point directly');
+  rule('negation_assertion', 'VOICE-STRUCT-02', 'LLM-INSTRUCTIONS.md §5', 'warning', /\bwe (?:don['’]?t|do not) just\b/gi, () => '"we don’t just" upgrade', 'state what Skillit does');
   rule('negative_contraction', 'VOICE-STYLE-01', 'voice/brand-voice.md › Lists and links', 'warning', /\b(?:can|don|won|doesn|isn|aren|wasn|weren|didn|shouldn|wouldn|couldn|hasn|haven)['’]t\b/gi, (m) => `negative contraction "${m[0]}"`, 'write it out: "cannot", "do not"');
   rule('exclamation', 'VOICE-STYLE-02', 'voice/brand-voice.md › Writing style', 'warning', /[A-Za-z)]!+(?=\s|$)/g, () => 'exclamation mark', 'calm authority: end with a period');
   rule('link_text_here', 'VOICE-STYLE-03', 'components/links.md', 'error', /\[(?:click )?here\]\(/gi, () => 'link text "here"', 'describe the destination');

@@ -15,13 +15,11 @@ Use these files when you write, present, design, or build something for Skillit.
 3. Open `HUMAN-INSTRUCTIONS.md` for the plain-language brand guide.
 4. Use the supplied files in `assets/logo/` and `assets/icons/`. Choose current files, not the legacy folder; ask design if you are unsure which asset to use.
 
-### Use an AI tool
+### Use Claude
 
-Upload [the AI instructions](./LLM-INSTRUCTIONS.md), [the brand guide](./HUMAN-INSTRUCTIONS.md), and any references needed for your task. If your tool can read local files, point it at the downloaded folder instead. Ask:
+Use the **skillit-bds skill**. Claude reads the rules it needs for the task, checks its draft with the linter, and tells you what it could not check. If your organization has shared it, it is on the Plugins page; otherwise ask design for the current ZIP and add it with "Upload plugin".
 
-> Follow the attached Skillit brand rules when creating this. Keep the language plain, use approved artwork, and flag any information you cannot verify.
-
-Review the result before sharing it. AI cannot approve a claim or replace a brand review.
+Ask for what you need and say where it is going, for example "a LinkedIn post about our Dallas hiring event". Review the result before sharing it. Claude cannot approve a claim or replace a brand review.
 
 ## For the engineering team
 
@@ -103,6 +101,16 @@ Approved exceptions live in `docs/exceptions.json5`, each with a rule ID, where 
 ```
 
 The linter fails on an exception that is not registered, covers a different rule or is past its review date, and warns on one that skips nothing. To add an exception, get it approved and add it to the register first.
+
+### Build the Claude skill
+
+Run after each release, then upload the ZIP on Claude's Plugins page (an organization owner can share it with everyone):
+
+```bash
+node scripts/build-skill.mjs
+```
+
+It writes `dist/skillit-bds/` and `dist/skillit-bds-<version>.zip`. The skill carries `skill/SKILL.md`, `LLM-INSTRUCTIONS.md`, `docs/ai-reference.md`, the components, rules, tokens, voice and brand files, current icons and logos, and the linter. It leaves out the human guide, release notes, the legacy icon archive and archived metrics. Edit the repository, never the built copy.
 
 ### Verification
 
