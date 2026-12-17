@@ -167,7 +167,7 @@ Hover states: each color has a `-hover` variant (e.g., `--color-surface-hover`).
 **Plain language is the default.** Customers and craft professionals are not in our business every day. Write so a five-year-old could follow the argument — short words, short sentences, no jargon. If a word only makes sense inside Skillit, replace it with the everyday word. Concrete over abstract (“getting the right worker to the right job site” not “optimizing the talent acquisition pipeline”). One idea per sentence. Cut every word that doesn’t carry weight.
 
 - **Lead with the insight, not the product.** Data and outcomes first, but only verified claims. Reusable metrics require an approved source, observation/publication date, cohort, definition, and claim owner. [Legacy narrative metrics](./brand/narrative.md#metric-source-policy) are unverified and blocked until approved. Published 72-hour copy measures profile setup to interview; the older narrative measures search to interview. Do not choose one silently: block reuse until the owner resolves the definition with supporting data. “Free” applies only to craft professionals, not employers or the entire platform. Proposed “two agents” framing is not confirmed architecture.
-- **“Connect,” “match,” “capture”** — never “serve,” “support,” “represent.”
+- **“Connect,” “match,” “capture”** — never “serve,” “support,” or “represent” to describe what Skillit does for people. UI labels such as a “support line” are fine.
 - **“Platform” or “network”** — never “product,” “marketplace,” or “labor marketplace.”
 - **“Craft professionals,” “members”** — not “customers” when referring to workers.
 - **Demand-facing vocabulary:** Introduce “craft professionals” first; “workers” may follow in the same employer-facing context. For worker-facing copy, use “you,” the trade, “craft professionals,” or “members” for people who have joined; never generic “workers.” Market-at-large discussion may use “workers.”
@@ -176,7 +176,7 @@ Hover states: each color has a `-hover` variant (e.g., `--color-surface-hover`).
 - **Banned words (brand voice):** Serve, Represent, Proud.
 - **Exception:** “Workforce” and “labor marketplace” are permitted only when addressing the market at large — never to describe Skillit’s own network. Our network is a network. Our people are craft professionals, craft pros, members, contractors, or employers.
 - **Banned words (AI-isms):** delve, tapestry, leverage, utilize, harness, foster, cultivate, realm, landscape, overarching, seamless, robust, dynamic, myriad, testament, beacon.
-- **Note:** `LLM-INSTRUCTIONS.md` carries both — brand-voice banned words (above) and AI-ism banned words (below). `voice/brand-voice.md` carries brand-voice banned words only.
+- **Note:** `LLM-INSTRUCTIONS.md` carries both lists above: brand-voice banned words and AI-ism banned words. `voice/brand-voice.md` carries brand-voice banned words only.
 - **Banned transitions:** “Moreover,” “Furthermore,” “In conclusion,” “It is important to note.”
 - **Lists, links, contractions:** lists open with a lead-in and keep each item to one or two short sentences; link text describes its destination (never “here”); avoid negative contractions (“cannot”, not “can’t”). See `voice/brand-voice.md`.
 - **Banned hype:** “Revolutionize,” “disrupt,” “excited to announce,” “world-class.”

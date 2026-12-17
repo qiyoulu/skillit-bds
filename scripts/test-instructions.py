@@ -177,4 +177,13 @@ listed = set(re.findall(r'^- \[[^\]]+\]\(\./([a-z0-9-]+)\.md\)', component_index
 on_disk = {path.stem for path in components_dir.glob('*.md') if path.name != 'README.md'}
 check(not (on_disk - listed), 'components/README.md is missing: ' + ', '.join(sorted(on_disk - listed)))
 check(not (listed - on_disk), 'components/README.md lists files that do not exist: ' + ', '.join(sorted(listed - on_disk)))
+# Every guide names the latest release, so a reviewer knows which rules a draft was judged against.
+def version_key(name):
+    return tuple(int(n) for n in name.split('.'))
+latest = max((p.stem[1:] for p in (root / 'releases').glob('v*.md')), key=version_key)
+readme = read_text(root / 'README.md')
+check(f'**Version:** v{latest} ' in readme, f'README.md version differs from latest release v{latest}')
+check(f'**Version {latest} ' in human_guide, f'HUMAN-INSTRUCTIONS.md version differs from latest release v{latest}')
+check(f'**Version {latest} ' in human, f'docs/design-reference.md version differs from latest release v{latest}')
+check(f'**Release status:** v{latest}.' in human, f'docs/design-reference.md release status differs from latest release v{latest}')
 print(json.dumps({'status': 'PASS', 'checks': checks, 'repo': str(root)}, indent=2))
