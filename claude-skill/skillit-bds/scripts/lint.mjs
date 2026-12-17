@@ -840,7 +840,8 @@ function hueName(h) {
 // Path expansion for external mode
 // =================================================================
 function expandPath(p) {
-  const full = resolve(repo, p);
+  // Paths are relative to where the command runs; repository-relative paths still work.
+  const full = existsSync(resolve(p)) ? resolve(p) : resolve(repo, p);
   if (!existsSync(full)) {
     report({ rule: 'path_missing', severity: 'error', scope: p, message: 'path does not exist' });
     return [];

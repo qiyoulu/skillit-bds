@@ -14,6 +14,7 @@
 - **Register checks** (`scripts/lint.mjs`): exception IDs are unique and point at real rules; channel files cannot turn off brand words or unsourced figures internally.
 
 - **Claude skill** (`skill/SKILL.md`, `scripts/build-skill.mjs`): builds `dist/skillit-bds-<version>.zip` from the repository. The skill reads the core rules, loads only the files for the task, uses the real logo and icon files, runs the linter on its draft, and says what it could not check.
+- **Built skill in the repository** (`claude-skill/skillit-bds/`): people who download the repository zip this folder and upload it, without building anything. A test fails if it is out of date. The README explains both install routes: the ZIP from design, or the downloaded repository.
 - **Task router** (`LLM-INSTRUCTIONS.md`): a table at the top says which files to read and which check to run for copy, Hire UI, skillit.com, email, slides and print, charts, and icons or logos.
 
 ## Changed

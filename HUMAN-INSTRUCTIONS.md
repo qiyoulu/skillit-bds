@@ -68,7 +68,7 @@ Make the most important thing the biggest. Keep the logo, headings and buttons l
 - Keep the rounded cards and fully rounded buttons.
 
 **Don't**
-- Add divider lines, lines under headings, table gridlines or shadows. The only shadow is under menus and dropdowns that float over the page.
+- Add divider lines, lines under headings, table gridlines or shadows. The only shadow is under menus, dropdowns and action bars that float over the page.
 - Fill space with shapes, blobs or illustrations.
 - Center text, including titles and buttons. Two small exceptions: an empty screen with only a message, and notes from Skillit in a chat.
 
@@ -80,7 +80,7 @@ Chart lines and underlined links are fine. They do a job; they aren't decoration
 |---|---|
 | Canvas, warm off-white | Page background |
 | Plaster, white | Cards and separate areas |
-| Iron, dark gray-blue | Text. Also dark sections, dark decks, tooltips and the footer |
+| Iron, the dark ink color | Text. Also dark sections, dark decks, tooltips and the footer |
 | Traffic Cone, orange | The main action, selected choices, and the outline that shows where you are on a form |
 | Peach, pale orange | A selected card |
 | Toolbox, red | Errors and actions that delete something |

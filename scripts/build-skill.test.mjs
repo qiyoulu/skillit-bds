@@ -42,3 +42,12 @@ test('the committed claude-skill folder matches a fresh build', () => {
   const extra = [...committed.keys()].filter((path) => !fresh.has(path));
   assert.deepEqual({ stale, extra }, { stale: [], extra: [] }, 'run node scripts/build-skill.mjs and commit claude-skill/');
 });
+
+test('the built linter finds a draft by a path relative to where it runs', () => {
+  const out = mkdtempSync(join(tmpdir(), 'bds-skill-cwd-'));
+  assert.equal(spawnSync(process.execPath, [join(repo, 'scripts/build-skill.mjs'), out]).status, 0);
+  writeFileSync(join(out, 'draft.md'), 'We built a seamless platform!\n');
+  const lint = spawnSync(process.execPath, [join(out, 'skillit-bds/scripts/lint.mjs'), '--copy', 'draft.md'], { encoding: 'utf8', cwd: out });
+  assert.doesNotMatch(lint.stdout, /path_missing/);
+  assert.match(lint.stdout, /BAN-AI-11/);
+});
