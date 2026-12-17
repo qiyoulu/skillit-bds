@@ -128,10 +128,11 @@ The text field for a conversation, such as a message thread or an AI chat. It fo
 
 | Property | Value |
 |---|---|
-| Field | Pill (`--radius-pill`), Plaster on Canvas, 16px left padding, 4px top, right and bottom padding |
+| Field | Plaster on Canvas, 24px corners (`calc(var(--space-12) / 2)`, half its 48px one-line height), 16px left padding, 4px top, right and bottom padding |
 | Text | Text-1x, Iron; placeholder `--color-foreground-hover`. The pill grows to more lines as people type. |
 | Send button | 40px Traffic Cone circle, 24px Iron `arrow-up` icon, no visible text, inset 4px from the right end |
 
+- **Corners stay 24px as it grows.** At one line the field is 48px tall, so 24px corners make it a pill, matching the search field. As people type more lines it becomes a rounded rectangle instead of stretching into a capsule. The send circle's 20px radius, inset 4px, stays concentric with that corner (24 − 4 = 20). The send button sits at the bottom right, so it stays next to the last line.
 - **Button name.** A real button named "Send" (`aria-label`), icon decorative.
 - **The send arrow is the button, not an arrow added after a label.** Do not write "Send →" or "Send ↑".
 - **Enter sends; Shift+Enter adds a line.** On mobile the keyboard's return key adds a line, and the button sends.

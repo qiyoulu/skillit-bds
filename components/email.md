@@ -46,6 +46,8 @@ For emails about a change to someone's account, such as a new sign-in email or p
 - **Footer:** add "Skillit never asks for your password by email." between the reason line and the copyright.
 - **Logo:** the product's lockup (SKILLIT Hire for Hire accounts), as in `tokens/docs/logo.md`.
 
+**Why:** in a study of security notifications, people rated location, time and device about equally helpful for deciding "was this me?", and the authors recommend separate steps for real and suspicious activity that go beyond a password change ([arXiv](https://arxiv.org/html/2212.07316v6)). OWASP's guidance on changing a registered email address gives both the old and the new address a way to report the change and reach help ([OWASP](https://community.owasp.org/pages/controls/Changing_Registered_Email_Address_For_An_Account.html)). Security-email guides list device, browser and IP as standard details ([MailChannels](https://blog.mailchannels.com/security-notifications-alerts-account-activity-emails/)).
+
 ## Hero stat
 Display statistics use the 8x typography tier: 128px, weight 700, line-height 0.8, tracking -7.68px, Traffic Cone (`--color-primary`). Unit glyphs (%, hrs) scale down proportionally (64px, tracking -3.84px). Full-width is not possible inside the 600px column; 128px is the maximum.
 ```html
