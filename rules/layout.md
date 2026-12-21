@@ -50,6 +50,7 @@ Color roles are scoped by function, not by whether an element is generally calle
 - Max-width `1200px` (`--max-width-app`); collapse to a single column on small viewports.
 - Header and body share the marketing content contract: side padding is `--space-gutter` (16px to 512px, 32px at 768px); the centered 1200px usable content width is reached at 1264px. Use `box-sizing: border-box`.
 - All interactive elements respect a minimum touch target of `40px`.
+- **Optional asks in onboarding** (a partner offer, a permission, a setting) come after the required steps, once, with a way to say not now. They never come back later in the same flow; offer them again in context, such as a dashboard card.
 ---
 ## Visual minimalism rules
 These are hard constraints derived from the core brand direction. They apply to every generated layout.
@@ -76,7 +77,7 @@ These are hard constraints derived from the core brand direction. They apply to 
 - Background: Canvas (`--color-background`).
 - Worker portrait (isolated, hard-edge) placed right or center.
 - Headline: `--text-8x` or `--text-4x`, Iron, sentence-case.
-- Single Traffic Cone CTA button beneath headline.
+- Single Traffic Cone CTA button beneath headline. No decline or second answer in the hero; those wait for the answer section at the end.
 - No secondary CTA below the fold.
 ### Content section
 - Two-column (text left, image right) or full-width text.
@@ -89,11 +90,17 @@ These are hard constraints derived from the core brand direction. They apply to 
 - Stats: `--text-8x`, Iron; Traffic Cone marks only the single focal stat per section (the documented display contrast exception applies).
 - Stat labels: `--text-1x`, Iron.
 - Background: Canvas ground or Plaster cards by default. Iron is also permitted for dark sections, dark-theme decks, floating menus and tooltips, the footer band (web and email), modal backdrops and photographic overlays.
+### Questions section
+- Common questions as a collapsed list, placed near the end of the page and before the closing CTA. Use `<details>` and `<summary>`, so each question opens in place without a script.
+- Each question is a full sentence a worker would ask ("Does it cost anything?"); each answer is one to three sentences. Collapsed questions answer doubts without adding reading to the page.
+- One Plaster card holds the list. Rows separate with spacing, never with rules.
 ### CTA / sign-up section
 - Flush-left text and CTA, maximum `600px` wide; the outer container may sit in the centered content grid.
 - One headline, one subline, one button.
 - Background: Canvas or Plaster, never a full Iron panel.
 - Button: Traffic Cone background, Iron text.
+- The page's main action appears twice: once in the hero and once here. On an opt-in page this section also holds the other answers: a Tonal decline beside the primary (primary on the right, see `components/buttons.md`) and at most one text link.
+- **Consent sits with the button it covers.** When a button starts calls, texts or data sharing, its consent line sits directly above it at Text-1x (16px), in every place that button appears. Never move consent into a footnote or below the fold; legal review approves the wording.
 ---
 ## Nav bar
 - Background: Canvas; no texture band.

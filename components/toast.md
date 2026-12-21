@@ -13,8 +13,10 @@ Toast is a **transient feedback message** — it confirms an action, reports an 
 ## Anatomy
 A toast is a horizontal row inside a static feedback panel with 16px corners. Its body is not an action:
 1. **Icon (16px)** — semantic success green, warning yellow, error red, or info blue, independent of message foreground
-2. **Message** — single line, Work Sans `--text-1x`, `--weight-medium`
+2. **Message** — one line, or two at most, Work Sans `--text-1x`, `--weight-medium`. Shorten anything longer.
 3. **Close button (16×16)** — Iron on every type, icon-only, 40×40 hit area
+
+The icon and the close glyph sit at the top, centered on the first line of the message, so they stay put when the message wraps.
 
 Every toast uses a Plaster panel with Iron message text and close control. Only the status icon carries the semantic color; no matching colored panel fill is needed. The static panel uses 16px corners; optional close/link controls are actions. A toast with no action remains feedback; only its close button/link is actionable.
 
@@ -54,7 +56,7 @@ CSS URLs assume a component stylesheet beside `tokens/generated/tokens.css`; see
 ```css
 .toast {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start; /* icon and close stay on the first line when the message wraps */
   gap: var(--space-2); /* 8px */
   padding: var(--space-2) var(--space-4); /* 8px 16px */
   border-radius: var(--radius-sharp); /* static feedback panel, not an action */
@@ -76,6 +78,7 @@ CSS URLs assume a component stylesheet beside `tokens/generated/tokens.css`; see
   width: 16px;
   height: 16px;
   flex: 0 0 16px;
+  margin-block-start: calc((1.4em - 16px) / 2); /* center on the first line (Text-1x leading 1.4) */
   background: var(--toast-icon) center / contain no-repeat; /* preserve semantic ground + white glyph */
 }
 .toast--success { --toast-icon: url('../../assets/icons/check-circle.svg'); }
@@ -85,12 +88,15 @@ CSS URLs assume a component stylesheet beside `tokens/generated/tokens.css`; see
 
 .toast__message {
   flex: 1;
+  line-height: 1.4;
 }
 
 .toast__close {
   display: inline-flex;
   width: 40px;
   height: 40px;
+  margin-block: calc((1.4em - 40px) / 2) 0; /* glyph centered on the first line; hit area overhangs the padding */
+  margin-inline-end: -12px;
   align-items: center;
   justify-content: center;
   background: transparent;
@@ -155,6 +161,8 @@ CSS URLs assume a component stylesheet beside `tokens/generated/tokens.css`; see
 | New feature available | Info |
 | Network request timed out | Error |
 | Profile saved | Success |
+
+**A toast disappears, so it never holds the only copy of something the worker needs later.** A phone number, a date or a timeframe in a toast also appears on the page, for example in a status line.
 
 **Note:** Field-level validation errors are *not* toasts — they live inline under the field. Toasts are for page-level events (save, submit, network, system).
 

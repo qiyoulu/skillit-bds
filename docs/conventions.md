@@ -52,6 +52,23 @@ Each entry gives the convention, how strong the evidence is (research, public de
 - **Convention:** body text runs 50–75 characters per line ([Baymard: line length](https://baymard.com/blog/line-length-readability)). Research. Space between groups is clearly larger than space inside a group, so related items read as one unit ([NN/g: proximity](https://www.nngroup.com/articles/gestalt-proximity/)). Research. Pointer targets are at least 24 × 24px, or spaced so a 24px circle around each doesn't touch the next ([WCAG 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)). Accessibility requirement.
 - **What we do:** the trade page template keeps body text in a 640px card column (about 73 characters at 16px), uses 24px from a section title to its card and 96px (desktop) or 64px (mobile) between sections, and spaces footer link groups further apart than the links inside them. Bullets use real lists with a hanging indent so wrapped lines align with the text, not the bullet.
 
+## Offers and opt-ins
+
+### Offer pages
+- **Convention:** an offer page leads with a short headline, one line of support and a single primary button, shows benefits as a few parallel items, and ends with a collapsed list of questions before the fine print. Common practice, from two large public sites.
+  - Google One's hero has a headline of about eight words, one supporting line and one "Sign up now" button; its questions are an accordion with expand-all controls ([Google One](https://one.google.com/about)).
+  - Apple One's hero has one "Try" button; the questions are an accordion near the end, and footnotes collect in one block above the footer ([Apple One](https://www.apple.com/apple-one/)).
+  - Neither puts a decline button in the hero. Apple repeats its main action about twice; Google about a dozen times.
+- **What we do:** one primary button in the hero, the main action repeated once in the closing answer section with the other answers, and a collapsed Questions section before it (`rules/layout.md`). Consent for calls and texts is the exception to tucking fine print away: it sits above the button it covers.
+
+### Promo cards in an app
+- **Convention:** a promotional banner is one line of offer text with one link or button, and it can be closed. Apple's site-wide offer banner is one line with "Learn more" ([Apple One](https://www.apple.com/apple-one/)).
+- **What we do:** a promo card has a logo, a headline, one button and a close button; other answers live on the page it opens (`components/cards.md`).
+
+### Optional asks in onboarding
+- **Convention:** onboarding should be "fast, fun, and optional"; postpone nonessential setup, and prefer letting people experience the app before asking for purchases ([Apple HIG: Onboarding](https://developer.apple.com/design/human-interface-guidelines/onboarding)). Public design guidance.
+- **What we do:** an optional ask comes after the required steps, once, with Not now, and returns only in context (`rules/layout.md`).
+
 ## Moved into the design system
 - Security emails: see "Why" under "Security and account emails" in `components/email.md`.
 - Pages opened from an email link: see the "Why" in that bullet in `components/navigation.md`.

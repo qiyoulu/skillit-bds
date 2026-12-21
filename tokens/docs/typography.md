@@ -243,7 +243,7 @@ Logical decimal token names remain unchanged in prose. In CSS, escape each decim
 - Maximum line length for body: 70 characters (`max-width: var(--max-width-text)`).
 ### Variable Font & Optical Balancing
 Work Sans is implemented as a variable font (`wght@100..900`).
-- **Optical Balancing:** If text must appear on a non-Skillit dark surface, subtract approximately 25 units of font weight to account for halation. Skillit layout surfaces remain Canvas or Plaster. Adjust by eye; this is a heuristic, not a fixed rule.
+- **Optical balancing:** Light text on Iron, such as the footer band, or on any other dark surface reads heavier than it is (halation). Subtract about 25 units of font weight: 375, 475, 575 and 675 (`--weight-regular-dark` to `--weight-bold-dark`). Adjust by eye; this is a heuristic, not a fixed rule.
 - **Micro-interactions:** Use CSS transitions on the `font-weight` axis (e.g., `400` to `600`) for fluid hover states on navigation links and buttons, rather than abrupt jumps.
 ### Text-0.75x weights
 - **400:** metadata, chart references and footnotes, and captions.

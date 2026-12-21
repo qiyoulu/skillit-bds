@@ -59,6 +59,13 @@ Feature cards (quote cards, author blocks, standalone panels) use generous paddi
 }
 ```
 
+## Promo card (app)
+A card that offers something optional inside the app, such as a partner program or a new feature.
+- **Content:** a logo or icon, a headline, and one primary button. Leave out body text when the page the button opens explains the offer.
+- **Dismiss:** a close button (×) at the top right, 40px target, `aria-label` naming what it closes. Close means not now: the card hides, and the product decides when it may return.
+- **Other answers** (already done, never) live on the page the button opens, not on the card.
+- **After the worker acts,** the card shrinks to a one-line status with a success icon and a link to the details, or disappears.
+
 ## List card
 Cards that repeat in a grid or list (job listings, search results, resource lists) use `--space-4` (1rem, 16px) padding on every side, at every size. Repeated, scannable cards read better dense. The generous 32px stays with feature cards.
 
