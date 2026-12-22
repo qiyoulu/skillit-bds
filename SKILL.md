@@ -1,9 +1,9 @@
 ---
 name: skillit-bds
-description: Skillit's brand design system (v1.15). Use for anything made for Skillit or Skillit Hire, including copy, emails, ads, LinkedIn posts, slides, documents, print, charts, icons, logo use, skillit.com pages and Hire UI, and for checking a draft against Skillit's brand rules.
+description: Skillit's brand design system (v1.16). Use for anything made for Skillit or Skillit Hire, including copy, emails, ads, LinkedIn posts, slides, documents, print, charts, icons, logo use, skillit.com pages and Hire UI, and for checking a draft against Skillit's brand rules.
 ---
 
-# Skillit brand design system (v1.15)
+# Skillit brand design system (v1.16)
 
 1. **Read `LLM-INSTRUCTIONS.md` first.** It holds the hard bans, the voice rules and a table that says which other files to read for the task. Load only those files.
 2. **Ask what you are making if it is unclear,** and for copy, which channel: website, ads-search, linkedin, email-marketing, email-product, press, sales-deck or internal.

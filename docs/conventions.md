@@ -80,6 +80,34 @@ Each entry gives the convention, how strong the evidence is (research, public de
 - **Progress bars:** a steady bar did not significantly reduce drop-off across web survey experiments ([Villar, Callegaro and Yang, 2013](https://core.ac.uk/download/42630452.pdf)). Research. The count is the useful part; the bar supports it.
 - **What we do:** `rules/layout.md` › Question screens and `components/progress.md` › Counted questions.
 
+### Saving and resuming
+- **Convention:** a "Save and complete later" link sits under the main button ([GOV.UK One Login](https://sign-in.service.gov.uk/documentation/design-recommendations/save-progress)). Public design system.
+- **What we do:** proposed, waiting for a product decision on whether a worker can pause an assessment. If yes: save each answer on Continue, put "Save and come back later" under it, and let the worker resume where they stopped. Switching tabs, taking a call or losing connection would never submit the test.
+
+## Checked against Apple and Google (December 2026)
+Material 3's own site did not load, so Google's side comes from its Android help and Flutter docs.
+
+### Toast timing
+- **Convention:** Apple advises against interface elements that close on a timer and prefers an explicit action ([Apple HIG: Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility)). Since Flutter 3.38, a snackbar with an action stays until dismissed by default, to match Material 3 ([Flutter](https://docs.flutter.dev/release/breaking-changes/snackbar-with-action-behavior-update)). Public design guidance.
+- **What we do:** success and info close after 5 seconds; errors, warnings and anything with a link stay (`components/toast.md`).
+
+### Touch target size
+- **Convention:** Apple's default control size on iPhone is 44pt, with a 28pt minimum ([Apple HIG: Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility)). Google suggests 48dp with at least 8dp between targets ([Android accessibility help](https://support.google.com/accessibility/android/answer/7101858?hl=en)). Public design guidance.
+- **What we do:** 40px controls with a 44px hit area on touch screens (`rules/accessibility.md`). 48px hit areas would touch each other at our 8px minimum gap.
+
+### Higher contrast
+- **Convention:** an app whose default colors miss the contrast minimum should at least offer a higher-contrast set when Increase Contrast is on ([Apple HIG: Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility)). Public design guidance.
+- **What we do:** the accessible color set switches on with `prefers-contrast: more` (`rules/accessibility.md`).
+
+### Closing and deleting
+- **Convention:** confirm before a swipe closes a sheet with unsaved changes, and show one sheet at a time ([Apple HIG: Sheets](https://developer.apple.com/design/human-interface-guidelines/sheets)). Skip the alert for common actions that can be undone; otherwise name the button after the action and include Cancel ([Apple HIG: Alerts](https://developer.apple.com/design/human-interface-guidelines/alerts)). Public design guidance.
+- **What we do:** `components/modal.md` › Unsaved input and Delete confirmation.
+
+### Data entry
+- **Convention:** match the keyboard to the content ([Apple HIG: Virtual keyboards](https://developer.apple.com/design/human-interface-guidelines/virtual-keyboards)) and offer choices instead of typing where possible ([Apple HIG: Entering data](https://developer.apple.com/design/human-interface-guidelines/entering-data)). Public design guidance.
+- **What we do:** `components/forms.md` › Keyboard and autofill.
+- **Where we differ:** Apple makes Next available only after the required data is entered. Ours stays enabled and says what is missing (`components/states.md`).
+
 ## Moved into the design system
 - Security emails: see "Why" under "Security and account emails" in `components/email.md`.
 - Pages opened from an email link: see the "Why" in that bullet in `components/navigation.md`.

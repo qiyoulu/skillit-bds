@@ -10,8 +10,8 @@
 | Token | Value | Use |
 |---|---|---|
 | `--duration-fast` | 150ms | Color swap, opacity toggle, focus ring |
-| `--duration-medium` | 300ms | Expand/collapse, slide; discrete-step progress is instant |
-| `--duration-slow` | 600ms | Modal open/close, page transition |
+| `--duration-medium` | 300ms | Modal open/close, expand/collapse, slide; discrete-step progress is instant |
+| `--duration-slow` | 600ms | Page transition |
 
 ## Easing
 
@@ -22,7 +22,7 @@
 
 **Why ease-out for enter:** The element starts moving immediately (no hesitation) and decelerates into place. Reads as responsive and confident.
 
-**Why ease-in for exit:** The element starts moving with urgency and decelerates out. Reads as decisive dismissal — it's leaving, not arriving.
+**Why ease-in for exit:** The element starts gently and speeds up as it leaves. Reads as decisive dismissal — it's leaving, not arriving.
 
 ## CSS pattern
 ```css

@@ -1,5 +1,5 @@
 # Skillit brand guide
-**Version:** v1.15 · **Last updated:** 2026-12-17 · [Release notes](./releases/v1.15.md)
+**Version:** v1.16 · **Last updated:** 2026-12-22 · [Release notes](./releases/v1.16.md)
 
 Use these files when you write, present, design, or build something for Skillit.
 
@@ -18,7 +18,7 @@ Use these files when you write, present, design, or build something for Skillit.
 
 Claude already has these rules through Skillit's organization skill, so most people do not need to install anything. Just ask: Claude uses the rules for Skillit work. Say what you are making and where it is going, for example "a LinkedIn post about our Dallas hiring event". Review the result before you share it; Claude cannot approve a claim or replace a brand review.
 
-To check the version, ask Claude "Which version of the Skillit brand system are you using?" If it is older than this README (v1.15), tell design.
+To check the version, ask Claude "Which version of the Skillit brand system are you using?" If it is older than this README (v1.16), tell design.
 
 **Test a change (design and engineering)**
 
@@ -115,7 +115,7 @@ The linter fails on an exception that is not registered, covers a different rule
 
 The repository is the skill. `SKILL.md` sits at the top, and `.gitattributes` decides what GitHub's **Download ZIP** carries, so a merge to `main` is the release. When you add a file Claude does not need, mark it `export-ignore` in `.gitattributes`. `scripts/build-skill.test.mjs` fails if the ZIP would pass Claude's 200-file upload limit or if `SKILL.md` and this README name different versions.
 
-To send a change before it is merged, run `node scripts/build-skill.mjs`. It writes `dist/skillit-bds-v1.15.zip` from your working copy. Say the version when you send it.
+To send a change before it is merged, run `node scripts/build-skill.mjs`. It writes `dist/skillit-bds-v1.16.zip` from your working copy. Say the version when you send it.
 
 ### Verification
 

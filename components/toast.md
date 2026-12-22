@@ -5,7 +5,7 @@
 - Use sentence case for authored labels, buttons, and UI text; preserve acronyms, proper nouns, user-entered capitalization, and verbatim quoted content. The fixed wordmark is an asset exception.
 - **Paired padding:** Button-like controls use the canonical `--padding-*x` token matching their text tier in `rem`: Text-1x = 8px / 16px, Text-1.5x = 12px / 24px, Text-2x = 16px / 32px at a 16px root. Text-0.75x = 6px / 12px, the same half-size / full-size ratio. See `tokens/docs/spacing.md`; do not derive local `em` padding or use unapproved type sizes. Outlook email may use an explicit approved pixel fallback matching the chosen canonical pair.
 - Every interactive element needs a visible focus state: 2px solid Traffic Cone (`--color-primary`), 2px offset. On Canvas this is a documented contrast failure (2.6958:1); on Plaster it narrowly meets 3:1 (3.0177:1). Keep Orange in authored contexts, preserve native and forced-colors focus, and verify the actual adjacent surface; see `rules/accessibility.md`.
-- Touch targets minimum 40px in both dimensions (app).
+- Touch targets: at least 44px on touch screens and 40px with a mouse, in both dimensions (app). The hit area grows, not the control; see `rules/accessibility.md`.
 
 ## Principle
 Toast is a **transient feedback message** — it confirms an action, reports an error, or warns about a consequence. It is not interactive beyond an optional close button and an optional action link. The worker can continue working while a toast is visible.
@@ -14,7 +14,7 @@ Toast is a **transient feedback message** — it confirms an action, reports an 
 A toast is a horizontal row inside a static feedback panel with 16px corners. Its body is not an action:
 1. **Icon (16px)** — semantic success green, warning yellow, error red, or info blue, independent of message foreground
 2. **Message** — one line, or two at most, Work Sans `--text-1x`, `--weight-medium`. Shorten anything longer.
-3. **Close button (16×16)** — Iron on every type, icon-only, 40×40 hit area
+3. **Close button (40×40, 16px glyph)** — Iron on every type, icon-only
 
 The icon and the close glyph sit at the top, centered on the first line of the message, so they stay put when the message wraps.
 
@@ -25,7 +25,7 @@ Every toast uses a Plaster panel with Iron message text and close control. Only 
 - **Desktop (≥ 768px):** top-right, 360px max-width, 16px from viewport edge
 
 ## Stacking
-Multiple toasts stack vertically — newest at the bottom (mobile) or top (desktop). Maximum 3 visible; older ones dismiss when the queue exceeds 3.
+Multiple toasts stack vertically — newest at the bottom (mobile) or top (desktop). Maximum 3 visible. When a fourth arrives, the oldest timed toast leaves first. A toast that stays until closed is never pushed out; if all three are waiting, the next one waits its turn.
 
 ## Types
 
@@ -41,9 +41,14 @@ Multiple toasts stack vertically — newest at the bottom (mobile) or top (deskt
 **Known contrast limitation:** Hard Hat on Plaster is 1.8229:1, below 3:1. An essential warning glyph therefore fails WCAG 1.4.11; if the visible message fully conveys the warning independently, the redundant glyph is not required for understanding, but its ratio still is not a contrast pass. `aria-hidden` alone does not establish redundancy. Retain the triangle and explicit warning message, do not invent a darker yellow, and assess the actual usage. Iron body text on Plaster is 13.7135:1. Orange focus on Plaster is 3.0177:1; check the actual adjacent surface, since Orange on Canvas remains below 3:1.
 
 ## Timing
-- **Auto-dismiss:** 5 seconds after appearing
-- **Close button:** pauses the timer, then dismisses on click
-- **Hover:** pauses auto-dismiss timer (worker is reading it)
+| Toast | How it closes |
+|---|---|
+| Success or info, message only | After 5 seconds, or with the close button |
+| Error or warning | Stays until closed |
+| Any type with a link or action, such as Undo | Stays until closed or the action is used |
+
+- **Hover or keyboard focus** pauses the 5 seconds; they start again when the pointer or focus leaves.
+- **Solved by itself:** when the problem goes away, such as the connection coming back, remove its toast.
 - **Reduced motion:** no slide-in animation, instant appear
 
 ## Animation
@@ -171,6 +176,9 @@ CSS URLs assume a component stylesheet beside `tokens/generated/tokens.css`; see
 - The close button has `aria-label="Dismiss notification"`
 - The message text is read automatically when the toast appears
 - Auto-dismiss does not require screen reader announcement
+
+## Why success closes itself and errors stay
+A success toast repeats what the page already shows, so nothing is lost when it leaves, and on a phone it covers content above the nav bar. An error or a link needs the worker to do something, so a timer could take it away first. Evidence: `docs/conventions.md` › Toast timing.
 
 ## Examples
 ```html

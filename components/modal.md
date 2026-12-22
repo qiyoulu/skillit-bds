@@ -5,7 +5,7 @@
 - Use sentence case for authored labels, buttons, and UI text; preserve acronyms, proper nouns, user-entered capitalization, and verbatim quoted content. The fixed wordmark is an asset exception.
 - **Paired padding:** Button-like controls use the canonical `--padding-*x` token matching their text tier in `rem`: Text-1x = 8px / 16px, Text-1.5x = 12px / 24px, Text-2x = 16px / 32px at a 16px root. Text-0.75x = 6px / 12px, the same half-size / full-size ratio. See `tokens/docs/spacing.md`; do not derive local `em` padding or use unapproved type sizes. Outlook email may use an explicit approved pixel fallback matching the chosen canonical pair.
 - Every interactive element needs a visible focus state: 2px solid Traffic Cone (`--color-primary`), 2px offset. On Canvas this is a documented contrast failure (2.6958:1); on Plaster it narrowly meets 3:1 (3.0177:1). Keep Orange in authored contexts, preserve native and forced-colors focus, and verify the actual adjacent surface; see `rules/accessibility.md`.
-- Touch targets minimum 40px in both dimensions (app).
+- Touch targets: at least 44px on touch screens and 40px with a mouse, in both dimensions (app). The hit area grows, not the control; see `rules/accessibility.md`.
 
 ## Principle
 A modal is a **focused task surface** — it interrupts the current flow to demand attention or input. The worker must act before returning to the main content. The backdrop signals that the main content is temporarily inaccessible.
@@ -13,7 +13,7 @@ A modal is a **focused task surface** — it interrupts the current flow to dema
 ## Anatomy
 1. **Backdrop** — full viewport overlay, `--color-foreground` at 40% opacity with an 8px background blur
 2. **Panel** — Plaster fill, 16px corners, `max-width: 560px` (full-width mobile)
-3. **Header** — title (`--text-1.5x`, Semibold) + close button (icon-only, 40×40 hit area)
+3. **Header** — title (`--text-1.5x`, Semibold) + close button (icon-only, 40×40)
 4. **Body** — scrollable content area
 5. **Footer** — button row: secondary (Cancel/Back) left, primary (Confirm/Next) right
 
@@ -182,13 +182,27 @@ Iron at 40% plus an 8px blur of the page behind. The panel itself stays solid, n
 - Tab cycles within the modal (does not escape to the page behind)
 - ESC closes the modal
 - Clicking the backdrop closes the modal
+- If the modal holds unsaved input, ESC, the backdrop, the close button, Cancel and swipe all ask first (see Unsaved input)
 - Focus returns to the trigger element when the modal closes
+
+## Unsaved input
+Closing a modal never throws away what someone typed without asking.
+- **Nothing changed:** close right away.
+- **Something changed:** replace the modal's content with the question "Discard your changes?". Do not open a second modal on top.
+- **Buttons:** "Keep editing" (secondary) and "Discard" (destructive, on the right). Focus starts on "Keep editing", which returns to the form with everything still filled in.
+- **After saving:** close without asking.
+
+## Delete confirmation
+- **Can it be undone?** Then don't ask. Delete it and show a toast with an Undo link.
+- **Can't be undone:** ask in a modal. The title names the item, such as "Delete this work history entry?". Add one line only if the consequence isn't obvious.
+- **Buttons:** Cancel (secondary) and the action by name, such as "Delete entry" (destructive, on the right). Never "OK", "Yes" or "No".
+- **Focus starts on Cancel,** so pressing Enter by habit deletes nothing. ESC and the backdrop mean Cancel.
 
 ## When to use
 
 | Use | Example |
 |---|---|
-| Confirm a destructive action | "Delete this work history entry?" |
+| Confirm an action that can't be undone | "Delete this work history entry?" |
 | Collect required input | Add work history, select trade |
 | Display detailed information | Job details, employer profile |
 | Break a complex flow | Multi-step form within onboarding |

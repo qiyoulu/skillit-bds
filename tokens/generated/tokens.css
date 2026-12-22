@@ -180,6 +180,7 @@
   --max-width-app: 1200px;
   --max-width-text: 70ch;
   --touch-target-min: 40px;
+  --touch-target-hit: 44px; /* invisible hit area on touch screens */
   --nav-height: 64px;
   --logo-mark-min: 21px;
   --logo-height: 32px;

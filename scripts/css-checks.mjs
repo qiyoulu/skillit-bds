@@ -51,7 +51,7 @@ export function parseCss(text) {
     else if (c === ']') brackets--;
     else if (!parens && !brackets) {
       if (c === '{') {
-        const block = { selector: clean.slice(start, i).trim(), declarations: [], offset: start, line: lineAt(text, start) };
+        const block = { selector: clean.slice(start, i).trim(), ancestors: stack.map(b => b.selector), declarations: [], offset: start, line: lineAt(text, start) };
         blocks.push(block); stack.push(block); start = i + 1;
       } else if (c === ';') { declaration(i); start = i + 1; }
       else if (c === '}') { declaration(i); stack.pop(); start = i + 1; }
@@ -195,11 +195,17 @@ export function checkReferences(text, blocks, known, scope, report, lineOffset =
   }
 }
 
+// Under prefers-contrast: more, docs may point a color token at its own accessible variant.
+function isContrastSwitch(block, name, value) {
+  const variant = name.endsWith('-hover') ? name.replace(/-hover$/, '-accessible-hover') : `${name}-accessible`;
+  return block.ancestors.some(s => /prefers-contrast:\s*more/.test(s)) && value === `var(${variant})`;
+}
+
 export function compareCanonical(blocks, canonical, scope, rule, report, { required = false, lineOffset = 0 } = {}) {
   const actual = customValues(blocks), expectedValues = new Map([...canonical].map(([name, t]) => [name, t.value]));
   const environment = new Map([...expectedValues, ...actual]);
   for (const [name, expected] of canonical) {
-    const declarations = blocks.flatMap(b => b.declarations).filter(d => d.name === name);
+    const declarations = blocks.flatMap(b => b.declarations.filter(d => d.name === name && !(rule === 'token_doc_drift' && isContrastSwitch(b, name, d.value))));
     if (!declarations.length && required && expected.required !== false) {
       report({ rule, severity: 'error', scope, message: `${name} missing; tokens.json5 expects ${expected.value}`, suggestion: `declare ${name} with its canonical value` });
     }

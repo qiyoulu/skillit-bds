@@ -1,5 +1,5 @@
 # Skillit BDS — instructions for AI agents
-**Version:** v1.15 · **Last updated:** 2026-12-17
+**Version:** v1.16 · **Last updated:** 2026-12-22
 
 These are the rules for anything you make for Skillit: copy, design, slides, documents, code or charts. This file wins when reference files disagree, and `tokens/tokens.json5` wins for token values. People read `HUMAN-INSTRUCTIONS.md`; you read this file and the files the table below points to.
 
@@ -49,7 +49,7 @@ Check every output against these. Each has a stable ID that `lint.mjs` cites whe
 |---|---|---|
 | `--color-background` | Canvas `#F7F1ED` | Default background — all surfaces |
 | `--color-surface` | Plaster `#FFFFFF` | Elevated cards, panels, isolated inputs |
-| `--color-surface-selected` | Peach `#FFE4D6` | Selected card on Plaster, always with the checked checkbox; no change on hover. Tables mark selection with the checkbox only |
+| `--color-surface-selected` | Peach `#FFE4D6` | Selected card on Plaster, always with the checked checkbox or radio; no change on hover. Tables mark selection with the checkbox only |
 | `--color-foreground` | Iron `#232F36` | Default text, functional control boundaries, neutral utility icons, completed progress. No layout dividers. Never `#000000` |
 | `--color-primary` | Traffic Cone `#EF6F1A` | Primary actions, selection controls, and focus; functional repetition allowed. One dominant CTA per section, not one orange element. Charts follow assigned data roles |
 | `--color-link` | Painter’s Tape `#007CA6` | Links (underlined), info text (not underlined), blue info status icons; purposeful data encoding including supply-side maps/charts |
@@ -68,7 +68,7 @@ Every color has a `-hover` token; never use opacity or brightness filters for ho
 - **Selection and focus** use Traffic Cone: checkbox, radio and chip indicators, and a 2px focus ring with a 2px offset. Selected cards turn Peach.
 - **Orange shows priority.** One dominant call to action per section; never decoration.
 - **Surfaces:** Canvas and Plaster, plus Iron for dark sections, decks, tooltips, the footer band, backdrops and photo overlays. Separate content with space, then type, then surface contrast. Never with lines.
-- **Contrast exceptions** are documented in `docs/exceptions.json5` (Painter’s Tape on Canvas, Traffic Cone display text and focus on Canvas, Hard Hat icons, highlight tags). Use them as written; never claim they pass AA, and never darken the palette to fix them. Where AA is required, opt in to the `-accessible` tokens.
+- **Contrast exceptions** are documented in `docs/exceptions.json5` (Painter’s Tape on Canvas, Traffic Cone display text and focus on Canvas, Hard Hat icons, highlight tags). Use them as written; never claim they pass AA, and never darken the palette to fix them. Where AA is required, or under `prefers-contrast: more`, use the `-accessible` tokens.
 - **Humans vs. machines:** Work Sans for human text, JetBrains Mono for machine data only.
 - **Logo:** every external piece carries it. Use the approved SVGs in `assets/logo/`; never retype, redraw or recolor them.
 - Full detail: `docs/ai-reference.md` for tokens, core rules and targets; it lists where every other topic lives.

@@ -135,6 +135,19 @@ test('internal canonical checks catch hover, weight, scalar, doc cycle and Tailw
       writeFileSync(path, original);
     }
   });
+  await t.test('accessible variants may replace color tokens only under prefers-contrast', () => {
+    const dir = join(fixture, 'rules'), path = join(dir, 'contrast-fixture.md');
+    mkdirSync(dir, { recursive: true });
+    const drift = css => {
+      writeFileSync(path, '```css\n' + css + '\n```');
+      return run().findings.some(f => f.rule === 'token_doc_drift' && f.scope?.includes('contrast-fixture'));
+    };
+    const swap = ':root { --color-link: var(--color-link-accessible); --color-link-hover: var(--color-link-accessible-hover); }';
+    assert.equal(drift(`@media (prefers-contrast: more) { ${swap} }`), false);
+    assert.equal(drift(swap), true);
+    assert.equal(drift('@media (prefers-contrast: more) { :root { --color-link: var(--color-primary-accessible); } }'), true);
+    writeFileSync(path, '');
+  });
   await t.test('doc hover self-cycle', () => {
     writeFileSync(join(fixture, 'tokens/docs/color.md'), '```css\n:root { --color-primary-hover: var(--color-primary-hover); }\n```');
     const r = run();

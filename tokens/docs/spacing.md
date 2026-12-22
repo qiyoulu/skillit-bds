@@ -133,6 +133,7 @@ Use the canonical padding token paired with the text tier. Text-0.75x, Text-1x, 
   --max-width-app:     1200px;
   --max-width-text:    70ch;
   --touch-target-min:  40px;
+  --touch-target-hit:  44px;
   --nav-height: 64px;
   --logo-mark-min: 21px;
   --logo-height: 32px;

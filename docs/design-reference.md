@@ -1,9 +1,9 @@
 # Skillit brand design system (BDS)
-**Last updated:** 2026-12-17
+**Last updated:** 2026-12-22
 
-**Version 1.15 · December 2026**
+**Version 1.16 · December 2026**
 
-**Release status:** v1.15. See the [v1.15 release notes](../releases/v1.15.md).
+**Release status:** v1.16. See the [v1.16 release notes](../releases/v1.16.md).
 
 This is the map of the design system for designers and engineers. Each section gives the essentials and links to the file that holds the full rules and exact values. Those files are the source; this page does not repeat them, so it cannot fall out of date with them.
 

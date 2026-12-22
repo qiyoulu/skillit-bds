@@ -5,7 +5,7 @@
 - Use sentence case for authored labels, buttons, and UI text; preserve acronyms, proper nouns, user-entered capitalization, and verbatim quoted content. The fixed wordmark is an asset exception.
 - **Paired padding:** Controls and input fields use the canonical `--padding-*x` token matching their text tier in `rem`: Text-1x = 8px / 16px, Text-1.5x = 12px / 24px, Text-2x = 16px / 32px at a 16px root. Text-0.75x = 6px / 12px, the same half-size / full-size ratio. See `tokens/docs/spacing.md`; do not derive local `em` padding or use unapproved type sizes. Outlook email may use an explicit approved pixel fallback matching the chosen canonical pair.
 - Every interactive element needs a visible focus state: 2px solid Traffic Cone (`--color-primary`), 2px offset. On Canvas this is a documented contrast failure (2.6958:1); on Plaster it narrowly meets 3:1 (3.0177:1). Keep Orange in authored contexts, preserve native and forced-colors focus, and verify the actual adjacent surface; see `rules/accessibility.md`.
-- Touch targets minimum 40px in both dimensions (app).
+- Touch targets: at least 44px on touch screens and 40px with a mouse, in both dimensions (app). The hit area grows, not the control; see `rules/accessibility.md`.
 
 ## Input fields
 Fields are **Plaster on Canvas** — the surface separates them from the ground. State is signaled by a status indicator (drawn icon) plus message text, never by changing the border. Structural borders remain Iron; documented checkbox and chip selection paint is an exception, not input validation paint (see `tokens/docs/color.md`). Corner radius is `0` on input fields — inputs align flush with cards and content grids; container rounding belongs to cards (16px) and button-like controls (pill). Editable inputs remain actionable but use 0px; small selection/status circles are approved geometry exceptions, and the search field is a pill (see Search field below). No drafting line — inputs separate purely through their Plaster surface against the Canvas ground.
@@ -47,6 +47,25 @@ Fields are **Plaster on Canvas** — the surface separates them from the ground.
 **Stacked forms on desktop.** Inputs fill their container — a card or a column in the 12-col grid. The container carries the max-width constraint (e.g., `--max-width-content` or the column span), so the input doesn't stretch to the viewport edge. On mobile, the container is narrow and the input reads as full-width. On desktop, the container caps the input at a readable width.
 
 **Bounded numeric inputs.** Inputs that represent bounded ranges should use the HTML `min`/`max` attributes to enforce bounds. Example: commute distance input uses `min="0" max="100"` (miles). The worker cannot enter a value outside the range — native validation handles it without custom error states.
+
+## Keyboard and autofill
+Set these on every matching field, so phones open the right keyboard and offer saved details.
+
+| Field | Attributes |
+|---|---|
+| Phone | `type="tel" autocomplete="tel"` |
+| Email | `type="email" autocomplete="email"` |
+| Sign-in or text code | `type="text" inputmode="numeric" autocomplete="one-time-code"`, one field, not one per digit |
+| Pay | `inputmode="decimal"` |
+| Years, miles and other whole numbers | `inputmode="numeric"` |
+| ZIP code | `type="text" inputmode="numeric" autocomplete="postal-code"` |
+| First and last name | `autocomplete="given-name"` and `autocomplete="family-name"` |
+| Password | `type="password"` with `autocomplete="current-password"` to sign in, `"new-password"` to create one |
+| Search | `type="search" enterkeyhint="search"` |
+
+- **Autofill is for the person's own details.** When an employer types a worker's phone or email, use `autocomplete="off"`.
+- **Offer choices before typing.** Use a select, chips or suggestions when the answers are known, such as a trade or state.
+- **Keep the field in view.** The field being typed in stays visible above the keyboard, with its label and error.
 
 ## Icon placement beside fields
 When an input field carries an icon — a status indicator, a trailing action, a descriptor — the icon sits on the right side of the field. Text and label stay on the left. The gap between the field and the icon depends on whether the pair hugs.
@@ -109,7 +128,7 @@ A pill field with a round Traffic Cone search button inside its right end, as on
 ```
 
 - **Label.** The field keeps a real `<label>`, visually hidden (the help center uses "Search"); the placeholder describes what is searched ("Search support articles") and is not the label.
-- **Button name.** The button is a real submit button named "Search" (`aria-label` or value text hidden), with the icon decorative. It is a separate 40px target from the field.
+- **Button name.** The button is a real submit button named "Search" (`aria-label` or value text hidden), with the icon decorative. It is a separate target from the field.
 - **Iron on Traffic Cone** is 4.5443:1 for the icon; Plaster field on Canvas separates by surface alone, as other inputs do.
 - **Graphics.** Illustrations that show a search (e.g. the homepage enterprise map) draw this same field at 2×: 96px pill, 48px left inset, 80px button inset 8px, 48px icon.
 
@@ -118,7 +137,7 @@ A panel under a search field that updates as people type. Use it where search fi
 
 - **Panel:** Plaster, 16px corners, 16px padding, directly under the field with an 8px gap, as wide as the field.
 - **Groups:** results grouped by type in a fixed order (for example Candidates, then Pools). Each group has a Text-0.75x bold heading.
-- **Rows:** the item's name in Text-1x bold, with one detail line under it in Text-1x regular (trade and place, or a count). Rows are 40px targets at minimum.
+- **Rows:** the item's name in Text-1x bold, with one detail line under it in Text-1x regular (trade and place, or a count). Rows are at least 44px tall.
 - **Last row:** "See all results for “query”", which runs the full search. Enter does the same.
 - **Keyboard:** Down Arrow moves into the panel, Enter opens the highlighted row, Escape closes the panel and returns focus to the field.
 
@@ -209,6 +228,6 @@ CSS URLs assume a component stylesheet deployed beside `tokens/generated/tokens.
 **Accessibility:** The select gets its accessible name from its associated `<label>`. The CSS pseudo-element is decorative, noninteractive, and absent from the accessibility tree. Screen readers announce the native select’s label and value.
 
 ## Focus and a11y
-- An input with a trailing action icon (search, clear) — the icon is a separate tappable control, not part of the input's touch target. Its own touch target is 40px minimum. Do not let the input's padding absorb the icon's hit area.
+- An input with a trailing action icon (search, clear) — the icon is a separate tappable control, not part of the input's touch target. Its own touch target follows `rules/accessibility.md`. Do not let the input's padding absorb the icon's hit area.
 - An input with a status icon (error, success) — the icon is decorative unless it is also a tappable control that opens help or details. If it is not tappable, `aria-hidden="true"` and the status is conveyed by the accompanying text. If it is tappable, it gets its own label and its own 40px touch target.
 - The input itself is focusable. The icon beside it is not part of the input's focus ring unless the icon is inside the input's form control (which it should not be — keep it as a sibling, not a background layer on the input).

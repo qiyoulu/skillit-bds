@@ -5,7 +5,7 @@
 - Use sentence case for authored labels, buttons, and UI text; preserve acronyms, proper nouns, user-entered capitalization, and verbatim quoted content. The fixed wordmark is an asset exception.
 - **Paired padding:** Button-like controls use the canonical `--padding-*x` token matching their text tier in `rem`: Text-1x = 8px / 16px, Text-1.5x = 12px / 24px, Text-2x = 16px / 32px at a 16px root. Text-0.75x = 6px / 12px, the same half-size / full-size ratio. See `tokens/docs/spacing.md`; do not derive local `em` padding or use unapproved type sizes. Outlook email may use an explicit approved pixel fallback matching the chosen canonical pair.
 - Every interactive element needs a visible focus state: 2px solid Traffic Cone (`--color-primary`), 2px offset. On Canvas this is a documented contrast failure (2.6958:1); on Plaster it narrowly meets 3:1 (3.0177:1). Keep Orange in authored contexts, preserve native and forced-colors focus, and verify the actual adjacent surface; see `rules/accessibility.md`.
-- Touch targets minimum 40px in both dimensions (app).
+- Touch targets: at least 44px on touch screens and 40px with a mouse, in both dimensions (app). The hit area grows, not the control; see `rules/accessibility.md`.
 
 ## Primary navigation
 The primary navigation is a 64px row on Canvas: the 32px logo with 16px above and below. There is no texture band; the row is the whole header.
@@ -63,7 +63,6 @@ On desktop, the full "Skillit" lockup is visible. When the viewport scales down,
   max-width: calc(var(--max-width-content) + 2 * var(--space-gutter));
   margin: 0 auto;
   padding: var(--space-16) var(--space-gutter);
-   border-top: 1px solid var(--color-foreground);
 }
 .mobile-dropdown .nav-link { font-size: var(--text-1\.5x); font-weight: var(--text-1\.5x-weight); }
 .nav-link {
@@ -158,7 +157,7 @@ Bottom navigation between the app's top-level sections, on phones only. Tablets 
 
 Replaces persistent footer navigation on app views currently using a footer with back and next controls. Sits as a fixed bar at the bottom of the mobile viewport, decouples navigation from the page chrome, and lets the footer be removed.
 
-**When to use.** Any app view that needs a discrete back and next affordance — pagination, step flows, detail-to-listing transitions. One bar per screen, both ends optional; hide whichever side has no action.
+**When to use.** Any app view that needs a discrete back and next affordance — pagination, step flows, detail-to-listing transitions. One bar per screen, both ends optional; hide whichever side has no action. Question screens keep only Back here, because their Continue button sits under the answers (`rules/layout.md`).
 
 **Placement.** `position: sticky; bottom: 0` on mobile. Not sticky on tablet and up — disappears at the tablet breakpoint and the surrounding layout takes over. Do not use `position: fixed` unless the bar must stay on screen across a scroll container that owns the viewport (rare).
 
@@ -214,10 +213,6 @@ Replaces persistent footer navigation on app views currently using a footer with
 
 **Next behavior.** The next button advances to the next screen or step in the current flow. The same rule applies: the BDS defines the affordance, not the routing.
 
-**One-sided bars.** If only one direction is available, render a single button on the appropriate side. Do not center a lone button in the bar — keep it to the back side (left) or forward side (right), matching the direction it affects.
-
-**Disabled state.** The forward button is always rendered. On screens where the form is incomplete, the button is present but disabled (`disabled` attribute). The universal disabled rule applies: `opacity: 0.5`, no color change. The worker sees where the button is and what it does — they just can't activate it yet. Do not hide the button entirely.
-
-A disabled navigation control reads as "complete the form to proceed," not "absent." Hiding the button creates a dead-end: the worker doesn't know where it went, why there's no forward path, or what they're supposed to do next.
+**Incomplete forms.** Next is always shown and always enabled. If something is missing, tapping it shows the error beside each field and moves focus to the first one (`components/validation.md`). Never hide it or grey it out: a dead button doesn't say what is missing. The one exception is while the next step is loading (`components/states.md`).
 
 **Focus and a11y.** Both buttons are real links or buttons, not div clicks. They carry an accessible label — "Back" and "Next" by default — and a visible focus ring (2px solid Traffic Cone, 2px offset) per the button and interactive element rules. Keyboard users must be able to reach and activate them.

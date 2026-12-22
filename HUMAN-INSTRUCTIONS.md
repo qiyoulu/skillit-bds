@@ -1,11 +1,11 @@
 # Skillit brand guide
 
-**Version 1.15 · December 2026**
-**Last updated:** 2026-12-17
+**Version 1.16 · December 2026**
+**Last updated:** 2026-12-22
 
 This guide is for anyone making something for Skillit: a deck, an email, a post, a flyer or a web page. It covers the everyday decisions in plain words. You don't need to know the design system's technical side.
 
-**Using Claude?** Add the skillit-bds skill and ask for what you need. Claude follows these rules, checks its own draft and tells you what it couldn't check. Read its draft before you share it.
+**Using Claude?** It already has these rules, so just ask for what you need. Claude follows these rules, checks its own draft and tells you what it couldn't check. Read its draft before you share it.
 
 ## The rules in one minute
 

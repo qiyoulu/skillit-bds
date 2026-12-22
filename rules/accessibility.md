@@ -14,7 +14,7 @@ Every output — website, app, social asset, document, generated content — sho
 | ------------------ | ------------------ | ------ | ------------------------- |
 | Iron `#232F36` | Canvas `#F7F1ED` | 12.2506:1 | Pass AAA                  |
 | Iron `#232F36` | Plaster `#FFFFFF`  | 13.7135:1 | Pass AAA                  |
-| Canvas `#F7F1ED` | Iron `#232F36` | 12.2506:1 | Pass AAA on functional backdrops/overlays only                  |
+| Canvas `#F7F1ED` | Iron `#232F36` | 12.2506:1 | Pass AAA                  |
 | Canvas `#F7F1ED` | Traffic Cone `#EF6F1A`     | 2.6958:1 | Fail — not permitted at any size          |
 | Iron `#232F36` | Traffic Cone `#EF6F1A`     | 4.5443:1 | Pass AA                                   |
 | Iron `#232F36` | Hard Hat `#FEB11C` | 7.5227:1  | Pass AAA                  |
@@ -30,10 +30,31 @@ Every output — website, app, social asset, document, generated content — sho
 | Bottle Glass `#33663D`   | Toolbox `#C8102E`  | 1.1482:1 | Fails — red/green together banned entirely. Near-identical luminance: invisible to deuteranopes and in greyscale. |
 | Iron `#232F36` | Bottle Glass `#33663D`   | 2.0300:1 | Fails AA — never use Iron text on Bottle Glass; use Canvas          |
 ---
-**Brand exceptions:** Painter’s Tape on Canvas is 4.2312:1, below 4.5:1 for normal text. The brand palette is unchanged. Inline links use Painter’s Tape and focus rings use Traffic Cone on every surface and in every product, including Canvas, where they fall below AA (4.2312:1 and 2.6958:1); these are documented brand exceptions. The accessible variants in `tokens/docs/color.md` (`--color-link-accessible`, `--color-primary-accessible` and `--color-warning-accessible`) are reserved for a future accessible mode; do not use them in the default theme. Where an action on Canvas must read clearly, use a button rather than an inline link. Traffic Cone display text on Canvas is the existing documented brand exception, never a WCAG pass. Contrast ratios do not authorize Iron layout backgrounds; only functional backdrops/overlays are exempt.
+**Brand exceptions:** Painter’s Tape on Canvas is 4.2312:1, below 4.5:1 for normal text. The brand palette is unchanged. Inline links use Painter’s Tape and focus rings use Traffic Cone on every surface and in every product, including Canvas, where they fall below AA (4.2312:1 and 2.6958:1); these are documented brand exceptions. The accessible variants in `tokens/docs/color.md` (`--color-link-accessible`, `--color-primary-accessible` and `--color-warning-accessible`) are for contexts that require AA and for people who ask their device for more contrast (see Higher contrast on request); do not use them in the default theme. Where an action on Canvas must read clearly, use a button rather than an inline link. Traffic Cone display text on Canvas is the existing documented brand exception, never a WCAG pass. Iron is a surface only where `rules/layout.md` allows it, whatever the contrast ratio.
 
 Large-text thresholds are points: 18pt regular = 24 CSS px; 14pt bold ≈ 18.67 CSS px. Smaller text requires 4.5:1.
 
+## Higher contrast on request
+When someone turns on more contrast on their device, web pages see `prefers-contrast: more`. Switch the whole page to the accessible set in `tokens/docs/color.md`. Everyone else keeps the brand colors.
+- **Links and info text:** `--color-link-accessible`.
+- **Focus rings on Canvas and Plaster:** `--color-primary-accessible`. Rings on dark surfaces stay Traffic Cone.
+- **Orange display text:** `--color-primary-accessible`.
+- **Warning icons:** `--color-warning-accessible`, for inline SVGs. An icon loaded as an image keeps its yellow, so its message must carry the warning.
+- **No change:** buttons, selection fills and the logo. Button text already passes AA. Charts that color marks with `--color-link` keep Painter's Tape: set `--color-link: #007CA6` on the chart.
+
+```css
+/* Load after component styles. */
+@media (prefers-contrast: more) and (forced-colors: none) {
+  :root {
+    --color-link: var(--color-link-accessible);
+    --color-link-hover: var(--color-link-accessible-hover);
+  }
+  :focus-visible:not(.non-skillit-dark *) {
+    outline-color: var(--color-primary-accessible) !important; /* component rules set the ring color directly */
+  }
+  .validation-icon--warning { color: var(--color-warning-accessible); }
+}
+```
 ## Color blindness rules
 Approximately 8% of men and 0.5% of women have red-green color blindness (deuteranopia/protanopia). These rules are non-negotiable:
 1. **Never use color as the only signal.** Every status state should use a familiar icon, semantic color, and clear text label. Never rely on shape or color alone.
@@ -53,11 +74,32 @@ Semantic status icons use the corresponding green, yellow, red, or blue host pai
 **Warning glyph limitation:** Hard Hat (`#FEB11C`) on Plaster (`#FFFFFF`) is 1.8229:1, below the 3:1 graphical contrast target; on Canvas it is 1.6285:1. If the warning glyph is essential to understanding the state, this fails WCAG 1.4.11. If the visible label or message fully conveys the same information without the glyph, the redundant graphic is not required for understanding under that criterion. A label does not improve the ratio, and `aria-hidden="true"` alone does not establish nonessentialness. Keep the supplied triangle and explicit warning label, assess actual use, and do not describe this paint as AA-compliant or invent a darker yellow. Warning message text stays Iron; yellow body text on light surfaces remains prohibited.
 
 ## Touch target rules (mobile / app)
-- Minimum touch target size: `40px × 40px`.
+- **Touch screens:** every target is at least `44px × 44px` (`--touch-target-hit`). **With a mouse:** at least `40px × 40px` (`--touch-target-min`).
+- Controls keep their size. A 40px control gets the extra 4px as an invisible hit area, 2px on each side.
+- Hit areas never overlap, so neighboring controls stay at least 8px apart.
+- A text field's label focuses it, so the field itself may stay 40px tall.
 - This applies to all interactive elements: buttons, links, checkboxes, radio inputs, nav items.
 - The visible element may be smaller, but the clickable/tappable area should meet the minimum.
-- **Desktop with a mouse:** dense app screens (tables, toolbars, card actions) may use 32px buttons and chips. That still clears WCAG 2.5.8 (24px). Any layout that can be used by touch, mobile and tablet included, keeps 40px.
+- **Desktop with a mouse:** dense app screens (tables, toolbars, card actions) may use 32px buttons and chips. That still clears WCAG 2.5.8 (24px). Any layout that can be used by touch, mobile and tablet included, keeps the touch size.
 - On the worker app specifically: assume fat fingers, gloves, and direct sunlight. When in doubt, go larger.
+
+```css
+/* Add to buttons, icon buttons, chips and checkbox rows. Not for inputs, which cannot hold a pseudo-element. */
+@media (any-pointer: coarse) {
+  .touch-target { position: relative; }
+  .touch-target::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    min-width: var(--touch-target-hit);   /* 44px */
+    min-height: var(--touch-target-hit);
+    transform: translate(-50%, -50%);
+  }
+}
+```
 ---
 ## Text sizing rules
 - Minimum running copy: `16px` (1rem), held on mobile. Functional labels and metadata may use the separate 12px tier.

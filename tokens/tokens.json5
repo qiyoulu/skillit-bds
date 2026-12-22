@@ -92,7 +92,7 @@
          'link-hover': { $value: 'color-mix(in oklab, var(--color-link-accessible), black 10%)', $type: 'color', $description: "Painter's Tape accessible hover — accessible set only; 5.6626:1 on Canvas, 6.3388:1 on Plaster. Never pair with default link tokens." },
       },
       selected: {
-         'surface': { $value: '#FFE4D6', $type: 'color', $description: 'Peach — selected card or row on Plaster. Carried with the checked Traffic Cone checkbox, never color alone; does not change on hover.' },
+         'surface': { $value: '#FFE4D6', $type: 'color', $description: 'Peach — selected card or row on Plaster. Carried with the checked Traffic Cone checkbox or radio, never color alone; does not change on hover.' },
       },
       hover: {
          'bg': { $value: 'color-mix(in oklab, var(--color-background), black 10%)',
@@ -250,7 +250,8 @@
       'column-min-width': { $value: '326px', $type: 'dimension', $description: 'single grid column minimum width — below this the column content breaks' },
       'max-width-app': { $value: '1200px', $type: 'dimension', $description: 'app (worker-facing) max width — centered; 32px side padding from 768px, so the cap is reached at 1264px' },
       'max-width-text': { $value: '70ch', $type: 'dimension', $description: 'body text column max width — never exceed' },
-      'touch-target-min': { $value: '40px', $type: 'dimension', $description: 'minimum touch target — app and mobile web' },
+      'touch-target-min': { $value: '40px', $type: 'dimension', $description: 'minimum control size, and minimum target with a mouse — app and mobile web' },
+      'touch-target-hit': { $value: '44px', $type: 'dimension', $description: 'minimum hit area on touch screens; extends invisibly past a 40px control' },
       'nav-height': { $value: '64px', $type: 'dimension', $description: 'primary nav bar height' },
       'logo-mark-min': { $value: '21px', $type: 'dimension', $description: 'mark minimum size — below this the negative space closes up' },
       'logo-height': { $value: '32px', $type: 'dimension', $description: 'standard header logo height — lockup and mark use the same height' },
