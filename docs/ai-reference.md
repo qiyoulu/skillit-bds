@@ -68,3 +68,31 @@ These files hold the full rules. Read the one the task needs; they are the sourc
 | Components | [`components/README.md`](../components/README.md) |
 | Accessibility | [`rules/accessibility.md`](../rules/accessibility.md) |
 
+
+
+## Figma paint audit
+
+Run this with the Figma plugin API (for example `use_figma`) on each frame you made or changed, before you hand it over. It lists every solid fill or stroke that is not bound to a color variable. The list must be empty.
+
+```js
+const frame = await figma.getNodeByIdAsync(FRAME_ID);
+const unbound = [];
+for (const node of [frame, ...frame.findAll(() => true)]) {
+  for (const key of ["fills", "strokes"]) {
+    const paints = node[key];
+    if (!Array.isArray(paints)) continue;
+    paints.forEach((paint, i) => {
+      if (paint.type === "SOLID" && paint.visible !== false && !paint.boundVariables?.color) {
+        unbound.push(`${node.name} · ${key}[${i}]`);
+      }
+    });
+  }
+}
+return unbound;
+```
+
+- When you bind a paint with the plugin API, give it the variable's own color too (`setBoundVariableForPaint({ type: "SOLID", color: canvasRgb }, "color", variable)`). A paint bound with a placeholder color such as black can still render that placeholder in screenshots and exports. Check a screenshot after binding.
+- Instances of library components count: an override paint inside an instance is still a finding.
+- Image fills and gradients from approved components (such as `scroll-fade`) are not listed and are not findings.
+- Remove borders and grey divider strokes rather than binding them; the BDS has no layout lines (`HARD-02`).
+- A grey with no BDS token (a placeholder block, muted text) maps to the nearest role: Canvas for a placeholder on Plaster, Iron for text. Never add a grey.

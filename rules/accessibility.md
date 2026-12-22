@@ -104,6 +104,7 @@ Semantic status icons use the corresponding green, yellow, red, or blue host pai
 - Focus should be keyboard-navigable in the correct DOM order.
 - **Skip-to-content link** at the top of every page (visually hidden until focused) so keyboard users bypass repeated navigation.
 - **Never create an inescapable keyboard trap.** Modal dialogs contain Tab and Shift+Tab navigation while open. Move focus inside on open; provide Escape dismissal and a visible keyboard-operable close control; restore focus to the trigger on close.
+- **No single-key shortcuts for the whole page.** A shortcut that is one letter, number or symbol must be possible to turn off or remap, or work only while its own component has focus (WCAG 2.1.4, Level A). Native radios already move with the arrow keys.
 - **Hover is not a state on touch.** Every hover interaction needs a tap equivalent. Icons that function as buttons need a text alternative (`aria-label`).
 ---
 ## Motion rules

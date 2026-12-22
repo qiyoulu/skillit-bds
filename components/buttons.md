@@ -141,7 +141,7 @@ For irreversible actions only. Toolbox background.
 
 ## Button spacing
 Adjacent buttons are `--space-4` (16px) apart, side by side or stacked. The gap protects each 40px touch target from a mistap.
-- **Side by side:** 16px, primary on the right.
+- **Side by side:** 16px. In a left-aligned group, such as page content or a card, the primary comes first, on the left. In a right-aligned group, such as a modal footer, the primary is on the right.
 - **Stacked on mobile:** 16px, primary on top, both full width.
 - **Compact toolbars with Text-0.75x buttons:** `--space-2` (8px).
 - **Never under 8px.**
@@ -175,7 +175,7 @@ The table below uses the trailing case; for a leading icon, mirror it.
 
 ## Radio chip (single-select)
 
-For mutually exclusive choices (trade picker, region picker, language picker when treated as "set language to one"). The chip pill stays Plaster in both states — only the leading 1em circle indicator changes from empty (Traffic Cone outline) to filled (Traffic Cone solid dot). Selection is communicated by the indicator fill, not by changing the pill background. This keeps selected chips visually light and prevents them from competing with primary CTAs.
+For mutually exclusive choices (trade picker, region picker, language picker when treated as "set language to one"). When a question takes the whole screen and its answers may wrap, use answer cards (`cards.md`). The chip pill stays Plaster in both states — only the leading 1em circle indicator changes from empty (Traffic Cone outline) to filled (Traffic Cone solid dot). Selection is communicated by the indicator fill, not by changing the pill background. This keeps selected chips visually light and prevents them from competing with primary CTAs.
 
 **Unselected:**
 ```css

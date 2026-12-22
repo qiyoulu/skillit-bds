@@ -99,9 +99,19 @@ These are hard constraints derived from the core brand direction. They apply to 
 - One headline, one subline, one button.
 - Background: Canvas or Plaster, never a full Iron panel.
 - Button: Traffic Cone background, Iron text.
-- The page's main action appears twice: once in the hero and once here. On an opt-in page this section also holds the other answers: a Tonal decline beside the primary (primary on the right, see `components/buttons.md`) and at most one text link.
+- The page's main action appears twice: once in the hero and once here. On an opt-in page this section also holds the other answers: the primary first, then a secondary decline (on a Plaster card the secondary inverts to Canvas fill, see `components/buttons.md`), then at most one ghost button for a third answer, such as "I'm already a member". Stacked full width on mobile, in one row on desktop. Links in this section edit details, such as a phone number, and sit inline next to what they change.
 - **Consent sits with the button it covers.** When a button starts calls, texts or data sharing, its consent line sits directly above it at Text-1x (16px), in every place that button appears. Never move consent into a footnote or below the fold; legal review approves the wording.
 ---
+### Question screens (app)
+For assessments and other flows that ask one thing at a time.
+- One question per screen, in a flush-left column up to 600px wide.
+- Order: progress, question, answers, Continue, then "Save and come back later" as a link.
+- **Continue sits directly under the answers,** flush left: full width on mobile, fitted to its label on desktop. It stays enabled; with no answer picked, show the error above the answers (`components/states.md`).
+- Picking an answer never moves to the next question by itself.
+- Save each answer on Continue. Never submit a test because the worker switched tabs, took a call or lost connection; let them resume where they stopped.
+- Keep the onboarding header and Back arrow on every question.
+- The result screen leads with the score, says who can see it, and ends with one button back to the app.
+
 ## Nav bar
 - Background: Canvas; no texture band.
 - Logo: left-aligned.

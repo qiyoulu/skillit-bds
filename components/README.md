@@ -6,7 +6,7 @@ One line per component. Open the file for the full rules. Every component uses t
 
 - [badges](./badges.md): Status badges: drawn icon plus label for success, warning, error, and info.
 - [buttons](./buttons.md): Primary, Iron primary, and secondary actions; one dominant CTA per section or audience; pill shape; hug and fill widths.
-- [cards](./cards.md): The standard Plaster card on Canvas: 16px corners, no border or shadow, padding tokens.
+- [cards](./cards.md): The standard Plaster card on Canvas: 16px corners, no border or shadow, padding tokens; also list, promo and answer cards.
 - [chat](./chat.md): Message bubbles and Skillit AI messages in threads.
 - [checkboxes](./checkboxes.md): Checkbox, radio, and chip selection controls; Orange selected state.
 - [email](./email.md): Email layout rules: table-based HTML, Outlook fallbacks, focus and CTA handling.
@@ -17,7 +17,7 @@ One line per component. Open the file for the full rules. Every component uses t
 - [metadata](./metadata.md): Timestamps, IDs, distances, and data strings in JetBrains Mono.
 - [modal](./modal.md): Modal dialogs: a focused task surface that interrupts the flow.
 - [navigation](./navigation.md): Primary navigation and mobile bottom bar.
-- [progress](./progress.md): Progress bar and step indicators; progress fill stays Iron.
+- [progress](./progress.md): Progress bar, named stages and counted questions; progress fill stays Iron.
 - [quote-cards](./quote-cards.md): Quote cards: Plaster container, locked headshot size, attribution weights.
 - [states](./states.md): Empty, loading, error, and overflow states; design every state, not only the happy path.
 - [tables](./tables.md): Tables: alternating Canvas and Plaster rows, no divider rules, 16px clipped container.

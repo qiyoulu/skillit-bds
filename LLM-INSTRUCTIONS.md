@@ -111,7 +111,7 @@ Confirm the target before writing code. skillit.com is Squarespace: custom CSS o
 
 ## 6. Checklist before you hand anything over
 
-1. Styles use BDS variables: no hex, no aliases (`HARD-01`, `HARD-11`).
+1. Styles use BDS variables: no hex, no aliases (`HARD-01`, `HARD-11`). In Figma, every fill, stroke and text color is bound to a Skillit color variable, across the whole frame: parts copied from the live app or another file, mockups of legacy screens and placeholders included, not only the part you changed. Engineering decides what ships; the file shows BDS.
 2. No shadows except `var(--shadow-overlay)` on floating menus, dropdown lists and floating action bars (`HARD-02`).
 3. No centered text, except a standalone message: a lone empty state or a chat system line (`HARD-03`).
 4. Radii are `0px`, 16px, pill or `--radius-field`, each for its kind of element; circular indicators may use `50%` (`HARD-04`).
@@ -127,6 +127,7 @@ Confirm the target before writing code. skillit.com is Squarespace: custom CSS o
 ## 7. Check your work, and say what you could not check
 
 - **Run the linter when you can.** Copy: `node scripts/lint.mjs --copy post.md --channel linkedin`, with the draft's own file and channel. CSS, HTML or SVG: `node scripts/lint.mjs onboarding.css`. Fix what it finds, run it again, and report anything left with its rule ID. If you cannot run code, go through the §6 checklist and say the draft was not linted.
+- **Figma: audit every paint before you hand a frame over.** Run the paint audit in `docs/ai-reference.md` › Figma paint audit on each frame you made or changed. Every unbound solid fill or stroke it lists is a finding, wherever it sits in the frame. Fix each one, run it again, and report the count.
 - **Exceptions:** to keep a breach on purpose, cite an entry in `docs/exceptions.json5` with a `bds-allow` comment. Never invent an exception, and never waive a legal or platform limit (`LAW-*`, `LIMIT-*`).
 - **Gaps:** when no rule covers a decision, say "no rule" instead of stretching a nearby one. Follow well-supported convention, name the source, and suggest an entry for `docs/conventions.md`.
 - **Claims:** flag any figure, customer name or quote you cannot verify. A quote in external copy needs a consent note.

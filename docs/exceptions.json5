@@ -13,5 +13,6 @@
     { id: 'EXC-008', rule: 'A11Y-CONTRAST', applies_to: 'Traffic Cone focus ring on Canvas (LLM-INSTRUCTIONS.md §3)', reason: '2.6958:1, below the 3:1 focus floor. Kept orange by design decision; flagged for review.', since: 'v1.7', requested_by: 'Chiyo', approved_by: 'Chiyo', review_by: '2027-06-30' },
     { id: 'EXC-009', rule: 'A11Y-CONTRAST', applies_to: 'Hard Hat warning icons on Plaster and Canvas (rules/accessibility.md)', reason: '1.8229:1 and 1.6285:1, below the 3:1 graphical floor. Always with the triangle and a text label.', since: 'v1.7', requested_by: 'Chiyo', approved_by: 'Chiyo', review_by: '2027-06-30' },
     { id: 'EXC-010', rule: 'A11Y-CONTRAST', applies_to: 'Traffic Cone highlight tag, one per card (components/badges.md)', reason: '3.0177:1 on Plaster, 2.6958:1 on Canvas. Text-0.75x or Text-1x only.', since: 'v1.10', requested_by: 'Chiyo', approved_by: 'Chiyo', review_by: '2027-06-30' },
+    { id: 'EXC-011', rule: 'HARD-05', applies_to: 'SMS opt-out keywords in consent text: STOP, HELP', reason: 'Carriers require the keyword in capitals; sentence case would break the opt-out instruction.', since: 'v1.15', requested_by: 'Chiyo', approved_by: 'Chiyo', review_by: '2027-06-30' },
   ],
 }

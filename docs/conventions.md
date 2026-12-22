@@ -69,6 +69,17 @@ Each entry gives the convention, how strong the evidence is (research, public de
 - **Convention:** onboarding should be "fast, fun, and optional"; postpone nonessential setup, and prefer letting people experience the app before asking for purchases ([Apple HIG: Onboarding](https://developer.apple.com/design/human-interface-guidelines/onboarding)). Public design guidance.
 - **What we do:** an optional ask comes after the required steps, once, with Not now, and returns only in context (`rules/layout.md`).
 
+## Assessments
+
+### Answer controls on phones
+- **Convention:** keep a visible radio and make it large. Research, small sample: 61 smartphone users aged 59 to 80 on one phone model. Screens with an extra tap fell from 29.7% with 2mm radios to 8.0% with 6mm radios, although the whole row was tappable in every version. Buttons with no radio had 12.2%, not a significant difference from the large radios, but only 5.1% of people preferred them ([Census Bureau, 2017](https://www.census.gov/content/dam/Census/newsroom/press-kits/2017/aapor/touch-options-mobile-surveys.pdf)). Public design systems list answers vertically and make the label tappable ([USWDS radio buttons](https://designsystem.digital.gov/components/radio-buttons/)).
+- **What we do:** answer cards with a 32px radio (`components/cards.md`). That is about 5mm on a phone, a little under the study's 6mm, to stay in proportion with 16px text.
+
+### Question screens
+- **Convention:** one question per page, a left-aligned Continue button, and at most a plain "Question 3 of 9" caption for progress ([GOV.UK question pages](https://design-system.service.gov.uk/patterns/question-pages)). Public design system. GOV.UK puts the back link at the top; ours stays at the bottom to match onboarding.
+- **Progress bars:** a steady bar did not significantly reduce drop-off across web survey experiments ([Villar, Callegaro and Yang, 2013](https://core.ac.uk/download/42630452.pdf)). Research. The count is the useful part; the bar supports it.
+- **What we do:** `rules/layout.md` › Question screens and `components/progress.md` › Counted questions.
+
 ## Moved into the design system
 - Security emails: see "Why" under "Security and account emails" in `components/email.md`.
 - Pages opened from an email link: see the "Why" in that bullet in `components/navigation.md`.

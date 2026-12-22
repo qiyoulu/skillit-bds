@@ -88,3 +88,50 @@ Cards that repeat in a grid or list (job listings, search results, resource list
 }
 ```
 A list card that links takes the `.card-interactive` focus and hover rules above; combine the classes.
+
+## Answer card (single choice)
+One answer to a question that takes the whole screen, such as an assessment question. The worker picks one card, then taps Continue. For short choices inside a form or filter, use a radio chip (`buttons.md`).
+
+- **Card:** a list card. Plaster, 16px corners, 16px padding, 12px from radio to text. Cards stack in one column, 16px apart.
+- **Radio:** 32px, 2px Traffic Cone outline. When picked: Traffic Cone fill with a 12px Iron dot.
+- **Selected card:** Peach (`--color-surface-selected`), always with the filled radio, never color alone.
+- **Text:** Text-1x, and it may wrap. The radio stays vertically centered.
+- **Target:** the whole card is the label, so a tap anywhere on it picks the answer.
+- **Markup:** native radio inputs in a `<fieldset>`. The question is the `<legend>` and the page `<h1>`. Arrow keys move between answers without extra code.
+
+```css
+.card-answer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);                       /* 12px */
+  padding: var(--space-4);                   /* 16px */
+  border-radius: var(--radius-sharp);        /* 16px */
+  background-color: var(--color-surface);    /* Plaster */
+  cursor: pointer;
+}
+.card-answer:hover { background-color: var(--color-surface-hover); }
+.card-answer:has(input:checked),
+.card-answer:has(input:checked):hover { background-color: var(--color-surface-selected); }
+.card-answer:has(input:focus-visible) {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+.card-answer input {
+  appearance: none;
+  flex: 0 0 auto;
+  width: 2rem;                               /* 32px */
+  height: 2rem;
+  margin: 0;
+  border: 2px solid var(--color-primary);
+  border-radius: 50%;
+  outline: none;                             /* the card shows the focus ring */
+}
+.card-answer input:checked {
+  background: radial-gradient(circle, var(--color-foreground) 0 6px, var(--color-primary) 6.5px); /* 12px Iron dot */
+}
+@media (forced-colors: active) {
+  .card-answer input { appearance: auto; }
+}
+```
+
+**Why 32px:** in a Census Bureau phone study, larger radios cut mis-taps even though every row was fully tappable. See `docs/conventions.md` › Assessments.

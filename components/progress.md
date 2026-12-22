@@ -6,7 +6,7 @@
 - Stage names use Work Sans (`--font-primary`). Mono is for machine data only — stage names are human-readable content.
 
 ## When to use
-Multi-step flows (onboarding, application, signup, checkout, profile setup). Use when the steps are discrete, named, and the worker benefits from knowing both *where they are* (bar) and *what they're doing* (stage name). For 2–3 step flows, omit the bar and use only the stage name.
+Multi-step flows (onboarding, application, signup, checkout, profile setup). Use when the steps are discrete, named, and the worker benefits from knowing both *where they are* (bar) and *what they're doing* (stage name). For 2–3 step flows, omit the bar and use only the stage name. For long flows of unnamed questions, use the counted version below.
 
 **Contextual rendering.** The progress indicator renders only during multi-step flows. It does not appear on the homepage, dashboard, or single-action screens. It is a flow-level element, not a site-wide chrome.
 
@@ -73,6 +73,14 @@ The active stage name sits to the right of the bar (desktop) or below (mobile).
 - Single-word names where possible.
 - Sentence case. No ALL CAPS, no title case.
 - The stage name is the *task* the worker is doing — not the screen number or platform label.
+
+## Counted questions
+For an assessment or any long run of questions without stage names.
+- **Label:** "Question 2 of 30", above the bar at the left, Text-1x SemiBold. Show the total only when it is fixed.
+- **Fill:** questions answered divided by the total, so question 2 of 30 fills 1/30. The bar is full only when every question is answered.
+- **Saved status:** when answers save as the worker goes, show "Saved" at the right of the label, Text-1x regular.
+- **One continuous bar,** never a segment per question.
+- **Screen readers:** `aria-valuemin="0"`, `aria-valuenow` is the number answered, `aria-valuemax` is the total, and `aria-valuetext` is the visible label.
 
 ## Reduced motion
 The indicator must work with `prefers-reduced-motion`. The bar fill is instantaneous — no animated transition. Width changes are immediately applied on step change.
