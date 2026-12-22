@@ -10,7 +10,7 @@ One line per component. Open the file for the full rules. Every component uses t
 - [chat](./chat.md): Message bubbles and Skillit AI messages in threads.
 - [checkboxes](./checkboxes.md): Checkbox, radio, and chip selection controls; Orange selected state.
 - [email](./email.md): Email layout rules: table-based HTML, Outlook fallbacks, focus and CTA handling.
-- [footer](./footer.md): Page footer on Canvas: flush-left brand stack and link columns.
+- [footer](./footer.md): Page footer on an Iron band: flush-left brand stack and link columns.
 - [forms](./forms.md): Form inputs: Plaster fields on Canvas, labels, editable-field geometry.
 - [icons](./icons.md): The 24px icon grid, the 129-icon inventory, tinting, and the previous-to-current ID map.
 - [links](./links.md): Text links: Painter's Tape, always underlined.

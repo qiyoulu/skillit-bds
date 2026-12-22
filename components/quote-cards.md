@@ -15,7 +15,7 @@ Headshot size is **locked to the quote tier, not a ratio to the text**. Never sc
 The headshot is `flex: 0 0 auto` at its fixed pixel size (128px). The text container sizes independently. On mobile (< 768px), the headshot drops to 64px.
 
 ## Quote card
-Quotes sit in a Plaster (`--color-surface`) card with 16px corners and standard card padding. The headshot is circular (`border-radius: 50%` on an equal-width/height image), aligned to the top-left of the card. This portrait geometry is an explicit exception, not a new container radius. Quote text uses canonical Text-1.5x (24px, weight 450) at every length. A card without a headshot adds one decorative opening quotation mark (see below). Attribution sits below the quote in Text-1x, Iron: name 600, role/company/location 450. These values come from `tokens/tokens.json5` and its typography documentation.
+Quotes sit in a Plaster (`--color-surface`) card with 16px corners and standard card padding. The headshot is circular (`border-radius: 50%` on an equal-width/height image), aligned to the top-left of the card. This portrait geometry is an explicit exception, not a new container radius. Quote text uses canonical Text-1.5x (24px, weight 450) at every length. A card without a headshot adds one decorative opening quotation mark (see below). Attribution sits below the quote in Text-1x, Iron: name 600, role/company/location 400. These values come from `tokens/tokens.json5` and its typography documentation.
 
 ```css
 .quote-card {

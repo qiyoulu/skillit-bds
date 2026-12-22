@@ -93,7 +93,7 @@ Use the supplied icons without adding a second colored circle behind them. Use f
   content: '';
   width: 100%;
   height: 100%;
-  background: var(--validation-icon) center / contain no-repeat; /* preserve semantic ground + white glyph */
+  background: var(--validation-icon) center / contain no-repeat; /* preserve semantic ground + glyph */
 }
 .validation-badge--error {
   color: var(--color-error);
@@ -154,4 +154,4 @@ Info uses supplied `information-circle.svg` with explicit message text; `questio
 - `assets/icons/exclamation-triangle.svg` — warning triangle
 - `assets/icons/information-circle.svg` — circled i for informational messages
 
-All assets have a 24×24 viewBox, rendered at 16×16px. These status exports have opaque white glyph layers on semantic-colored grounds. External background images preserve them; combined alpha masks would flatten them. Runtime recoloring requires inline per-layer canonical-token styling.
+All assets have a 24×24 viewBox, rendered at 16×16px. These status exports have opaque white glyph layers on semantic-colored grounds, except the warning triangle, whose glyph is Iron. External background images preserve them; combined alpha masks would flatten them. Runtime recoloring requires inline per-layer canonical-token styling.

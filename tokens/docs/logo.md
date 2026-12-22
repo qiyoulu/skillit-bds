@@ -68,6 +68,7 @@ The pattern is a step-and-repeat tessellation of the mark. Because the mark feat
 **Usage rules:**
 - **Placement:** Use as a structural anchor in empty document-header/footer regions, or physical touchpoints (debossing, endpapers). Reserve exclusion zones for the logo, text, controls, and focus rings; permission for header texture is not permission to place it behind navigation UI.
 - **Contrast:** Should be low-contrast, tone-on-tone. Rendering the pattern in **Plaster** (`#FFFFFF`) against a **Canvas** ground is the approved and preferred execution for digital surfaces like the navigation bar.
+- **Files:** `pattern.svg` is a finished 36px-tall band. Repeat it left to right only; stacked, it shows a seam. To fill a taller area, use `pattern-tile.svg` (16 × 20px), which repeats in both directions with no seam.
 - **Scale:** Keep it scaled as a texture. Do not blow it up into a massive hero graphic.
 - **Restrictions:** Never use as a background behind running text or UI components. Never overlay on photography. Tint the supplied pattern’s alpha mask using the host’s approved neutral token; this is an approved texture-rendering treatment, not permission to recolor, redraw, or alter fixed mark/lockup artwork. Use supplied logo variants only; absent variants require approval and an approved export, never consumer reconstruction.
 ---

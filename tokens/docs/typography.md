@@ -39,13 +39,13 @@ Use only the defined tiers and their canonical weights below. Above Text-8x, onl
 
 | Level | Token | px (screen) | rem (web) | pt (print) | Base Weight | Bolded | Line height | Tracking |
 |---|---|---|---|---|---|---|---|---|
-| **Text-8x** | `--text-8x` | 128px | 8rem | 96pt | Bold (700) | 900 | 0.80 | -6% |
-| **Text-6x** | `--text-6x` | 96px | 6rem | 72pt | 650 | **850** | 0.90 | -5% |
-| **Text-4x** | `--text-4x` | 64px | 4rem | 48pt | 600 | 800 | 1.00 | -4% |
-| **Text-3x** | `--text-3x` | 48px | 3rem | 36pt | 550 | **750** | 1.10 | -3% |
-| **Text-2x** | `--text-2x` | 32px | 2rem | 24pt | 500 | 700 | 1.20 | -2% |
-| **Text-1.5x** | `--text-1.5x` | 24px | 1.5rem | 18pt | 450 | **650** | 1.30 | -1% |
-| **Text-1x** | `--text-1x` | 16px | 1rem | 12pt | 400 | 600 | 1.40 | 0% |
+| **Text-8x** | `--text-8x` | 128px | 8rem | 80pt | Bold (700) | 900 | 0.80 | -6% |
+| **Text-6x** | `--text-6x` | 96px | 6rem | 60pt | 650 | **850** | 0.90 | -5% |
+| **Text-4x** | `--text-4x` | 64px | 4rem | 40pt | 600 | 800 | 1.00 | -4% |
+| **Text-3x** | `--text-3x` | 48px | 3rem | 30pt | 550 | **750** | 1.10 | -3% |
+| **Text-2x** | `--text-2x` | 32px | 2rem | 20pt | 500 | 700 | 1.20 | -2% |
+| **Text-1.5x** | `--text-1.5x` | 24px | 1.5rem | 15pt | 450 | **650** | 1.30 | -1% |
+| **Text-1x** | `--text-1x` | 16px | 1rem | 10pt | 400 | 600 | 1.40 | 0% |
 | **Text-0.75x** | `--text-0.75x` | 12px | 0.75rem | 9pt | 400 | 600 | 1.40 | 0% |
 
 ### When to use Text-8x
@@ -58,20 +58,40 @@ For fixed-format layouts only: presentations, print, posters and PDFs. Never for
 
 | Level | Token | px | rem | pt | Base Weight | Bolded | Line height | Tracking |
 |---|---|---|---|---|---|---|---|---|
-| **Text-48x** | `--text-48x` | 768px | 48rem | 576pt | Bold (700) | 900 | 0.80 | -6% |
-| **Text-32x** | `--text-32x` | 512px | 32rem | 384pt | Bold (700) | 900 | 0.80 | -6% |
-| **Text-24x** | `--text-24x` | 384px | 24rem | 288pt | Bold (700) | 900 | 0.80 | -6% |
-| **Text-16x** | `--text-16x` | 256px | 16rem | 192pt | Bold (700) | 900 | 0.80 | -6% |
-| **Text-12x** | `--text-12x` | 192px | 12rem | 144pt | Bold (700) | 900 | 0.80 | -6% |
+| **Text-48x** | `--text-48x` | 768px | 48rem | 480pt | Bold (700) | 900 | 0.80 | -6% |
+| **Text-32x** | `--text-32x` | 512px | 32rem | 320pt | Bold (700) | 900 | 0.80 | -6% |
+| **Text-24x** | `--text-24x` | 384px | 24rem | 240pt | Bold (700) | 900 | 0.80 | -6% |
+| **Text-16x** | `--text-16x` | 256px | 16rem | 160pt | Bold (700) | 900 | 0.80 | -6% |
+| **Text-12x** | `--text-12x` | 192px | 12rem | 120pt | Bold (700) | 900 | 0.80 | -6% |
 
 Use one per slide or page, for the single most important word or number.
 
 ## Sizing print files
-**Points and pixels.** A screen pixel is 1/96 inch and a point is 1/72 inch, so 16px on screen and 12pt on paper are the same physical size. The pt column above is that conversion (×0.75), not a smaller scale. In Figma, set print artboards at **72px per inch**: PDF export maps 1px to 1pt, so the file prints at true size. Don't draw print artboards at 96px per inch to reuse screen sizes directly; the PDF would export a third too large.
+**Points and pixels.** A screen pixel is 1/96 inch and a point is 1/72 inch, so 16px on screen and 12pt on paper are the same physical size. Print uses its own, slightly smaller scale: 10pt body, and every larger tier in proportion to it (Text-2x is 20pt). Paper is sharper and held closer than a screen, so 10pt reads comfortably. In Figma, set print artboards at **72px per inch**: PDF export maps 1px to 1pt, so the file prints at true size. Don't draw print artboards at 96px per inch to reuse screen sizes directly; the PDF would export a third too large.
 
 **Two kinds of print, two ways to size:**
-- **Read at hand distance** (business cards, documents, flyers, one-pagers): use the pt column, entered as px in a 72px-per-inch artboard, so type matches its screen tier in real life. In Figma these are the `print` styles (for example `0.75 print`, 9px). Text-0.75x print (9pt) is the minimum.
+- **Read at hand distance** (business cards, documents, flyers, one-pagers): use the pt column, entered as px in a 72px-per-inch artboard. In Figma these are the `print/` styles (for example `print/1`, 10px). Text-0.75x print (9pt) is the minimum.
 - **Read from a distance** (banners, table covers, posters, signage): size by viewing distance, not by conversion. Allow about 1 inch of letter height per 10 feet; trade-show material is read from 5–15 feet. Use the regular tier styles (including the static tiers) at whatever size meets that, and keep body text at 0.5 inch or larger.
+
+**Print line heights.** Hand-held print sits on a 12pt baseline, so body and headings line up across columns. Weights and tracking stay the same as on screen.
+
+| Tier | Size / line height |
+|---|---|
+| Text-0.75x | 9 / 12pt |
+| Text-1x | 10 / 12pt |
+| Text-1.5x | 15 / 18pt |
+| Text-2x | 20 / 24pt |
+| Text-3x | 30 / 36pt |
+| Text-4x | 40 / 48pt |
+| Text-6x | 60 / 72pt |
+| Text-8x | 80 / 84pt |
+| Text-12x | 120 / 96pt |
+| Text-16x | 160 / 132pt |
+| Text-24x | 240 / 192pt |
+| Text-32x | 320 / 252pt |
+| Text-48x | 480 / 384pt |
+
+Text-1.5x steps by half a line (18pt), so set it in pairs of lines when columns must align.
 
 **Business cards:** 3.5 × 2 in trim. Everything is Text-0.75x print (9pt, 400) with the name bolded (600), matching bylines and quote attributions. Add 0.5–1pt on uncoated stock only if a proof reads weak.
 
@@ -80,7 +100,7 @@ Use one per slide or page, for the single most important word or number.
 ## Small-viewport variants (confirmed against Figma)
 Style names carry a `-s` suffix for small viewports in Figma (e.g., `Text-1s` = Text-1x at small viewports). In CSS, the suffix is `-sm` (e.g., `--text-1x-sm`), matching the breakpoint naming in the spacing tokens.
 
-**Display tiers use the ×0.75 rule** (mobile px = print pt). **Text-1x is the one exception — it is held at 16px.**
+**Display tiers use the ×0.75 rule.** **Text-1x is the one exception — it is held at 16px.**
 
 | Level | Desktop | Mobile | Leading |
 |---|---|---|---|
@@ -94,7 +114,7 @@ Style names carry a `-s` suffix for small viewports in Figma (e.g., `Text-1s` = 
 
 **Why Text-1x does not scale.** Display type has no legibility floor — extreme scale is the brand's point, and ×0.75 serves it. Body copy does have a floor, and every reference system holds it: Material 3 keeps `bodyLarge` at 16sp while adapting display sizes across form factors; Apple keeps Body at 17pt while Large Title shifts. At the previous 12px, Skillit's mobile body sat below Material's `bodyMedium` (14sp), below Apple's Body (17pt), and below Tailwind's `text-base` (16px) — it was a caption size doing a body job. Two concrete consequences drove the change: iOS Safari auto-zooms any form input under 16px, which broke the signup flow; and the audience reads on job sites in direct sun, the same condition that already dictates solid-fill iconography.
 
-The cost is accepted deliberately: mobile px = print pt no longer holds for Text-1x (16px screen, 12pt print). 12pt remains correct for print body regardless of screen size, so the two values are right for their own media. Print parity still holds for every display tier.
+Mobile sizes and print sizes are separate scales. Mobile body stays 16px and print body is 10pt; each is right for its own medium.
 
 Sub-16px text on mobile is not available from the primary scale. Metadata, badges, and captions use the functional UI tokens.
 ---
@@ -152,7 +172,7 @@ Logical decimal token names remain unchanged in prose. In CSS, escape each decim
   --text-8x-weight-bold:   900;
   --text-8x-leading:       0.80;
   --text-8x-tracking:      -0.06em;
-  --text-8x-print:         96pt;
+  --text-8x-print:         80pt;
   --text-8x-sm:            clamp(6rem, 5.17rem + 3.54vw, 8rem);
   /* Text-6x */
   --text-6x:               6rem;
@@ -160,7 +180,7 @@ Logical decimal token names remain unchanged in prose. In CSS, escape each decim
   --text-6x-weight-bold:   850;
   --text-6x-leading:       0.90;
   --text-6x-tracking:      -0.05em;
-  --text-6x-print:         72pt;
+  --text-6x-print:         60pt;
   --text-6x-sm:            clamp(4.5rem, 3.88rem + 2.65vw, 6rem);
   /* Text-4x */
   --text-4x:                4rem;
@@ -168,7 +188,7 @@ Logical decimal token names remain unchanged in prose. In CSS, escape each decim
   --text-4x-weight-bold:    800;
   --text-4x-leading:        1.00;
   --text-4x-tracking:       -0.04em;
-  --text-4x-print:          48pt;
+  --text-4x-print:          40pt;
   --text-4x-sm:             clamp(3rem, 2.59rem + 1.77vw, 4rem);
   /* Text-3x */
   --text-3x:                3rem;
@@ -176,7 +196,7 @@ Logical decimal token names remain unchanged in prose. In CSS, escape each decim
   --text-3x-weight-bold:    750;
   --text-3x-leading:        1.10;
   --text-3x-tracking:       -0.03em;
-  --text-3x-print:          36pt;
+  --text-3x-print:          30pt;
   --text-3x-sm:             clamp(2.25rem, 1.94rem + 1.33vw, 3rem);
   /* Text-2x */
   --text-2x:                2rem;
@@ -184,7 +204,7 @@ Logical decimal token names remain unchanged in prose. In CSS, escape each decim
   --text-2x-weight-bold:    700;
   --text-2x-leading:        1.20;
   --text-2x-tracking:       -0.02em;
-  --text-2x-print:          24pt;
+  --text-2x-print:          20pt;
   --text-2x-sm:             clamp(1.5rem, 1.29rem + 0.88vw, 2rem);
   /* Text-1.5x */
   --text-1\.5x:              1.5rem;
@@ -192,7 +212,7 @@ Logical decimal token names remain unchanged in prose. In CSS, escape each decim
   --text-1\.5x-weight-bold:  650;
   --text-1\.5x-leading:      1.30;
   --text-1\.5x-tracking:     -0.01em;
-  --text-1\.5x-print:        18pt;
+  --text-1\.5x-print:        15pt;
   --text-1\.5x-sm:           clamp(1.125rem, 0.97rem + 0.66vw, 1.5rem);
   /* Text-1x */
   --text-1x:                1rem;
@@ -200,7 +220,7 @@ Logical decimal token names remain unchanged in prose. In CSS, escape each decim
   --text-1x-weight-bold:    600;
   --text-1x-leading:        1.40;
   --text-1x-tracking:       0em;
-  --text-1x-print:          12pt;
+  --text-1x-print:          10pt;
   --text-1x-sm: 1rem;
   --text-0\.75x: 0.75rem;  /* Text-0.75x — functional labels, tags, badges, captions. 12px minimum. */
   --text-0\.75x-weight: 400;

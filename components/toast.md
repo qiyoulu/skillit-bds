@@ -36,7 +36,7 @@ Multiple toasts stack vertically — newest at the bottom (mobile) or top (deskt
 | Warning | `--color-surface` (Plaster) | Iron | Hard Hat triangle (`--color-warning`) | Consequence warning, not a failure |
 | Info | `--color-surface` (Plaster) | Iron | Painter’s Tape circled i (`--color-link`) | Informational message, not a result |
 
-**Icon color rationale:** The current status exports retain semantic-colored grounds and opaque white glyphs. Host token classes express the required semantic role; this external-image recipe preserves the approved source colors rather than inheriting host color. For runtime recoloring, inline the SVG and control the ground separately from its white glyph with canonical tokens. The Plaster panel prevents a semantic glyph disappearing into a matching fill; message text and close controls stay Iron. Info uses supplied `information-circle.svg` with explicit message text; `question-mark-circle.svg` denotes help, not information.
+**Icon color rationale:** The current status exports retain semantic-colored grounds and opaque white glyphs, except the warning triangle, whose glyph is Iron. Host token classes express the required semantic role; this external-image recipe preserves the approved source colors rather than inheriting host color. For runtime recoloring, inline the SVG and control the ground separately from its glyph with canonical tokens. The Plaster panel prevents a semantic glyph disappearing into a matching fill; message text and close controls stay Iron. Info uses supplied `information-circle.svg` with explicit message text; `question-mark-circle.svg` denotes help, not information.
 
 **Known contrast limitation:** Hard Hat on Plaster is 1.8229:1, below 3:1. An essential warning glyph therefore fails WCAG 1.4.11; if the visible message fully conveys the warning independently, the redundant glyph is not required for understanding, but its ratio still is not a contrast pass. `aria-hidden` alone does not establish redundancy. Retain the triangle and explicit warning message, do not invent a darker yellow, and assess the actual usage. Iron body text on Plaster is 13.7135:1. Orange focus on Plaster is 3.0177:1; check the actual adjacent surface, since Orange on Canvas remains below 3:1.
 
@@ -84,7 +84,7 @@ CSS URLs assume a component stylesheet beside `tokens/generated/tokens.css`; see
   height: 16px;
   flex: 0 0 16px;
   margin-block-start: calc((1.4em - 16px) / 2); /* center on the first line (Text-1x leading 1.4) */
-  background: var(--toast-icon) center / contain no-repeat; /* preserve semantic ground + white glyph */
+  background: var(--toast-icon) center / contain no-repeat; /* preserve semantic ground + glyph */
 }
 .toast--success { --toast-icon: url('../../assets/icons/check-circle.svg'); }
 .toast--error { --toast-icon: url('../../assets/icons/x-octagon.svg'); }
@@ -217,4 +217,4 @@ A success toast repeats what the page already shows, so nothing is lost when it 
 - `assets/icons/exclamation-triangle.svg` — warning triangle
 - `assets/icons/information-circle.svg` — circled i for information
 
-All assets: 24×24 viewBox, rendered at 16×16px. The external background image preserves both approved semantic ground and white inner glyph. Host `color` cannot recolor it; use inline per-layer token styling for runtime overrides, not a combined alpha mask.
+All assets: 24×24 viewBox, rendered at 16×16px. The external background image preserves both the approved semantic ground and the inner glyph. Host `color` cannot recolor it; use inline per-layer token styling for runtime overrides, not a combined alpha mask.

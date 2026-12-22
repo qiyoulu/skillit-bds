@@ -209,7 +209,7 @@ for rel_path in ['LLM-INSTRUCTIONS.md', 'docs/ai-reference.md']:
         check(((root / rel_path).parent / link).resolve().exists(), f'{rel_path}: broken link {link}')
 # Icon counts written in the docs match the icons in assets/icons.
 icon_total = len(list((root / 'assets/icons').glob('*.svg')))
-for rel_path, pattern in [('README.md', r'\*\*(\d+) canonical icons\*\*'), ('components/icons.md', r'\*\*(\d+) canonical icons\*\*'), ('components/icons.md', r'contains \*\*(\d+) SVGs\*\*'), ('components/README.md', r'the (\d+)-icon inventory')]:
+for rel_path, pattern in [('README.md', r'\*\*(\d+) canonical icons\*\*'), ('components/icons.md', r'\*\*(\d+) canonical icons\*\*'), ('components/icons.md', r'contains \*\*(\d+) SVGs\*\*'), ('components/README.md', r'the (\d+)-icon inventory'), ('rules/iconography.md', r'(\d+)-icon (?:inventory|canonical set)')]:
     for count in re.findall(pattern, read_text(root / rel_path)):
         check(int(count) == icon_total, f'{rel_path} says {count} icons; assets/icons has {icon_total}')
 # Dates live in git and in the release notes. Only the versioned guides carry a Last updated line.
