@@ -16,19 +16,16 @@ Use these files when you write, present, design, or build something for Skillit.
 
 ### Use Claude
 
-Claude already has these rules through Skillit's organization skill, so most people do not need to install anything. Just ask: Claude uses the rules for Skillit work. Say what you are making and where it is going, for example "a LinkedIn post about our Dallas hiring event". Review the result before you share it; Claude cannot approve a claim or replace a brand review.
-
-To check the version, ask Claude "Which version of the Skillit brand system are you using?" If it is older than this README (v1.16), tell design.
-
-**Test a change (design and engineering)**
-
-To try rules before they reach everyone, install your own copy:
+Claude has these rules only if the **skillit-bds** skill is in your account. To check, ask Claude "Which skillit-bds version are you using?" If it answers v1.16, you are ready. If it names an older version or none, install the skill:
 
 1. On GitHub, choose **Code → Download ZIP**. Do not unzip it.
-2. In Claude, open **Plugins** ([claude.ai/plugins](https://claude.ai/plugins)), select **Add**, then **Upload plugin**, and choose the ZIP.
-3. Check that **skillit-bds** appears under **Your plugins**, then type `/` and pick it.
+2. In Claude, open **Plugins** ([claude.ai/plugins](https://claude.ai/plugins)). If an older **skillit-bds** is under **Your plugins**, open it and choose **Remove** from the **⋯** menu.
+3. Select **Add**, then **Upload plugin**, and choose the ZIP. If there is no **Upload plugin**, ask an organization owner to turn on uploads.
+4. Check that **skillit-bds** appears under **Your plugins**, then type `/` and pick it.
 
-Remove your copy when you are done (open it on the Plugins page and choose **Remove** from the **⋯** menu), so Claude does not have two versions to choose from. If there is no **Upload plugin**, ask an organization owner to turn on uploads.
+Your upload reaches only your account, and new versions do not install themselves. Repeat these steps after each release. An organization owner can instead add the ZIP for everyone in Claude's organization settings; if they do, remove your own copy so Claude does not have two versions to choose from.
+
+Then say what you are making and where it is going, for example "a LinkedIn post about our Dallas hiring event". Review the result before you share it; Claude cannot approve a claim or replace a brand review.
 
 ## For the engineering team
 
@@ -113,7 +110,7 @@ The linter fails on an exception that is not registered, covers a different rule
 
 ### The Claude skill
 
-The repository is the skill. `SKILL.md` sits at the top, and `.gitattributes` decides what GitHub's **Download ZIP** carries, so a merge to `main` is the release. When you add a file Claude does not need, mark it `export-ignore` in `.gitattributes`. `scripts/build-skill.test.mjs` fails if the ZIP would pass Claude's 200-file upload limit or if `SKILL.md` and this README name different versions.
+The repository is the skill. `SKILL.md` sits at the top, and `.gitattributes` decides what GitHub's **Download ZIP** carries, so the ZIP always matches `main`. Pushing does not update copies already in Claude; each one is replaced by uploading the new ZIP. When you add a file Claude does not need, mark it `export-ignore` in `.gitattributes`. `scripts/build-skill.test.mjs` fails if the ZIP would pass Claude's 200-file upload limit or if `SKILL.md` and this README name different versions.
 
 To send a change before it is merged, run `node scripts/build-skill.mjs`. It writes `dist/skillit-bds-v1.16.zip` from your working copy. Say the version when you send it.
 

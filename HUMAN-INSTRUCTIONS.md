@@ -5,7 +5,7 @@
 
 This guide is for anyone making something for Skillit: a deck, an email, a post, a flyer or a web page. It covers the everyday decisions in plain words. You don't need to know the design system's technical side.
 
-**Using Claude?** It already has these rules, so just ask for what you need. Claude follows these rules, checks its own draft and tells you what it couldn't check. Read its draft before you share it.
+**Using Claude?** Install the skillit-bds skill first (the README has the steps), then ask for what you need. Claude follows these rules, checks its own draft and tells you what it couldn't check. Read its draft before you share it.
 
 ## The rules in one minute
 
