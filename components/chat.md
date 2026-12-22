@@ -1,9 +1,10 @@
 # Chat — Skillit Kit BDS
 ---
-Message threads between a recruiter and a worker, and conversations with Skillit AI.
+Chat is where a recruiter and a worker talk, and where people work with Skillit AI. Bubbles are only for messages someone sent, so a note from Skillit never reads as one.
+
+Follows the [shared component rules](../rules/components.md).
 
 ## Rules
-- All components use tokens from `tokens/docs/color.md`, `tokens/docs/typography.md`, and `tokens/docs/spacing.md`. Never hardcode values.
 - The thread sits on Canvas; the input follows the chat input in `components/forms.md`.
 
 ## Message pane

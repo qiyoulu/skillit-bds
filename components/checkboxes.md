@@ -1,9 +1,11 @@
 # Checkboxes — Skillit Kit BDS
 ---
+Checkboxes let people pick several options, agree to something or select rows. For one choice from a few, use a radio chip ([buttons](./buttons.md)). For one answer that takes the whole screen, use an answer card ([cards](./cards.md)).
+
+Follows the [shared component rules](../rules/components.md).
+
 ## Rules
-- All components use tokens from `tokens/docs/color.md`, `tokens/docs/typography.md`, and `tokens/docs/spacing.md`. Never hardcode values.
-- Every interactive element needs a visible focus state: 2px solid Traffic Cone (`--color-primary`), 2px offset. On Canvas this is a documented contrast failure (2.6958:1); on Plaster it narrowly meets 3:1 (3.0177:1). Keep Orange in authored contexts, preserve native and forced-colors focus, and verify the actual adjacent surface; see `rules/accessibility.md`.
-- Touch targets: at least 44px on touch screens and 40px with a mouse (app); see `rules/accessibility.md`. The checkbox box is 20×20 in a 24×24 slot, but the label + checkbox pair forms the touch target.
+- **The whole row is the target.** The box is 20×20 in a 24×24 slot, but the label and checkbox together make up the touch target.
 
 ## Checkbox SVGs (canonical)
 

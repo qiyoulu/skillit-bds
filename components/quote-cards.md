@@ -1,9 +1,8 @@
 # Quote Cards — Skillit Kit BDS
 ---
-## Rules
-- All components use tokens from `tokens/docs/color.md`, `tokens/docs/typography.md`, and `tokens/docs/spacing.md`. Never hardcode values.
-- Use sentence case for authored labels, buttons, and UI text; preserve acronyms, proper nouns, user-entered capitalization, and verbatim quoted content. The fixed wordmark is an asset exception.
-- **Paired padding:** Button-like controls use the canonical `--padding-*x` token matching their text tier in `rem`: Text-1x = 8px / 16px, Text-1.5x = 12px / 24px, Text-2x = 16px / 32px at a 16px root. Text-0.75x = 6px / 12px, the same half-size / full-size ratio. See `tokens/docs/spacing.md`; do not derive local `em` padding or use unapproved type sizes. Outlook email may use an explicit approved pixel fallback matching the chosen canonical pair.
+Quote cards carry a real person's words. The quote sits on its own white card, so it stands apart from what Skillit says. On external channels, every quote needs the person's consent (`voice/channels.json5`).
+
+Follows the [shared component rules](../rules/components.md).
 
 ## Headshot sizing
 Headshot size is **locked to the quote tier, not a ratio to the text**. Never scale the headshot by multiplying the font size — that couples image and text through the flex container, so shrinking the picture shrinks the textbox. Pick the pairing that matches the layout context:

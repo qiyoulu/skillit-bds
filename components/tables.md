@@ -1,7 +1,10 @@
 # Tables — Skillit Kit BDS
 ---
+Tables let people look up a value or compare several. Use one when readers need the exact numbers. When the pattern matters more, use a chart ([data visualization](../rules/data-viz.md)).
+
+Follows the [shared component rules](../rules/components.md).
+
 ## Rules
-- All components use tokens from `tokens/docs/color.md`, `tokens/docs/typography.md`, and `tokens/docs/spacing.md`. Never hardcode values.
 - **Rows alternate Canvas and Plaster.** The first row takes the fill opposite the card, then rows alternate. The alternating fill is the only row separator: no divider rules, gridlines, or borders. See the no-layout-lines rule in `rules/layout.md`.
 - **A table sits on a card.** The card is a standard static container: `16px` radius (`--radius-sharp`) and `32px` padding (`--space-8`) on all sides. Tables do not sit directly on a page ground.
 - **On a Plaster card,** the first row is Canvas. **On a Canvas card,** the first row is Plaster.

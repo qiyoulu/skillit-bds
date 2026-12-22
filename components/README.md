@@ -1,6 +1,6 @@
 # Components — Skillit Kit BDS
 ---
-One line per component. Open the file for the full rules. Every component uses the tokens in `tokens/docs/` and the shared rules in `rules/`.
+One line per component. Each file opens with what the component is for and when to use it, then gives the full rules. All of them follow the [shared component rules](../rules/components.md).
 
 ## Components
 
@@ -26,6 +26,7 @@ One line per component. Open the file for the full rules. Every component uses t
 
 ## Shared rules
 
+- [Components](../rules/components.md): tokens, labels, padding, focus and touch targets for every component.
 - [Layout](../rules/layout.md): grid, containers, section types, and the no-layout-lines rule.
 - [Data visualization](../rules/data-viz.md): charts, bars, lines, maps, and chart color roles.
 - [Iconography](../rules/iconography.md): icon geometry, status icons, and the approved core set.
@@ -34,4 +35,4 @@ One line per component. Open the file for the full rules. Every component uses t
 
 ## Adding a component
 
-Add the file to `components/`, then add one line to the list above. `scripts/test-instructions.py` fails if a component is missing from this index or if a listed file does not exist.
+Add the file to `components/`. Open with what the component is for and when to use it, link to the shared component rules, and write only what is different. Then add one line to the list above. `scripts/test-instructions.py` fails if a component is missing from this index or if a listed file does not exist.

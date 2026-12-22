@@ -58,7 +58,7 @@ Say "Choose the right job for you." Not "We place you in open jobs."
 
 ## Keep the page simple
 
-Leave room around the content. Space, shared left edges and clear headings show what belongs together. Not every paragraph needs a box.
+Leave room around the content. Space, shared left edges and clear headings show what belongs together. Not every paragraph needs a box. If two things run together, they usually need more space, not a line.
 
 Make the most important thing the biggest. Keep the logo, headings and buttons lined up.
 
@@ -70,7 +70,7 @@ Make the most important thing the biggest. Keep the logo, headings and buttons l
 **Don't**
 - Add divider lines, lines under headings, table gridlines or shadows. The only shadow is under menus, dropdowns and action bars that float over the page.
 - Fill space with shapes, blobs or illustrations.
-- Center text, including titles and buttons. Only a message that stands alone is centered, such as an empty screen's message or a note from Skillit in a chat.
+- Center text, including titles and buttons. A shared left edge gives the eye one place to start each line. Only a message that stands alone is centered, such as an empty screen's message or a note from Skillit in a chat.
 
 Chart lines and underlined links are fine. They do a job; they aren't decoration.
 
@@ -88,7 +88,9 @@ Chart lines and underlined links are fine. They do a job; they aren't decoration
 | Bottle Glass, green | Success |
 | Painter's Tape, blue | Information and links |
 
-Give each section one main button or link. Other actions should look quieter. Orange buttons use dark text, not white.
+Each color has one job, so people learn what it means. If red were also decoration, people would stop noticing it as an error.
+
+Give each section one main button or link. Other actions should look quieter. Orange buttons use dark text, because white on orange is hard to read.
 
 Always pair a status color with an icon and a label. A warning says what needs attention; it isn't just a yellow symbol.
 
@@ -102,9 +104,9 @@ Some approved colors are hard to read in some places, such as yellow icons. A la
 
 ## Choose readable type
 
-Use **Work Sans** for everything people read. Use **JetBrains Mono** only for machine data: IDs, timestamps, distances and chart sources.
+Use **Work Sans** for everything people read. Use **JetBrains Mono** only for machine data: IDs, timestamps, distances and chart sources. The change of typeface tells people which is which.
 
-Write in sentence case: "Join for free", not "Join For Free" or "JOIN FOR FREE". Names and acronyms keep their capitals (Skillit, OSHA, HVAC), and so do quotes and anything a user typed.
+Write in sentence case: "Join for free", not "Join For Free" or "JOIN FOR FREE". It reads faster, and names stand out. Names and acronyms keep their capitals (Skillit, OSHA, HVAC), and so do quotes and anything a user typed.
 
 **Do**
 - Align text to the left.
@@ -124,7 +126,7 @@ The main logo is the mark and the Skillit name side by side. Use the mark alone 
 Pick a file from the [logo folder](./assets/logo/). Keep its shape, spacing and colors, and leave space around it.
 
 **Do**
-- Use the logo file. Never type the name as a logo.
+- Use the logo file, and never type the name as a logo. Its details are adjusted by hand, so a typed or redrawn copy looks slightly off.
 - Use the dark logo on light backgrounds.
 - Use a PNG only when a platform won't take SVG.
 
@@ -140,13 +142,13 @@ The boot-tread pattern is the only decorative graphic. Keep it in empty header o
 
 Pick icons from the [icon folder](./assets/icons/). Use them to explain an action, a trade or a status, not to fill space. Keep their shape and colors.
 
-Don't swap in another icon set, emoji or a new drawing. Don't use the old icons in the legacy folder. If you need an icon that doesn't exist, ask design.
+They are solid shapes, because thin lines disappear on a phone in bright sun. Don't swap in another icon set, emoji or a new drawing. Don't use the old icons in the legacy folder. If you need an icon that doesn't exist, ask design.
 
 ## Photos and product images
 
-Use real photos of skilled people doing real work. Use design-approved images first; for new stock, Adobe Stock is preferred. No AI-generated images.
+Use real photos of skilled people doing real work. Use design-approved images first; for new stock, Adobe Stock is preferred. No AI-generated images: our story is about real people and real work.
 
-Shoot workers at eye level or below, with their hands and work in view. Sites can be shown from above; workers can't. A grid of separate real photos is fine; merging them into one fake scene isn't.
+Shoot workers at eye level or below, so we meet them as equals, with their hands and work in view. Sites can be shown from above; workers can't. A grid of separate real photos is fine; merging them into one fake scene isn't.
 
 **Do**
 - Choose candid, dignified moments in natural color.
@@ -181,7 +183,7 @@ Make one point per slide: a clear heading, a short explanation, and only the evi
 
 ## Email
 
-All email text is at least 16px, including the footer, addresses, legal links and sources. Personal signatures are the exception: they match the email app's normal text (13px in Gmail).
+All email text is at least 16px, including the footer, addresses, legal links and sources, so people can read it on a phone without zooming. Personal signatures are the exception: they match the email app's normal text (13px in Gmail).
 
 Keep text and buttons left-aligned. Let contact details wrap on a phone rather than shrinking them.
 
@@ -198,7 +200,7 @@ Put charts on a white card with dark labels. Keep bars flat and square. Dark cha
 When shown together, worker availability is blue and job openings are orange. Those colors describe the data; they don't mean the chart is clickable.
 
 **Don't**
-- Use donut, radar, spider or 3D charts.
+- Use donut, radar, spider or 3D charts. They make values harder to compare.
 - Add shadows, a box around the chart, or vertical gridlines.
 - Present an old number as a current one.
 

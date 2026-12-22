@@ -14,9 +14,9 @@ Ask if it is not clear. Then read only the files for that task.
 | Making | Read | Check with |
 |---|---|---|
 | Copy: web, email, ads, LinkedIn, press, decks, internal | §5 below, `voice/brand-voice.md`, `voice/copy-examples.md`, `voice/channels.json5` | `node scripts/lint.mjs --copy post.md --channel linkedin`, with the draft's own file and channel |
-| Skillit Hire UI (Rails) | `docs/ai-reference.md` › Implementation targets, `components/README.md` and the component files it lists, `tokens/generated/tokens.css` | `node scripts/lint.mjs onboarding.css`, with the file you changed |
-| skillit.com (Squarespace) | `docs/ai-reference.md` › Implementation targets, `rules/layout.md`, `components/buttons.md` | `node scripts/lint.mjs custom.css`, with the custom CSS saved as a file |
-| Email | `components/email.md`, §5 below | lint the copy with `--channel email-marketing` or `email-product` |
+| Skillit Hire UI (Rails) | `docs/ai-reference.md` › Implementation targets, `rules/components.md`, `components/README.md` and the component files it lists, `tokens/generated/tokens.css` | `node scripts/lint.mjs onboarding.css`, with the file you changed |
+| skillit.com (Squarespace) | `docs/ai-reference.md` › Implementation targets, `rules/layout.md`, `rules/components.md`, `components/buttons.md` | `node scripts/lint.mjs custom.css`, with the custom CSS saved as a file |
+| Email | `components/email.md`, `rules/components.md`, §5 below | lint the copy with `--channel email-marketing` or `email-product` |
 | Slides, documents, print | `tokens/docs/typography.md`, `tokens/docs/logo.md`, `rules/layout.md` | the §6 checklist |
 | Charts and maps | `rules/data-viz.md` | the §6 checklist |
 | Icons or logo use | `components/icons.md`, `tokens/docs/logo.md`; use the files in `assets/` | the §6 checklist |

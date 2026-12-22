@@ -65,7 +65,7 @@ These files hold the full rules. Read the one the task needs; they are the sourc
 | Photography | [`rules/photography.md`](../rules/photography.md) |
 | Charts and maps | [`rules/data-viz.md`](../rules/data-viz.md) |
 | Layout: surfaces, grid, spacing, alignment | [`rules/layout.md`](../rules/layout.md), [`tokens/docs/spacing.md`](../tokens/docs/spacing.md) |
-| Components | [`components/README.md`](../components/README.md) |
+| Components | [`components/README.md`](../components/README.md), [`rules/components.md`](../rules/components.md) for the rules they share |
 | Accessibility | [`rules/accessibility.md`](../rules/accessibility.md) |
 
 

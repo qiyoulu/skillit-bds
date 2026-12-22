@@ -1,8 +1,10 @@
 # Progress Indicator — Skillit Kit BDS
 ---
+Progress shows people where they are in a flow and how much is left, so a long one feels manageable. Use it for flows with several steps, such as onboarding or an assessment.
+
+Follows the [shared component rules](../rules/components.md).
+
 ## Rules
-- All components use tokens from `tokens/docs/color.md`, `tokens/docs/typography.md`, and `tokens/docs/spacing.md`. Never hardcode values.
-- Sentence-case on all labels, and UI text. No ALL CAPS, no Title Case.
 - Stage names use Work Sans (`--font-primary`). Mono is for machine data only — stage names are human-readable content.
 
 ## When to use
