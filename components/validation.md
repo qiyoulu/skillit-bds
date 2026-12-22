@@ -80,7 +80,7 @@ Required inputs display an asterisk (`*`) beside the label in Traffic Cone (`--c
 ```
 
 ## Status icon variants
-Use the supplied icons without adding a second colored circle behind them. Use familiar icons, semantic colors, and clear labels to communicate status. Never rely on shape or color alone. Checks, crosses, and exclamations support familiar conventions; the outer geometry is not an information-type code. The current supplied status exports retain semantic-colored grounds and opaque white glyphs. This background-image recipe preserves both layers; host `color` cannot recolor an external SVG. Inline the artwork with separate canonical-token ground and glyph styling when runtime overrides are required. CSS URLs assume a stylesheet beside `tokens/generated/tokens.css` (`icons.md`).
+Use the supplied icons without adding a second colored circle behind them. Use familiar icons, semantic colors, and clear labels to communicate status. Never rely on shape or color alone. Checks, crosses, and exclamations support familiar conventions; the outer geometry is not an information-type code. The current supplied status exports retain semantic-colored grounds and opaque white glyphs, except the warning triangle, whose glyph is Iron. This background-image recipe preserves both layers; host `color` cannot recolor an external SVG. Inline the artwork with separate canonical-token ground and glyph styling when runtime overrides are required. CSS URLs assume a stylesheet beside `tokens/generated/tokens.css` (`icons.md`).
 
 ```css
 .validation-badge {

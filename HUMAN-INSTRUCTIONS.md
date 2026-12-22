@@ -95,7 +95,7 @@ Always pair a status color with an icon and a label. A warning says what needs a
 **Don't**
 - Use color alone to explain a status or a chart.
 - Use red, yellow, green or blue as backgrounds, card fills or decoration.
-- Blend two colors in a gradient or invent a new color. Fading one color out, like at the edge of a scrolling list, is fine.
+- Blend two colors in a gradient or invent a new color. Fading one color out, like at the edge of a scrolling list, is fine. So is the line from workers to jobs on a map, which blends blue into orange to show direction.
 - Use orange for body text or to color headings.
 
 Some approved colors are hard to read in some places, such as yellow icons. A label doesn't fix that. Ask design instead of changing the color yourself.

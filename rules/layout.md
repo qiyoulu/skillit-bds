@@ -120,7 +120,7 @@ For assessments and other flows that ask one thing at a time.
 - Nav labels use sentence case: How it works · Our network · Jobs · About us · Resources
 ---
 ## What is banned in layouts
-- Gradients between colors. A fade between opacities of one palette color is allowed, such as the scroll fade (`components/navigation.md`)
+- Gradients between colors. A fade between opacities of one palette color is allowed, such as the scroll fade (`components/navigation.md`). Supply-to-demand arcs on maps are the one exception (`rules/data-viz.md`)
 - Drop shadows anywhere
 - Layout divider rules, heading rules, table gridlines, and separator strokes
 - Sharp edges (0px) on structural containers — use 16px

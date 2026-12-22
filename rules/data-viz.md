@@ -15,7 +15,7 @@
 - **Axes:** Remove outer bounding boxes. Y-axis gridlines only (4px Canvas `--color-background`). No X-axis gridlines.
 - **Maps:** Use a light base map for light mode. Dark maps on light surfaces break the surface hierarchy — the map should sit quietly under the data, not compete with it.
 - **Map layers:** draw demand (Traffic Cone) first and supply (Painter’s Tape) above it, so the worker-side marks are never hidden. Show a key that names both, or label them directly on the map.
-- **Connection arcs:** a line that joins supply to demand runs in the direction the data flows. Paint it as a gradient from the supply color at its origin to the demand color at its destination, `4px` stroke at its lightest, round caps. A single color is acceptable only where direction does not matter. Do not draw an arc for a route with too few people to protect their identity (the map notes the threshold).
+- **Connection arcs:** a line that joins supply to demand runs in the direction the data flows. Paint it as a gradient from the supply color at its origin to the demand color at its destination, `4px` stroke at its lightest, round caps. This is the only gradient between two colors allowed (`HARD-07`), because it shows direction. A single color is acceptable only where direction does not matter. Do not draw an arc for a route with too few people to protect their identity (the map notes the threshold).
 
 ## 2. Typography
 - **Font:** Work Sans.

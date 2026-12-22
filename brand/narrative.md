@@ -135,7 +135,7 @@ Use these when a generated output risks drifting into the wrong category:
 
 Reusable metrics require an approved source (dataset/report or auditable URL), observation/publication date, cohort/population and timeframe, precise definition/method, and claim owner/approval record. A generic source label or a number appearing on the public website establishes neither statistical accuracy nor current approval. Do not invent updated statistics, round, embellish, or combine claims. Until those fields are supplied and approved, the quantitative examples here and elsewhere in this narrative are **legacy/unverified and blocked from publication or factual reuse**.
 
-**72-hour definition conflict:** Published homepage copy describes profile setup to interview; this older narrative describes search to interview. These start events are different. Publication verifies wording, not the measurement. Do not silently choose either definition as validated truth, call it time to hire/fill, or reuse the 72-hour number until the claim owner approves a definition, dated source, cohort, and calculation.
+**72-hour definition conflict:** Earlier website copy measured profile setup to interview; this older narrative describes search to interview. These start events are different, and appearing on the website never verified the measurement. Do not silently choose either definition as validated truth, call it time to hire/fill, or reuse the 72-hour number until the claim owner approves a definition, dated source, cohort, and calculation.
 
 **Pricing scope:** “Free” refers only to craft professionals; it is not a universal statement about employer pricing or the entire platform. Confirm current approved terms before reuse.
 
