@@ -39,6 +39,8 @@ Color roles are scoped by function, not by whether an element is generally calle
 ### Website / marketing
 - Strict equal-track 12-column grid on desktop: `grid-template-columns: repeat(12, minmax(0, 1fr))` is permitted. Assign content by integer column spans. Do not replace the shared grid with arbitrary fractional ratios (e.g., `1fr 1.5fr`) or local percentage splits.
 - Blocks span fixed column counts so vertical alignment holds down the page, for example 7 columns for hero text and 5 for the hero call to action. Macro spacing (`--space-128`) is fluid, so desktop margins compress smoothly instead of jumping at breakpoints.
+- **Two sides of similar weight split 6 and 6** columns, with the usual gutter between them. Use 7 and 5 when one side leads.
+- **Columns of different heights stack on their own.** Give each side its own column and put 64px between the blocks in it. Do not pair blocks into rows: a short block beside a tall one leaves a hole under it. Line rows up across columns only when people compare them, as in a card grid or a table.
 - Gutter: `--space-gutter`, 16px to 512px, ramping to 32px at 768px. It is also the page side margin, so margins and column gaps are one value. Exception: list cards use `--space-4` (16px) between cards at every width (`components/cards.md`).
 - Content max-width: `1200px`, centered. The side padding (32px from 768px) stays in place until the viewport can hold 1200px plus both margins, so the cap is reached at 1264px; a centered 1200px block never touches the screen edge.
 - Minimum content-block width: `326px` (`--column-min-width`), not the width of each track in the 12-column grid. At narrower viewports, allow a single content block to shrink to the available width so reflow is preserved.
@@ -50,7 +52,8 @@ Color roles are scoped by function, not by whether an element is generally calle
 - Max-width `1200px` (`--max-width-app`); collapse to a single column on small viewports.
 - Header and body share the marketing content contract: side padding is `--space-gutter` (16px to 512px, 32px at 768px); the centered 1200px usable content width is reached at 1264px. Use `box-sizing: border-box`.
 - All interactive elements respect a minimum touch target of `40px`.
-- **Optional asks in onboarding** (a partner offer, a permission, a setting) come after the required steps, once, with a way to say not now. They never come back later in the same flow; offer them again in context, such as a dashboard card.
+- **The same content at every width.** A phone and a desktop show the same sections, facts, answers and steps. Layout may change: columns stack, rows wrap, and navigation links may move into a menu. Do not drop a section, shorten a list or skip a screen at one width. If something is not worth showing on a phone, question whether desktop needs it. This applies to skillit.com too.
+- **Optional asks in onboarding** (a partner offer, a permission, a setting) come after the required steps, once, with a way to say not now. They never come back later in the same flow; offer them again in context, such as a dashboard card. In onboarding, ask about the interest in general, without a partner's name or logo; name the partner once there is a match to show.
 ---
 ## Visual minimalism rules
 These are hard constraints derived from the core brand direction. They apply to every generated layout.
@@ -93,18 +96,21 @@ These are hard constraints derived from the core brand direction. They apply to 
 ### Questions section
 - Common questions as a collapsed list, placed near the end of the page and before the closing CTA. Use `<details>` and `<summary>`, so each question opens in place without a script.
 - Each question is a full sentence a worker would ask ("Does it cost anything?"); each answer is one to three sentences. Collapsed questions answer doubts without adding reading to the page.
-- One Plaster card holds the list. Rows separate with spacing, never with rules.
+- **Answer the cost question, even when the answer is "it varies".** Say what it depends on and who can tell them. Leaving it out does not hide the cost; it moves the surprise to the first call.
+- One Plaster card holds the list. Rows separate with spacing, never with rules. Sizes, weights and CSS: `components/accordion.md`.
 ### CTA / sign-up section
 - Flush-left text and CTA, maximum `600px` wide; the outer container may sit in the centered content grid.
 - One headline, one subline, one button.
 - Background: Canvas or Plaster, never a full Iron panel.
 - Button: Traffic Cone background, Iron text.
 - The page's main action appears twice: once in the hero and once here. On an opt-in page this section also holds the other answers: the primary first, then a secondary decline (on a Plaster card the secondary inverts to Canvas fill, see `components/buttons.md`), then at most one ghost button for a third answer, such as "I'm already a member". Stacked full width on mobile, in one row on desktop. Links in this section edit details, such as a phone number, and sit inline next to what they change.
-- **Consent sits with the button it covers.** When a button starts calls, texts or data sharing, its consent line sits directly above it at Text-1x (16px), in every place that button appears. Never move consent into a footnote or below the fold; legal review approves the wording.
+- **A short opt-in page shows its answers once.** When the pitch fits on about one screen, put the answer card beside it on desktop and right after the benefits on a phone, with no separate hero button. Common questions then sit under the answer card on desktop and last on a phone.
+- **Consent sits with the button it covers.** When a button starts calls, texts or data sharing, its consent line sits directly above it at Text-1x (16px), in every place that button appears. It says who will contact the person, how (calls, texts or both) and at which phone number. Never move consent into a footnote or below the fold; legal review approves the wording.
 ---
 ### Question screens (app)
 For assessments and other flows that ask one thing at a time.
-- One question per screen, in a flush-left column up to 600px wide.
+- One question per screen, in a flush-left column up to 600px wide. On desktop the space to the right stays empty. Do not center the column, widen it or add a card to fill it; every step then starts in the same place.
+- Inside the text block, lines sit 12px apart. On desktop, 32px separates the text from the answers or buttons.
 - Order: progress, question, answers, then Continue.
 - **Continue sits directly under the answers,** flush left: full width on mobile, fitted to its label on desktop. It stays enabled; with no answer picked, show the error above the answers (`components/states.md`).
 - Picking an answer never moves to the next question by itself.
@@ -112,6 +118,13 @@ For assessments and other flows that ask one thing at a time.
 - **No "I do not know" answer.** Every card is a possible answer to the question, and no points come off wrong answers. A person who admits a gap would otherwise score below one who guesses.
 - **After the last question,** one optional screen asks about a real job: the project, the tools and equipment used, and years doing the work. It has Continue, then Skip. The answers sit next to the score and never change it.
 - The result screen leads with the score, says who can see it, and ends with one button back to the app.
+### Confirmation screens
+After someone finishes something: an answer sent, a profile completed.
+- In order: an optional 40px success icon, a headline that says what happened, one line on what happens next and when, and one button to the next place. Everything is flush left.
+- Say when even if it is only "soon". Never leave the timing out.
+- Common questions may follow when the next step is a call or a visit: beside the message on desktop, below the button on a phone. Use the same questions as the page before.
+- Do not repeat the ask or add a second offer.
+- Show the screen at every width. A toast does not replace it (`components/toast.md`).
 
 ## Nav bar
 - Background: Canvas; no texture band.

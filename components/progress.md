@@ -24,7 +24,7 @@ Multi-step flows (onboarding, signup, checkout, profile setup). Use when the ste
 The completed Iron fill is an approved functional progress treatment, not an action or layout-background accent. Keep it fully opaque; never fade the parent track and its completed child together.
 
 ## States
-- **Completed portion:** Iron fill (`--color-foreground`). The filled segment of the bar.
+- **Completed portion:** Iron fill (`--color-foreground`). The filled segment of the bar. The current step is Iron too, not Traffic Cone: orange is 2.6958:1 on Canvas, below 3:1, and it would compete with the screen's one orange button.
 - **Pending portion:** Iron (`--color-foreground`) at 20% opacity, or transparent with 1px Iron border. The unfilled segment of the bar.
 - **Transition:** Instant fill on step change. No animation. Reduced-motion users see the bar jump directly to the new state.
 

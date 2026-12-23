@@ -18,8 +18,8 @@ The icon and the close glyph sit at the top, centered on the first line of the m
 Every toast uses a Plaster panel with Iron message text and close control. Only the status icon carries the semantic color; no matching colored panel fill is needed. The static panel uses 16px corners; optional close/link controls are actions. A toast with no action remains feedback; only its close button/link is actionable.
 
 ## Position
-- **Mobile (< 768px):** bottom-center, full-width with 16px side margins, stacked above the nav footer
-- **Desktop (≥ 768px):** top-right, 360px max-width, 16px from viewport edge
+- **Mobile (< 768px):** bottom-center, full-width with 16px side margins, stacked above the nav footer. On a screen with no nav footer, 16px from the bottom.
+- **Desktop (≥ 768px):** top-right, 360px max-width, 16px from the right edge and 16px below the header, so it never covers the navigation
 
 ## Stacking
 Multiple toasts stack vertically — newest at the bottom (mobile) or top (desktop). Maximum 3 visible. When a fourth arrives, the oldest timed toast leaves first. A toast that stays until closed is never pushed out; if all three are waiting, the next one waits its turn.
@@ -141,11 +141,12 @@ CSS URLs assume a component stylesheet beside `tokens/generated/tokens.css`; see
     width: calc(100% - 2 * var(--space-4)); /* 16px sides */
     max-width: none;
   }
+  .toast-container--no-nav { bottom: var(--space-4); } /* screens with no nav footer */
 }
 
 @media (min-width: 768px) {
   .toast-container {
-    top: var(--space-4);
+    top: calc(var(--nav-height) + var(--space-4)); /* below the header */
     right: var(--space-4);
     width: auto;
     max-width: 360px;

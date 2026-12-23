@@ -44,6 +44,14 @@ Each entry gives the convention, how strong the evidence is (research, public de
 - **Convention:** a message input that grows with its text keeps one fixed corner radius equal to half its one-line height, so it reads as a pill when empty and becomes a rounded rectangle as it gets taller, instead of stretching into a capsule. Common practice: iMessage and the ChatGPT composer behave this way. Observed in the products, no written guideline found. Apple asks for corner radii that are concentric with their container, so an inset control's radius is the container's radius minus the inset ([Apple HIG: toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars)). Public design system.
 - **What we do:** the chat input uses 24px corners and keeps the 40px send circle 4px in, concentric with the corner (24 − 4 = 20). The search field never grows, so it stays a pill. See "Chat input" in `components/forms.md`.
 
+### The same content on phone and desktop
+- **Convention:** a page carries the same main content at every width, and only the layout changes. Google tells sites with less content on mobile to bring the primary content up to match desktop ([Google Search Central](https://developers.google.com/webmasters/smartphone-sites/)). Shopify lists removing whole sections on mobile as a common mistake ([Shopify](https://shopify.dev/docs/storefronts/themes/best-practices/performance/ensure-content-parity-mobile-desktop)). Public guidance, written mostly for search ranking, which does not affect signed-in screens.
+- **What we do:** the same sections, facts and steps at every width (`rules/layout.md` › App), because a worker should not learn less on a phone.
+
+### Accordions
+- **Convention:** the whole header opens the section ([CMS design system](https://design.cms.gov/components/accordion/)), and several sections can be open at once ([University of the Arts London](https://www.arts.ac.uk/design-system/components/accordion), [Visa](https://design.visa.com/components/accordion/usage/)). Visa also advises never hiding critical information in one. Public design systems.
+- **What we do:** `components/accordion.md`.
+
 ### Footers on sign-in pages
 - **Convention:** sign-in pages keep the footer to legal and help links (terms, privacy, help, contact) and leave out site navigation and marketing, so nothing competes with the form. The U.S. Web Design System's sign-in template keeps its required privacy and accessibility links in the footer, with the sign-up link next to the form ([USWDS sign-in template](https://designsystem.digital.gov/templates/authentication-pages/sign-in)). Auth0, a common sign-in provider, gets frequent requests to add privacy-policy links to its hosted sign-in page ([Auth0 community](https://community.auth0.com/t/add-a-privacy-policy-link-in-the-login-page-with-universal-login/194160)). Public design system and common practice.
 - **What we do:** proposed. The Iron footer band from the email-link pages, with the mark, a row of links (Terms, Privacy, Help center, Contact support) and the copyright. No social icons, product links or app navigation.
@@ -65,6 +73,18 @@ Each entry gives the convention, how strong the evidence is (research, public de
 - **Convention:** a promotional banner is one line of offer text with one link or button, and it can be closed. Apple's site-wide offer banner is one line with "Learn more" ([Apple One](https://www.apple.com/apple-one/)).
 - **What we do:** a promo card has a logo, a headline, one button and a close button; other answers live on the page it opens (`components/cards.md`).
 
+### Saying what it costs
+- **Convention:** say what something costs, even when it varies. In usability studies with business customers, people left sites that showed no price ([NN/g](https://www.nngroup.com/articles/show-price/)), and a price that is hard to find can read as hidden on purpose ([Baymard](https://baymard.com/research-articles/product-page-price-discounts)). Research on shoppers and business buyers, not on construction workers.
+- **What we do:** "Does it cost anything?" stays in the common questions (`rules/layout.md` › Questions section).
+
+### Consent for calls and texts
+- **Rule:** U.S. rules define written consent for automated marketing calls and texts as a signed agreement that clearly authorizes the seller and gives the phone number it covers ([47 CFR 64.1200(f)(9), as restored in August 2025](https://www.govinfo.gov/content/pkg/FR-2025-08-29/html/2025-16641.htm)). Legal decides which messages it applies to and approves the wording.
+- **What we do:** the consent line names who will make contact, how, and at which number (`rules/layout.md` › CTA / sign-up section).
+
+### Confirmation screens
+- **Convention:** confirm what the person did, then say what happens next and when ([GOV.UK](https://design-system.service.gov.uk/patterns/confirmation-pages), [NHS](https://service-manual.nhs.uk/design-system/patterns/confirmation-page)). Public design systems.
+- **What we do:** `rules/layout.md` › Confirmation screens.
+
 ### Optional asks in onboarding
 - **Convention:** onboarding should be "fast, fun, and optional"; postpone nonessential setup, and prefer letting people experience the app before asking for purchases ([Apple HIG: Onboarding](https://developer.apple.com/design/human-interface-guidelines/onboarding)). Public design guidance.
 - **What we do:** an optional ask comes after the required steps, once, with Not now, and returns only in context (`rules/layout.md`).
@@ -76,7 +96,7 @@ Each entry gives the convention, how strong the evidence is (research, public de
 - **What we do:** answer cards with a 32px radio (`components/cards.md`). That is about 5mm on a phone, a little under the study's 6mm, to stay in proportion with 16px text.
 
 ### Question screens
-- **Convention:** one question per page, a left-aligned Continue button, and at most a plain "Question 3 of 9" caption for progress ([GOV.UK question pages](https://design-system.service.gov.uk/patterns/question-pages)). Public design system. GOV.UK puts the back link at the top; ours stays at the bottom to match onboarding.
+- **Convention:** one question per page, a left-aligned Continue button, and at most a plain "Question 3 of 9" caption for progress ([GOV.UK question pages](https://design-system.service.gov.uk/patterns/question-pages)). Public design system. GOV.UK puts the back link at the top; ours stays at the bottom to match onboarding. The Scottish Government also keeps question pages to one left-aligned column ([question page](https://designsystem.gov.scot/patterns/question-page)), which is why ours leaves the right side of a desktop screen empty.
 - **Progress bars:** a steady bar did not significantly reduce drop-off across web survey experiments ([Villar, Callegaro and Yang, 2013](https://core.ac.uk/download/42630452.pdf)). Research. The count is the useful part; the bar supports it.
 - **What we do:** `rules/layout.md` › Question screens and `components/progress.md` › Counted questions.
 

@@ -96,3 +96,12 @@ return unbound;
 - Image fills and gradients from approved components (such as `scroll-fade`) are not listed and are not findings.
 - Remove borders and grey divider strokes rather than binding them; the BDS has no layout lines (`HARD-02`).
 - A grey with no BDS token (a placeholder block, muted text) maps to the nearest role: Canvas for a placeholder on Plaster, Iron for text. Never add a grey.
+
+## Figma prototype checks
+
+Play the prototype from start to finish before you hand it over. Settings can look right and still play wrong.
+
+- **Bottom margin:** a scrolling frame ignores its own bottom padding when it plays. Put the padding on a content frame inside it that hugs its height.
+- **Tints:** an opacity set on a variable-bound fill can reset to 100% inside an instance. Set the opacity on the layer.
+- **Widths:** list the text in the phone frame and in the desktop frame and compare. Anything missing from one is a finding, except navigation links that moved into a menu.
+- **Links:** every button leads somewhere, and the phone and desktop versions lead to the same screen.

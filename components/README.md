@@ -4,6 +4,7 @@ One line per component. Each file opens with what the component is for and when 
 
 ## Components
 
+- [accordion](./accordion.md): Collapsed questions and answers on one Plaster card; SemiBold question, regular answer.
 - [badges](./badges.md): Status badges: drawn icon plus label for success, warning, error, and info.
 - [buttons](./buttons.md): Primary, Iron primary, and secondary actions; one dominant CTA per section or audience; pill shape; hug and fill widths.
 - [cards](./cards.md): The standard Plaster card on Canvas: 16px corners, no border or shadow, padding tokens; also list, promo and answer cards.
