@@ -79,6 +79,14 @@ The voice stays the same. The tone shifts with how the reader feels.
 - **Good news (hired, profile complete):** short and warm. One sentence is enough; no exclamation marks.
 - **First time (onboarding):** one step at a time, everyday words, no jargon.
 
+## Jobs and interest
+Use these rules anywhere a job is offered to a craft professional: job cards, texts, emails, calls and the app.
+- **Interest, not applications:** a craft professional says "I'm interested". Afterward the status reads "You're interested". Never "apply", "applied" or "application": joining Skillit is not applying to a company, and people confuse the two.
+- **Facts up front:** the first message gives pay, per diem, place, start date and length. These decide whether a job works for someone, so they come before any question.
+- **Missing facts:** say so, as in "Per diem: not set yet". Never "competitive pay" or "travel required".
+- **No per diem:** say "No per diem" instead of leaving it out.
+- **Who is calling:** name the contractor and the time of the call, so nobody has to guess whether the call is from Skillit or the employer.
+
 ## Banned Sentence Structures (AI-isms)
 These patterns read as machine-generated emphasis, not earned insight. State the point directly instead.
 - **Negation-then-assertion** ("X isn't Y — it's Z", "This isn't just A, it's B"). Manufactures drama instead of stating the fact.

@@ -3,7 +3,7 @@
 ---
 ## Rules before you use this file
 - **Brand colors are the defaults. Accessible variants are opt-in, never defaults.** Start every design, template, theme, component, and editor color setting (such as Squarespace Site Styles) with the brand colors. Switch a whole context to an accessible variant only when that context requires AA and the brand color fails it. Default and accessible tokens are separate sets: a context uses one set or the other, never a mix. See [Accessible variants](#accessible-variants-opt-in-never-defaults).
-- Use ONLY the tokens listed here. Never approximate or invent colors. Use canonical `color-mix()` hover expressions and documented functional opacity treatments (data marks, pending-progress track, backdrops, disabled controls); do not invent derived palette tokens.
+- Use ONLY the tokens listed here. Never approximate or invent colors. Use canonical `color-mix()` hover expressions and documented functional opacity treatments (data marks, pending-progress track, backdrops, disabled controls, placeholder text); do not invent derived palette tokens.
 - Every token has designated message, control, and data roles. Scope meanings to the use: UI semantics do not ban purposeful chart categories.
 - Primary surfaces are Canvas and Plaster; Iron is the foreground and the one dark surface (dark sections, decks, tooltips and the footer band). **Action priority, not a color quota:** Use orange for primary actions, selection controls, and focus. Repetition is allowed when it serves the interaction. Keep one dominant CTA per section; supporting controls should not compete with it. Orange in charts follows its assigned data role. Never use it as decoration.
 - **Accent/status roles:** Meaningful message text, semantic status icons, appropriate functional control fills, and purposeful canonical data colors. Semantic status icons use error = Toolbox red (`--color-error`), warning = Hard Hat yellow (`--color-warning`), success = Bottle Glass green (`--color-success`), info = Painter’s Tape blue (`--color-link`). Noninteractive does not mean neutral: only nonsemantic utility icons and completed progress use Iron. Checkbox, radio, and selection-chip control paint uses Traffic Cone, not Bottle Glass: unselected radio/chip outlines and selected fills are orange. Keep chip pills Plaster with Iron text; the contrasting inner check glyph is Iron (4.5443:1 on Cone), not Canvas (2.6958:1). Focus rings also use Cone. Charts may use Cone alongside Painter’s Tape and other canonical palette colors for purposeful categories with legends or direct labels and non-color cues; monochromatic is a default, not exclusive. All toast types use Plaster bodies with Iron text and their semantic icon color; close controls use Iron with Traffic Cone focus. Toast bodies remain static 16px-corner feedback panels, not actions; only close/link controls are actionable. No colored success/error/warning toast-background exception remains. Canvas and Plaster are the default layout surfaces. Iron is also a permitted surface: dark sections, dark-theme decks and documents, floating menus and tooltips, the footer band, functional modal backdrops and photographic text-legibility overlays. On Iron, text and icons are Plaster (13.7135:1) or Canvas (12.2506:1).
@@ -38,7 +38,7 @@ A selected card is Peach, with the checked Traffic Cone checkbox or radio carryi
 
 ## Hover states
 
-Hover colors are generated with `color-mix(in oklab, base, black 10%)` — mixing 10% black in OKLab, not reducing relative luminance by exactly 10%. Hover values live in `tokens/tokens.json5` as `color-mix()` expressions; do not recompute hex.
+Hover colors are generated with `color-mix(in oklab, base, black 10%)` — mixing 10% black in OKLab, not reducing relative luminance by exactly 10%. **Traffic Cone is the exception: it mixes 10% white.** Iron text on it goes from 4.5443:1 to 5.1695:1 on hover. Mixing black would drop it to 3.50:1, below AA. Hover values live in `tokens/tokens.json5` as `color-mix()` expressions; do not recompute hex.
 
 | Token | Name | Hex | Base | Use |
 | ----- | ---- | --- | ---- | --- |
@@ -161,7 +161,7 @@ Opt-in darker steps of the three brand colors that fail contrast on light surfac
   --color-background-hover: color-mix(in oklab, var(--color-background), black 10%);
   --color-surface-hover: color-mix(in oklab, var(--color-surface), black 10%);
   --color-foreground-hover: color-mix(in oklab, var(--color-foreground), black 10%);
-  --color-primary-hover: color-mix(in oklab, var(--color-primary), black 10%);
+  --color-primary-hover: color-mix(in oklab, var(--color-primary), white 10%);
   --color-warning-hover: color-mix(in oklab, var(--color-warning), black 10%);
   --color-error-hover: color-mix(in oklab, var(--color-error), black 10%);
   --color-success-hover: color-mix(in oklab, var(--color-success), black 10%);

@@ -41,7 +41,7 @@ When in doubt, write for the worker first. The worker is the subject. The contra
 ### Worker-facing surfaces
 
 - App (primary) — home screen, job feed, profile, notifications, certifications
-- Email — job alerts, application updates, profile completion nudges
+- Email — job alerts, updates on jobs they are interested in, profile completion nudges
 - Onboarding — profile creation flow
 
 ---

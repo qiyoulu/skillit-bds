@@ -109,6 +109,8 @@ For assessments and other flows that ask one thing at a time.
 - **Continue sits directly under the answers,** flush left: full width on mobile, fitted to its label on desktop. It stays enabled; with no answer picked, show the error above the answers (`components/states.md`).
 - Picking an answer never moves to the next question by itself.
 - Keep the onboarding header and Back arrow on every question.
+- **No "I do not know" answer.** Every card is a possible answer to the question, and no points come off wrong answers. A person who admits a gap would otherwise score below one who guesses.
+- **After the last question,** one optional screen asks about a real job: the project, the tools and equipment used, and years doing the work. It has Continue, then Skip. The answers sit next to the score and never change it.
 - The result screen leads with the score, says who can see it, and ends with one button back to the app.
 
 ## Nav bar

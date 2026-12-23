@@ -52,12 +52,13 @@ No exclamation marks. A period is enough. Exclamation marks signal marketing ent
 | Wrong | Right |
 |---|---|
 | “New job opportunity available in your area.” | “Ironworker — Dallas, TX — starts Monday.” |
+| “Competitive pay. Travel required.” | “$42/hr plus $110/day per diem. Brooklyn Navy Yard. Starts January 6, about 8 months.” |
 | “This position may be a good fit based on your profile.” | “Matches your NCCER Level 2 cert.” |
-| “Apply now to be considered for this role.” | “Apply.” |
+| “Apply now to be considered for this role.” | “I’m interested.” |
 ### Status messages
 | Wrong | Right |
 |---|---|
-| “Your application has been received and is currently under review.” | “Application sent. They’ll be in touch.” |
+| “Your application has been received and is currently under review.” | “You’re interested in this role. We saved it.” |
 | “Congratulations! Your profile has been verified.” | “Profile verified.” |
 | “Please note that your certification is due for renewal.” | “Cert expires in 30 days. Renew it.” |
 ---
@@ -70,7 +71,7 @@ No exclamation marks. A period is enough. Exclamation marks signal marketing ent
 ### Data labels
 | Wrong | Right |
 |---|---|
-| “Applications received” | “Applied” |
+| “Applications received” | “Interested” |
 | “Candidate pipeline” | “Your craft professionals” |
 | “Time to hire (average)” | “Avg. days to hire” |
 | “Worker acquisition cost” | “Cost per hire” |

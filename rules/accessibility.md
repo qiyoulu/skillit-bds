@@ -40,7 +40,7 @@ When someone turns on more contrast on their device, web pages see `prefers-cont
 - **Focus rings on Canvas and Plaster:** `--color-primary-accessible`. Rings on dark surfaces stay Traffic Cone.
 - **Orange display text:** `--color-primary-accessible`.
 - **Warning icons:** `--color-warning-accessible`, for inline SVGs. An icon loaded as an image keeps its yellow, so its message must carry the warning.
-- **No change:** buttons, selection fills and the logo. Button text already passes AA. Charts that color marks with `--color-link` keep Painter's Tape: set `--color-link: #007CA6` on the chart.
+- **No change:** buttons, selection fills and the logo. Button text already passes AA, at rest and on hover. Charts that color marks with `--color-link` keep Painter's Tape: set `--color-link: #007CA6` on the chart.
 
 ```css
 /* Load after component styles. */
@@ -77,7 +77,7 @@ Semantic status icons use the corresponding green, yellow, red, or blue host pai
 - **Touch screens:** every target is at least `44px × 44px` (`--touch-target-hit`). **With a mouse:** at least `40px × 40px` (`--touch-target-min`).
 - Controls keep their size. A 40px control gets the extra 4px as an invisible hit area, 2px on each side.
 - Hit areas never overlap, so neighboring controls stay at least 8px apart.
-- A text field's label focuses it, so the field itself may stay 40px tall.
+- A text field's label focuses it, so the 48px field needs no larger hit area.
 - This applies to all interactive elements: buttons, links, checkboxes, radio inputs, nav items.
 - The visible element may be smaller, but the clickable/tappable area should meet the minimum.
 - **Desktop with a mouse:** dense app screens (tables, toolbars, card actions) may use 32px buttons and chips. That still clears WCAG 2.5.8 (24px). Any layout that can be used by touch, mobile and tablet included, keeps the touch size.

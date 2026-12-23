@@ -10,7 +10,7 @@ A modal is a **focused task surface** — it interrupts the current flow to dema
 ## Anatomy
 1. **Backdrop** — full viewport overlay, `--color-foreground` at 40% opacity with an 8px background blur
 2. **Panel** — Plaster fill, 16px corners, `max-width: 560px` (full-width mobile)
-3. **Header** — title (`--text-1.5x`, Semibold) + close button (icon-only, 40×40)
+3. **Header** — title (Text-1.5x) + close button (icon-only, 40×40)
 4. **Body** — scrollable content area
 5. **Footer** — button row: secondary (Cancel/Back) left, primary (Confirm/Next) right
 
@@ -89,7 +89,9 @@ Iron at 40% plus an 8px blur of the page behind. The panel itself stays solid, n
 .modal__title {
   font-family: var(--font-primary);
   font-size: var(--text-1\.5x); /* 24px */
-  font-weight: var(--weight-semibold); /* 600 */
+  font-weight: var(--text-1\.5x-weight); /* 450 */
+  line-height: var(--text-1\.5x-leading);
+  letter-spacing: var(--text-1\.5x-tracking);
   color: var(--color-foreground);
 }
 
@@ -127,7 +129,7 @@ Iron at 40% plus an 8px blur of the page behind. The panel itself stays solid, n
   color: var(--color-foreground);
   font-family: var(--font-primary);
   font-size: var(--text-1x);
-  line-height: 1.6;
+  line-height: var(--text-1x-leading);
 }
 ```
 

@@ -8,7 +8,7 @@ Follows the [shared component rules](../rules/components.md).
 - Stage names use Work Sans (`--font-primary`). Mono is for machine data only — stage names are human-readable content.
 
 ## When to use
-Multi-step flows (onboarding, application, signup, checkout, profile setup). Use when the steps are discrete, named, and the worker benefits from knowing both *where they are* (bar) and *what they're doing* (stage name). For 2–3 step flows, omit the bar and use only the stage name. For long flows of unnamed questions, use the counted version below.
+Multi-step flows (onboarding, signup, checkout, profile setup). Use when the steps are discrete, named, and the worker benefits from knowing both *where they are* (bar) and *what they're doing* (stage name). For 2–3 step flows, omit the bar and use only the stage name. For long flows of unnamed questions, use the counted version below.
 
 **Contextual rendering.** The progress indicator renders only during multi-step flows. It does not appear on the homepage, dashboard, or single-action screens. It is a flow-level element, not a site-wide chrome.
 

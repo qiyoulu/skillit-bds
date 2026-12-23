@@ -90,6 +90,7 @@ Confirm the target before writing code. skillit.com is Squarespace: custom CSS o
 - **“Platform” or “network”** — never “product,” “marketplace,” or “labor marketplace.”
 - **“Craft professionals,” “members”** — not “customers” when referring to workers.
 - **Demand-facing vocabulary:** Introduce “craft professionals” first; “workers” may follow in the same employer-facing context. For worker-facing copy, use “you,” the trade, “craft professionals,” or “members” for people who have joined; never generic “workers.” Market-at-large discussion may use “workers.”
+- **Jobs and interest:** a craft professional is “interested” in a job. Never “apply,” “applied,” or “application.” The first message about a job gives pay, per diem, place, start date and length; name any fact that is not set yet (`voice/brand-voice.md` › Jobs and interest).
 - **Sam:** An AI tool, not a person; coordinates and surfaces information while the human decides. Never anthropomorphize.
 - **Banned sentence structures:** Negation-then-assertion (“X isn’t Y; it’s Z”) and “we don’t just” upgrades. State the point directly; retain the fixed anchor wording.
 - **Banned words (brand voice):** Serve, Represent, Proud.

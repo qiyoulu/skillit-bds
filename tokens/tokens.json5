@@ -100,7 +100,7 @@
             $description: 'Canvas hover — color-mix(in oklab, base, black 10%)' },
          'surface': { $value: 'color-mix(in oklab, var(--color-surface), black 10%)', $type: 'color', $description: 'Plaster hover — color-mix(in oklab, base, black 10%)' },
          'fg': { $value: 'color-mix(in oklab, var(--color-foreground), black 10%)', $type: 'color', $description: 'Iron hover — color-mix(in oklab, base, black 10%)' },
-         'primary': { $value: 'color-mix(in oklab, var(--color-primary), black 10%)', $type: 'color', $description: 'Traffic Cone hover — color-mix(in oklab, base, black 10%)' },
+         'primary': { $value: 'color-mix(in oklab, var(--color-primary), white 10%)', $type: 'color', $description: 'Traffic Cone hover — color-mix(in oklab, base, white 10%); Iron on it is 5.1695:1. Darker would drop to 3.50:1' },
          'warning': { $value: 'color-mix(in oklab, var(--color-warning), black 10%)', $type: 'color', $description: 'Hard Hat hover — color-mix(in oklab, base, black 10%)' },
          'error': { $value: 'color-mix(in oklab, var(--color-error), black 10%)', $type: 'color', $description: 'Toolbox hover — color-mix(in oklab, base, black 10%)' },
          'success': { $value: 'color-mix(in oklab, var(--color-success), black 10%)', $type: 'color', $description: 'Bottle Glass hover — color-mix(in oklab, base, black 10%)' },

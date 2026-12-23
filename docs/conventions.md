@@ -80,6 +80,12 @@ Each entry gives the convention, how strong the evidence is (research, public de
 - **Progress bars:** a steady bar did not significantly reduce drop-off across web survey experiments ([Villar, Callegaro and Yang, 2013](https://core.ac.uk/download/42630452.pdf)). Research. The count is the useful part; the bar supports it.
 - **What we do:** `rules/layout.md` › Question screens and `components/progress.md` › Counted questions.
 
+### "I do not know" answers and real experience
+- **Convention:** a "don't know" answer is often added to knowledge tests to cut down on guessing, but the evidence is against scoring it. In one study of two knowledge tests, how often people guessed predicted their score better than anything else, and the authors advise leaving the option out ([autism knowledge assessments, 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC12575532)). In another, taking points off wrong answers made scores more reliable but put cautious people behind ([Ravesloot et al., 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4639571/)). Research, none of it with construction workers.
+- **What we do:** no "I do not know" or "I have not done this" answer, and no points off wrong answers. With four answers, a blind guess is right one time in four, so an honest answer that earns nothing would score below a guess.
+- **Why we ask about a real job instead:** in Skillit's own calls, strong answers name machines, projects and years, which multiple choice cannot show. Internal observation, not a study.
+- **Rule:** `rules/layout.md` › Question screens.
+
 ### Saving and resuming
 - **Convention:** a "Save and complete later" link sits under the main button ([GOV.UK One Login](https://sign-in.service.gov.uk/documentation/design-recommendations/save-progress)). Public design system.
 - **What we do:** proposed, waiting for a product decision on whether a worker can pause an assessment. If yes: save each answer on Continue, put "Save and come back later" under it, and let the worker resume where they stopped. Switching tabs, taking a call or losing connection would never submit the test.

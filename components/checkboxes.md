@@ -25,7 +25,7 @@ All three keep their source paint (Traffic Cone box, Iron glyph) and do not resp
 - **Touch target:** the full row (checkbox + label) is the touch target, not the 20×20 box alone
 
 ## States
-- **Unchecked** (`checkbox-unchecked.svg`): 2px Traffic Cone (`--color-primary`) frame, transparent inside so the row surface shows. Orange border — the selection-control color, matching the focus ring.
+- **Unchecked** (`checkbox-unchecked.svg`): 2px Traffic Cone (`--color-primary`) frame, transparent inside so the row surface shows. Orange border — the selection-control color, matching the focus ring. It is 3.0177:1 on Plaster and 2.6958:1 on Canvas, under the 3:1 minimum for controls, so put checkboxes on a Plaster card where you can (`EXC-012`).
 - **Checked** (`checkbox-checked.svg`): Traffic Cone fill, Iron (`--color-foreground`) check inside. The fill invert + checkmark is the universal "selected" pattern.
 - **Indeterminate (partly selected)** (`checkbox-bar.svg`): Traffic Cone fill, Iron horizontal bar inside. Used only by a parent checkbox, such as a table header, when some but not all of its rows are checked. Clicking it checks every row; clicking again clears them. Set it with the input's `indeterminate` property (script only, no HTML attribute); it exposes `aria-checked="mixed"` natively.
 

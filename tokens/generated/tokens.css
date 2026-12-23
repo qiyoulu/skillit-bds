@@ -22,11 +22,11 @@
   --color-link-accessible-hover: color-mix(in oklab, var(--color-link-accessible), black 10%); /* accessible set only */
   /* sets: a context uses the default set or the accessible set, never a mix */
   --color-surface-selected: #FFE4D6;    /* Peach — selected card */
-  /* hover states — color-mix(in oklab, base, black 10%) */
+  /* hover states — color-mix(in oklab, base, black 10%); Traffic Cone mixes white */
   --color-background-hover: color-mix(in oklab, var(--color-background), black 10%);       /* Canvas hover */
   --color-surface-hover: color-mix(in oklab, var(--color-surface), black 10%);  /* Plaster hover */
    --color-foreground-hover: color-mix(in oklab, var(--color-foreground), black 10%);       /* Iron hover */
-   --color-primary-hover: color-mix(in oklab, var(--color-primary), black 10%);  /* Traffic Cone hover */
+   --color-primary-hover: color-mix(in oklab, var(--color-primary), white 10%);  /* Traffic Cone hover */
    --color-warning-hover: color-mix(in oklab, var(--color-warning), black 10%);  /* Hard Hat hover */
    --color-error-hover: color-mix(in oklab, var(--color-error), black 10%);    /* Toolbox hover */
    --color-success-hover: color-mix(in oklab, var(--color-success), black 10%);  /* Bottle Glass hover */

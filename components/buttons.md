@@ -6,6 +6,7 @@ Follows the [shared component rules](../rules/components.md).
 
 ## Rules
 - **Marketing hit area:** the visible pill keeps its tier height (Text-1x is 38.4px: 8px padding plus a 22.4px line). Where that is under 44px, extend the hit area invisibly to 44px (a pseudo-element, 3px above and below at Text-1x). Never grow the pill to meet it. The Text-1.5x primary is 55px and needs no extension.
+- **Label weight:** 600 on the website, in email and in onboarding, where a page has one or two buttons. 400 (`--weight-regular`) in Skillit Hire, where many buttons share a screen and heavy labels would compete with names and titles.
 
 ## Primary button
 The dominant CTA. Keep one dominant CTA per section, or one per audience with an Iron primary; supporting controls should not compete with it. Orange may repeat across functional primary actions, selection controls, and focus: there is no one-orange-element limit. Traffic Cone background, Iron text (Canvas on Cone is banned — 2.70:1, see `rules/accessibility.md`).
@@ -15,7 +16,8 @@ The dominant CTA. Keep one dominant CTA per section, or one per audience with an
   color: var(--color-foreground);                   /* Iron text #232F36 — 4.54:1 AA */
   font-family: var(--font-primary);
   font-size: var(--text-1x);              /* 1rem */
-  font-weight: var(--weight-semibold);      /* 600 */
+  font-weight: var(--weight-semibold);      /* 600; 400 in Skillit Hire */
+  line-height: var(--text-1x-leading);      /* 1.4 — browsers reset it on buttons, which makes them 35px */
   padding: var(--padding-1x);             /* canonical pair for Text-1x */
   border: none;
   border-radius: var(--radius-pill);       /* 9999px pill */
@@ -74,7 +76,8 @@ Lower-priority actions. Iron text on Plaster fill, no border. Same pill radius a
   color: var(--color-foreground);              /* Iron text #232F36 */
   font-family: var(--font-primary);
   font-size: var(--text-1x);              /* 1rem */
-  font-weight: var(--weight-semibold);      /* 600 */
+  font-weight: var(--weight-semibold);      /* 600; 400 in Skillit Hire */
+  line-height: var(--text-1x-leading);      /* 1.4 — browsers reset it on buttons, which makes them 35px */
   padding: var(--padding-1x);             /* canonical pair for Text-1x */
   border: none;
   border-radius: var(--radius-pill);       /* 9999px pill */
@@ -104,7 +107,7 @@ Filled buttons use their matching per-color hover token. Hover states use **`bac
 - Secondary → `var(--color-surface-hover)`; on Plaster → `var(--color-background-hover)`
 - Destructive → `var(--color-error-hover)`
 
-All hover tokens use `color-mix(in oklab, var(--color-base), black 10%)` with the corresponding base token. They are expressions, not fixed hover hex values.
+Hover tokens use `color-mix(in oklab, var(--color-base), black 10%)` with the corresponding base token. The primary gets lighter instead (`white 10%`), so its Iron label stays readable at 5.1695:1. They are expressions, not fixed hover hex values.
 
 ## CTA Button (inverted)
 For primary actions inside structured blocks. Iron text on Traffic Cone, same as the standard primary button — consistent across all surfaces.
@@ -115,7 +118,7 @@ For primary actions inside structured blocks. Iron text on Traffic Cone, same as
 }
 ```
 **Label rules:**
-- Sentence-case imperative. "Join" / "Apply" / "See the network." Never "Click here" or "Submit form."
+- Sentence-case imperative. "Join" / "Save" / "See the network." Never "Click here" or "Submit form." The one exception is a worker's answer to a job, which is "I'm interested", never "Apply" (`voice/brand-voice.md` › Jobs and interest).
 - **Strict Consistency:** All buttons that point to the exact same destination page should use the exact same label across the entire platform. If the primary account creation CTA is "Join", do not alternate it with "Get started", "Create your profile", or "Sign up" elsewhere on the page. Pick one label per destination and lock it.
 
 **Alignment:**
@@ -131,6 +134,7 @@ For irreversible actions only. Toolbox background.
   font-family: var(--font-primary);
   font-size: var(--text-1x);
   font-weight: var(--weight-semibold);
+  line-height: var(--text-1x-leading);
   padding: var(--padding-1x);             /* canonical pair for Text-1x */
   border: none;
   border-radius: var(--radius-pill);

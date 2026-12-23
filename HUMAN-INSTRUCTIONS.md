@@ -227,6 +227,10 @@ Write like someone who knows the work and respects the reader. Everyday words, c
 
 Say "Getting the right worker to the right job site." Not "Optimizing the talent acquisition pipeline."
 
+**Talking about a job.** Give the pay, per diem, place, start date and length in the first message, because those decide whether it works for someone. If one is not set yet, say so.
+
+Say "I'm interested" or "You're interested". Not "Apply", "applied" or "application". Joining Skillit is not applying to a company, and people confuse the two.
+
 **Match the channel.** Websites explain and show proof. Worker messages are short and give a clear next step. Sales and employer messages focus on outcomes. LinkedIn can carry a first-person opinion, backed by evidence. News explains what changes for people.
 
 **Sam** is an AI tool, not a person. Sam helps people find information and coordinate; people decide. Keep Sam's language simple, with no emoji, exclamation marks or invented personality.

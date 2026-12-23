@@ -30,6 +30,7 @@ The footer anchors the bottom of the page using the Iron ground and Plaster (whi
 }
 .footer-copyright {
   color: var(--color-surface);
+  font-weight: var(--weight-regular-dark); /* 375 — light text on Iron reads heavier */
 }
 .footer-columns {
   display: flex;
@@ -41,6 +42,7 @@ The footer anchors the bottom of the page using the Iron ground and Plaster (whi
 }
 .footer .nav-link {
   color: var(--color-surface); /* Plaster links on Iron */
+  font-weight: var(--weight-medium-dark); /* 475 */
   display: block;
   margin-bottom: var(--space-8);
 }

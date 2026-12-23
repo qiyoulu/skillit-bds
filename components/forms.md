@@ -17,7 +17,7 @@ Fields are **Plaster on Canvas** — the surface separates them from the ground.
   font-weight: var(--text-1x-weight);       /* canonical body weight: 400 */
   line-height: var(--text-1x-leading);
   box-sizing: border-box;
-  min-height: var(--touch-target-min);
+  min-height: var(--space-12);              /* 48px — same height as the search field and chat input */
   padding: var(--padding-1x);             /* 8px 16px — canonical pair for Text-1x */
   width: 100%;
 }
@@ -30,14 +30,19 @@ Fields are **Plaster on Canvas** — the surface separates them from the ground.
   outline-offset: 2px;
 }
 .input::placeholder {
-   color: var(--color-foreground-hover);
+  color: color-mix(in srgb, var(--color-foreground) 75%, transparent);
+  opacity: 1; /* Firefox fades placeholders by default */
 }
 ```
-**Hover.** A hovered field swaps its fill from Plaster to `--color-surface-hover`, the same token as a hovered card or secondary button. Fill only: no border, outline, or text color change. Iron text on the hover fill is 10.1932:1, and the placeholder (`--color-foreground-hover`) stays readable. Hover holds while the field is focused, and the focus ring does not change. Disabled fields do not respond. Applies to `.input`, textareas, and `.select`.
+**Hover.** A hovered field swaps its fill from Plaster to `--color-surface-hover`, the same token as a hovered card or secondary button. Fill only: no border, outline, or text color change. Iron text on the hover fill is 10.1932:1, and the placeholder is 5.1616:1. Hover holds while the field is focused, and the focus ring does not change. Disabled fields do not respond. Applies to `.input`, textareas, and `.select`.
+
+**Height.** Fields and selects are at least 48px (`--space-12`) tall, the same as the search field and chat input, so they line up in a row and are easier to tap with gloves on.
+
+**Placeholder color.** Iron at 75%. It is lighter than typed text, so an empty field does not look filled in, and it passes AA on every field fill: 6.1415:1 on Plaster, 5.7333:1 on Canvas, and 5.1616:1 and 4.8415:1 on their hover fills.
 
 **Labels:** Above the field, not inside (placeholder is not a label). `--text-1x` size, `--weight-medium`, Iron. Gap from label to input: `--space-2` (8px), the same as input to status row. Gap between field groups: `--space-5` (20px).
 
-**Required fields.** Required inputs display an asterisk (`*`) beside the label in Traffic Cone (`--color-primary`). The input carries the HTML `required` attribute for native form validation. No visual border change — the asterisk is the signal.
+**Required fields.** Required inputs display an asterisk (`*`) beside the label in Iron, the same color as the label. Traffic Cone would be 2.6958:1 on Canvas, too faint for text. The input carries the HTML `required` attribute for native form validation. No visual border change — the asterisk is the signal.
 
 **Placeholder vs. default value.** Numeric inputs (pay, distance, years) display a placeholder (e.g., `-` or `$0`) until the worker types a value. Never pre-fill with `0` as a real value — it confuses "unfilled" with "zero."
 
@@ -87,7 +92,7 @@ A pill field with a round Traffic Cone search button inside its right end, as on
 |---|---|
 | Field | Plaster (`--color-surface`) on Canvas, `--radius-pill`, no border, 48px minimum height (`--space-12`) |
 | Field padding | `--space-2` (8px) top and bottom, `--space-4` (16px) left, `--space-16` (64px) right so text never runs under the button |
-| Text | Text-1x, weight 400, Iron (`--color-foreground`); placeholder `--color-foreground-hover` |
+| Text | Text-1x, weight 400, Iron (`--color-foreground`); placeholder Iron at 75% |
 | Button | 40px Traffic Cone (`--color-primary`) circle, inset `--space-1` (4px) from the field's right end, vertically centered |
 | Button icon | 24px search icon, Iron, centered; no visible text |
 | Field hover | `--color-surface-hover` |
@@ -106,7 +111,7 @@ A pill field with a round Traffic Cone search button inside its right end, as on
   color: var(--color-foreground);
   font: var(--text-1x-weight) var(--text-1x) / var(--text-1x-leading) var(--font-primary);
 }
-.search-input::placeholder { color: var(--color-foreground-hover); }
+.search-input::placeholder { color: color-mix(in srgb, var(--color-foreground) 75%, transparent); opacity: 1; }
 .search-input:hover { background-color: var(--color-surface-hover); }
 .search-submit {
   position: absolute;
@@ -155,7 +160,7 @@ The text field for a conversation, such as a message thread or an AI chat. It fo
 | Property | Value |
 |---|---|
 | Field | Plaster on Canvas, 24px corners (`--radius-field`, half its 48px one-line height), 16px left padding, 4px top, right and bottom padding |
-| Text | Text-1x, Iron; placeholder `--color-foreground-hover`. The pill grows to more lines as people type. |
+| Text | Text-1x, Iron; placeholder Iron at 75%. The pill grows to more lines as people type. |
 | Send button | 40px Traffic Cone circle, 24px Iron `arrow-up` icon, no visible text, inset 4px from the right end |
 
 - **Corners stay 24px as it grows.** At one line the field is 48px tall, so 24px corners make it a pill, matching the search field. As people type more lines it becomes a rounded rectangle instead of stretching into a capsule. The send circle's 20px radius, inset 4px, stays concentric with that corner (24 − 4 = 20). The send button sits at the bottom right, so it stays next to the last line.
@@ -189,7 +194,7 @@ CSS URLs assume a component stylesheet deployed beside `tokens/generated/tokens.
   font-size: var(--text-1x);
   font-weight: var(--text-1x-weight);
   line-height: var(--text-1x-leading);
-  min-height: var(--touch-target-min);
+  min-height: var(--space-12);              /* 48px */
   width: 100%;
   padding: var(--padding-1x);             /* 8px 16px — canonical pair for Text-1x */
   padding-right: calc(2 * var(--space-4) + 1em);

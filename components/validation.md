@@ -66,12 +66,11 @@ A validated field is a vertical stack:
 ```
 
 ## Required fields
-Required inputs display an asterisk (`*`) beside the label in Traffic Cone (`--color-primary`). The asterisk is the signal that the field is required — no border change, no fill swap. The input carries the HTML `required` attribute for native form validation.
+Required inputs display an asterisk (`*`) beside the label in Iron, the same color as the label. The asterisk is the signal that the field is required — no border change, no fill swap. The input carries the HTML `required` attribute for native form validation.
 
 ```css
 .label--required::after {
   content: '*';
-  color: var(--color-primary);
   margin-left: 2px;
 }
 ```
