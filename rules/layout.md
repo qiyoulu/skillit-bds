@@ -110,7 +110,7 @@ These are hard constraints derived from the core brand direction. They apply to 
 ### Question screens (app)
 For assessments and other flows that ask one thing at a time.
 - One question per screen, in a flush-left column up to 600px wide. On desktop the space to the right stays empty. Do not center the column, widen it or add a card to fill it; every step then starts in the same place.
-- Inside the text block, lines sit 12px apart. On desktop, 32px separates the text from the answers or buttons.
+- Inside the text block, lines sit 12px apart. On desktop, 32px separates the text from the answers or buttons. This gap looks clearly larger on purpose: the answers are a separate group, and people choose between them.
 - Order: progress, question, answers, then Continue.
 - **Continue sits directly under the answers,** flush left: full width on mobile, fitted to its label on desktop. It stays enabled; with no answer picked, show the error above the answers (`components/states.md`).
 - Picking an answer never moves to the next question by itself.
@@ -121,6 +121,7 @@ For assessments and other flows that ask one thing at a time.
 ### Confirmation screens
 After someone finishes something: an answer sent, a profile completed.
 - In order: an optional 40px success icon, a headline that says what happened, one line on what happens next and when, and one button to the next place. Everything is flush left.
+- **The gap above the button looks the same as the gaps between the text,** because the button finishes the message. Line height adds space above and below text but not around a button, so set the button's gap slightly larger: 16px when the text gaps are 12px, 24px when they are 16px.
 - Say when even if it is only "soon". Never leave the timing out.
 - Common questions may follow when the next step is a call or a visit: beside the message on desktop, below the button on a phone. Use the same questions as the page before.
 - Do not repeat the ask or add a second offer.
